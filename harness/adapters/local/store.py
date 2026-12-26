@@ -14,7 +14,7 @@ create table if not exists feedback (id text primary key, message_id text, playe
 create table if not exists events (n integer primary key, request_id text, at real, kind text, name text, detail text, tokens_in int, tokens_out int, cost_micro int);
 create table if not exists effects (key text primary key, lease real, done int, fails int, result text);
 create table if not exists codes (code text primary key, request_id text, action text, version int, spec_hash text, used int default 0);
-create table if not exists spend (month text primary key, micro int);
+create table if not exists spend (budget text primary key, amount int);
 create table if not exists switch (id int primary key, stopped int);
 """
 
@@ -47,13 +47,16 @@ class SqliteStore:
 
     # ---------- requests ----------
 
-    def create(self, req, feedback, event, limit, since):
+    def create(self, req, feedback, event, limit, since, max_waiting):
         with self._tx() as db:
             if db.execute("select 1 from requests where id=?", (req.id,)).fetchone():
                 return "repeat"
             n, = db.execute("select count(*) from feedback where player_id=? and at>?", (feedback.player_id, since)).fetchone()
             if n >= limit:
                 return "limited"
+            n, = db.execute("select count(*) from requests where state=? and closed=0", (State.RECEIVED,)).fetchone()
+            if n >= max_waiting:
+                return "full"
             db.execute("insert into requests values (?,?,?,?,?,?,?)",
                        (req.id, req.state, req.version, req.created, req.updated, json.dumps(req.data), int(req.closed)))
             db.execute("insert into feedback values (?,?,?,?,?)",
@@ -146,20 +149,20 @@ class SqliteStore:
             row = db.execute("select code, request_id, action, version, spec_hash from codes where code=? and used=0", (code,)).fetchone()
         return Code(*row) if row else None
 
-    # ---------- money and the kill switch ----------
+    # ---------- budgets and the kill switch ----------
 
-    def reserve(self, month, micro, cap):
+    def reserve(self, budget, amount, cap):
         with self._tx() as db:
-            db.execute("insert or ignore into spend values (?,0)", (month,))
-            return bool(db.execute("update spend set micro=micro+? where month=? and micro+?<=?", (micro, month, micro, cap)).rowcount)
+            db.execute("insert or ignore into spend values (?,0)", (budget,))
+            return bool(db.execute("update spend set amount=amount+? where budget=? and amount+?<=?", (amount, budget, amount, cap)).rowcount)
 
-    def settle(self, month, micro):
+    def settle(self, budget, amount):
         with self._tx() as db:
-            db.execute("update spend set micro=micro+? where month=?", (micro, month))
+            db.execute("update spend set amount=amount+? where budget=?", (amount, budget))
 
-    def spent(self, month):
+    def spent(self, budget):
         with self._tx() as db:
-            row = db.execute("select micro from spend where month=?", (month,)).fetchone()
+            row = db.execute("select amount from spend where budget=?", (budget,)).fetchone()
         return row[0] if row else 0
 
     def stopped(self):

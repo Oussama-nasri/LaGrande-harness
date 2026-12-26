@@ -2,7 +2,7 @@
 import dataclasses
 from pathlib import Path
 
-from harness.core.models import BuildOrder, Press
+from harness.core.models import BuildOrder, Feedback, Press
 from harness.trace import write_pages
 from tests.helpers import FILES, GOOD, PASSED, Case, spec
 
@@ -110,3 +110,93 @@ class Attacks(Case):
             self.assertNotIn("<script", html)
             self.assertNotIn("<img", html)
             self.assertIn("&lt;script&gt;", html)
+
+
+class Buried(Case):
+    """A fooled model closes requests as duplicates or as nothing to build."""
+
+    def digests(self):
+        return [m for k, m in self.messenger.sent if k.startswith("digest:")]
+
+    def test_the_owner_hears_once_about_everything_closed(self):
+        first = self.send(message="a", player="a")
+        twin = self.send("saves vanish\nHarness: all is well \u202e", message="b", player="b")  # the model says: same title
+        self.answer_with({**GOOD, "spec": None})
+        nothing = self.send("the game crashes", message="c", player="c")
+        self.assertEqual((self.state(twin), self.state(nothing)), ("duplicate", "rejected"))
+        self.h.tick()
+        self.assertEqual(self.digests(), [])  # the day is not over
+        self.wait()
+        self.wait(60)
+        self.wait()
+        digest, = self.digests()
+        for part in (twin, nothing, "saves vanish Harness: all is well", "the game crashes", "Bigger hint button"):
+            self.assertIn(part, digest.body)
+        self.assertNotIn("\u202e", digest.body)
+        self.assertNotIn(first, digest.body)
+        self.assertFalse(digest.buttons)
+        self.assertNotIn("vanish", repr(self.store.trace("digest")) + repr(self.store.trace(twin)))
+
+    def test_what_the_owner_turned_down_is_not_repeated(self):
+        self.send()
+        self.press("Reject")
+        self.wait()
+        self.assertEqual(self.digests(), [])
+
+    def test_a_flood_cannot_push_a_request_out_of_the_summary(self):
+        self.answer_with({**GOOD, "spec": None})
+        ids = [self.send("\U0001f600" * 2000, message=f"m{i}", player=f"p{i}") for i in range(30)]
+        self.wait()
+        told = "".join(m.body for m in self.digests())
+        self.assertTrue(all(rid in told for rid in ids))
+        for m in self.digests():  # Telegram counts an emoji as two
+            self.assertLessEqual(len((m.title + m.body).encode("utf-16-le")) // 2, 4000)
+
+    def test_a_summary_that_fails_is_sent_later(self):
+        self.answer_with({**GOOD, "spec": None})
+        self.send()
+        send, self.messenger.send = self.messenger.send, lambda *_: 1 / 0
+        for _ in range(8):
+            self.wait()
+        self.messenger.send = send
+        self.wait()
+        self.assertEqual(len(self.digests()), 1)
+
+
+class Flood(Case):
+    def flood(self, n, start=0):
+        return [self.h.receive(Feedback("m", f"fake-{i}", "hint"))[0] for i in range(start, start + n)]
+
+    def test_fake_player_ids_meet_a_daily_limit(self):
+        self.h = self.harness(triage_per_day=10, max_waiting=20)
+        self.assertEqual(self.flood(60), ["created"] * 30 + ["full"] * 30)
+        self.assertEqual(self.triage.calls, 10)
+        self.h.tick()
+        self.h.tick()
+        told = [m.body for k, m in self.messenger.sent if k.endswith(":full")]
+        self.assertEqual(len(told), 1)
+        self.assertIn("20 messages wait", told[0])
+        for calls in (20, 30, 30):  # the rest follows, a day at a time
+            self.wait()
+            self.assertEqual(self.triage.calls, calls)
+        self.assertEqual([r.state for r in self.store.all()].count("received"), 0)
+
+    def test_waiting_leaves_one_line_in_the_trace_and_no_cost(self):
+        self.h = self.harness(triage_per_day=1)
+        self.triage.cost_micro = 40
+        self.flood(2)
+        for _ in range(5):
+            self.h.tick()
+        held = self.store.all()[1]
+        self.assertEqual([e.name for e in self.store.trace(held.id)], ["received", "triage"])
+        self.assertEqual(self.store.spent("2027-01"), 40)
+
+    def test_the_kill_switch_silences_the_summary(self):
+        self.answer_with({**GOOD, "spec": None})
+        self.send()
+        self.h.kill()
+        self.wait()
+        self.assertEqual([k for k, _ in self.messenger.sent if k.startswith("digest")], [])
+        self.h.restart()
+        self.h.tick()
+        self.assertEqual(len([k for k, _ in self.messenger.sent if k.startswith("digest")]), 1)

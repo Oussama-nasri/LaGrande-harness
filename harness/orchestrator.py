@@ -22,6 +22,8 @@ from .ports import Builder, Clock, Conflict, Flags, Health, Messenger, Publisher
 
 DAY = 86400.0
 GATES = ("tests", "client_build", "simulations", "replays", "screenshots")
+DIGEST_SIZE = 8  # closed requests in one phone message: it must fit even if all are emoji
+SNIPPET = 160  # characters of each player's message in it
 LANGUAGES = ("en", "es", "pt", "fr", "de", "ar")
 
 
@@ -33,6 +35,8 @@ class Settings:
     max_attempts: int = 3
     max_feedback_chars: int = 2000
     per_player_per_day: int = 5
+    triage_per_day: int = 50  # all players together: player IDs are easy to fake
+    max_waiting: int = 200  # messages held for a later day
     approval_days: float = 14
     soak_seconds: float = DAY  # at each rollout stage
     keep_feedback_days: float = 90
@@ -49,7 +53,7 @@ class GaveUp(Exception):
 
 
 class NoBudget(Exception):
-    """This month's cap leaves no room for the call."""
+    """A cap leaves no room for the call. The text says which one."""
 
 
 class Orchestrator:
@@ -73,8 +77,8 @@ class Orchestrator:
         result = self.store.create(
             Request(rid, State.RECEIVED, 1, now, now), replace(fb, text=redact(text)),
             Event(rid, now, "state", State.RECEIVED, {"characters": len(text)}),
-            self.cfg.per_player_per_day, now - DAY)
-        if result == "limited":
+            self.cfg.per_player_per_day, now - DAY, self.cfg.max_waiting)
+        if result in ("limited", "full"):
             return result, None
         self.advance(rid)
         return result, rid
@@ -131,7 +135,7 @@ class Orchestrator:
             if not files or not sha:
                 return self._retry(req, "the build changed nothing")
             if blocked:
-                return self._retry(req, "it touched protected files", files=blocked)
+                return self._retry(req, "it changed files it may not touch", files=blocked)
             extra = {}
             if high and req.data["risk"] != "high":
                 extra = {"risk": "high", "risk_why": req.data["risk_why"] + ["the files it changed are high risk"]}
@@ -175,6 +179,46 @@ class Orchestrator:
         self.store.purge_feedback(self.clock.now() - self.cfg.keep_feedback_days * DAY)
         for req in self.store.unfinished():
             self.advance(req.id)
+        if not self.store.stopped():
+            self._digest()
+
+    def _digest(self) -> None:
+        """Tells the owner, once a day, what ended without them. A fooled model
+        could otherwise bury a player's message by calling it a duplicate."""
+        now = self.clock.now()
+        today = self._day(now)
+        # An hour's grace, so that nothing can still be added to a day once told.
+        settled, days = self._day(now - 3600), {}
+        waiting = 0
+        for req in self.store.all():
+            if req.closed and req.data.get("quiet") and self._day(req.updated) < settled:
+                days.setdefault(self._day(req.updated), []).append(req)
+            waiting += req.state == State.RECEIVED
+        for day, reqs in sorted(days.items()):
+            for n in range(0, len(reqs), DIGEST_SIZE):
+                part = reqs[n:n + DIGEST_SIZE]
+                self._tell(f"{day}:{n // DIGEST_SIZE + 1}", f"Closed without you on {day}",
+                           lambda part=part: "\n\n".join(map(self._quiet_line, part)))
+        if waiting and self.store.spent(f"triage:{today}") >= self.cfg.triage_per_day:
+            self._tell(f"{today}:full", "Today's message limit is reached",
+                       lambda: f"{waiting} messages wait until tomorrow. New ones are refused once {self.cfg.max_waiting} are waiting.")
+
+    def _tell(self, name: str, title: str, body) -> None:
+        """One message that belongs to no request."""
+        now = self.clock.now()
+        try:
+            self._effect(Request("digest", State.RECEIVED, 1, now, now), name,
+                         lambda key: self.messenger.send(key, Message(title, body())))
+        except (Waiting, GaveUp):
+            pass  # the next tick tries again
+
+    def _quiet_line(self, req: Request) -> str:
+        """The player's words go to the owner's phone only, and on one line, so
+        that they cannot pass for a message from the harness."""
+        fb = self.store.feedback(req.id)
+        words = " ".join("".join(c if c.isprintable() else " " for c in fb.text).split()) if fb else "(deleted)"
+        said = words[:SNIPPET] + ("..." if len(words) > SNIPPET else "")
+        return f"{req.id}: {req.data['quiet']}\nPlayer: \"{said}\""
 
     def kill(self) -> list[str]:
         """Stops everything. Returns what could not be stopped."""
@@ -288,12 +332,16 @@ class Orchestrator:
         fb = self.store.feedback(rid)
         if not fb:
             return {"bad": "the feedback was deleted before triage"}
-        month = datetime.fromtimestamp(self.clock.now(), timezone.utc).strftime("%Y-%m")
+        today = self._day(self.clock.now())
+        month = today[:7]
         most = self.triage.max_cost_micro(fb.text)
         # Reserved before the call. After a crash the reservation stays, so the
         # total can be too high but never too low.
         if not self.store.reserve(month, most, self.cfg.monthly_cap_micro):
-            raise NoBudget
+            raise NoBudget("the monthly cap is reached")
+        if not self.store.reserve(f"triage:{today}", 1, self.cfg.triage_per_day):
+            self.store.settle(month, -most)
+            raise NoBudget("the daily limit for all players is reached")
         # Asking again for something that was dropped or failed is not a duplicate.
         skip = FINAL - {State.ANNOUNCED}
         known = {r.id: r.data["spec"]["title"] for r in self.store.all() if r.id != rid and "spec" in r.data and r.state not in skip}
@@ -311,10 +359,11 @@ class Orchestrator:
         t = result["ok"]
         about = {"category": t["category"], "language": t["language"]}
         if t["duplicate_of"]:
-            return self._move(req, State.DUPLICATE, duplicate_of=t["duplicate_of"], **about)
+            twin = self.store.get(t["duplicate_of"]).data["spec"]["title"]
+            return self._move(req, State.DUPLICATE, duplicate_of=t["duplicate_of"], quiet=f"called a duplicate of \"{twin}\"", **about)
         spec = t["spec"]
         if not spec:
-            return self._move(req, State.REJECTED, reason="there is nothing to build", **about)
+            return self._move(req, State.REJECTED, reason="there is nothing to build", quiet="nothing to build", **about)
         text = render(spec)
         fb = self.store.feedback(req.id)
         level, why = risk.assess(t["risk"], t["flaggable"], spec["areas"], text, fb.text if fb else "")
@@ -386,6 +435,10 @@ class Orchestrator:
         return f"req-{rid}"
 
     @staticmethod
+    def _day(at: float) -> str:
+        return datetime.fromtimestamp(at, timezone.utc).strftime("%Y-%m-%d")
+
+    @staticmethod
     def _key(req: Request, name: str) -> str:
         return f"{req.id}:{name}"
 
@@ -412,9 +465,11 @@ class Orchestrator:
                 value = find(key) if find and status == "again" else None
                 if value is None:
                     value = do(key)
-            except NoBudget:
+            except NoBudget as e:
                 self.store.release(key)
-                self._log(req, "refused", name, reason="the monthly cap is reached")
+                last = self.store.trace(req.id)[-1]
+                if (last.kind, last.detail.get("reason")) != ("refused", str(e)):  # once, not at every tick
+                    self._log(req, "refused", name, reason=str(e))
                 raise Waiting from None
             except Exception as e:
                 # The type only: an error's text could quote the feedback.
@@ -439,6 +494,6 @@ class Orchestrator:
         if not (closed and to == req.state):
             if not allowed(req.state, to):
                 raise ValueError(f"{req.state} cannot become {to}")
-            events.append(Event(req.id, now, "state", to, {k: v for k, v in data.items() if k not in ("spec", "spec_hash")}))
+            events.append(Event(req.id, now, "state", to, {k: v for k, v in data.items() if k not in ("spec", "spec_hash", "quiet")}))
         self.store.save(replace(req, state=to, version=req.version + 1, updated=now, data={**req.data, **data}, closed=closed),
                         req.version, events, code.code if code else None)

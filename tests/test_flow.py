@@ -103,7 +103,7 @@ class Attempts(Case):
     def test_high_risk_files_raise_the_risk(self):
         rid = self.send()
         self.press("Approve")
-        self.build(rid, files=["crates/core/src/deal.rs"])
+        self.build(rid, files=["client/src/game/controller.ts"])
         self.h.on_gates(rid, 1, "sha1", PASSED)
         self.assertIn("Risk: high", self.messenger.sent[-1][1].body)
 

@@ -6,7 +6,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 JOBS = [f"tests.test_crash.CrashAnywhere.test_crash_points_{n}" for n in (1, 2, 3, 4)]
-JOBS += ["tests.test_crash.AtTheSameTime", "tests.test_core", "tests.test_flow", "tests.test_attacks"]
+JOBS += ["tests.test_crash.AtTheSameTime", "tests.test_core", "tests.test_flow", "tests.test_attacks", "tests.test_triage"]
 
 
 def run(job: str) -> tuple[str, int, str, float]:

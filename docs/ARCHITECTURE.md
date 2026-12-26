@@ -1,6 +1,6 @@
 # How the harness works, in plain words
 
-This describes the **revised design in [PLAN.md](PLAN.md)**, which is waiting for approval. Today only the local version with simulated services exists.
+This describes the design in [PLAN.md](PLAN.md). Today only the local version with simulated services exists: no sandbox, GitHub, AWS or Telegram yet.
 
 Contents: [1. The idea](#1-the-idea) · [2. One request, start to finish](#2-one-request-start-to-finish) · [3. Can a player pretend to be you?](#3-can-a-player-pretend-to-be-you) · [4. Guardrails](#4-guardrails) · [5. Isolation](#5-isolation-the-sandbox) · [6. Network limits](#6-network-limits) · [7. Secrets](#7-secrets) · [8. Which tool when](#8-which-tool-when) · [9. Explaining it in an interview](#9-explaining-it-in-an-interview) · [10. Words used here](#10-words-used-here)
 
@@ -70,9 +70,9 @@ What an attacker can still try:
 | Attempt | Does it work? |
 |---|---|
 | **Persuade you** with a harmful request that sounds reasonable | Possibly. This is the biggest remaining risk. You see the full text, and later the code |
-| Make the AI hide someone else's request as a "duplicate" | Yes, today. The fix is a daily summary of closed requests |
-| Use invisible characters so you read one thing and the builder another | Some get through today. The fix is allowing only plain characters |
-| Send thousands of messages with fake player IDs | They get past the per-player limit today. The fix is a daily cap for everyone |
+| Make the AI hide someone else's request as a "duplicate" | It can, but you get a daily summary of every request closed without you, with the player's words |
+| Use invisible characters so you read one thing and the builder another | No. Only plain keyboard characters are accepted |
+| Send thousands of messages with fake player IDs | They get past the per-player limit but not the daily cap for everyone. A flood can still delay real players |
 | Steal your Telegram account | It would work with the old design. With approval in GitHub, they could only stop things |
 | Steal your GitHub account | **Yes, and nothing here survives it.** Use a passkey on GitHub |
 
@@ -88,7 +88,7 @@ A guardrail is any rule that limits what the AI does. They are not equally stron
 
 The harness uses all three, but its safety must hold even if every "asking" rule fails.
 
-**Allowlist or denylist?** A denylist says what is forbidden and allows the rest. An allowlist says what is permitted and refuses the rest. My first path guard was a denylist, and the review found nine or more files I had forgotten, including the one that holds players' saves. With an allowlist, a forgotten file is refused, which is annoying but safe. Prefer allowlists for security.
+**Allowlist or denylist?** A denylist says what is forbidden and allows the rest. An allowlist says what is permitted and refuses the rest. My first path guard was a denylist, and the review found nine or more files I had forgotten, including the one that holds players' saves. It is now an allowlist: a forgotten file is refused, which is annoying but safe. Prefer allowlists for security.
 
 **When guardrails are not enough:** when the AI runs commands. There are endless ways to write a command, so no check catches them all. That is when you need isolation.
 
@@ -198,7 +198,7 @@ Questions you may get:
 - **"Why not just tell the model to ignore malicious instructions?"** We do, but it's a request, not a wall. We assume it fails and look at what is still possible.
 - **"Is it secure?"** No system is, fully. We can say which attacks we tested, how many were stopped, and what remains: someone persuading the owner, or stealing the GitHub login.
 - **"Why two AIs?"** So that the one reading strangers' text has no power, and the one with power doesn't read strangers' text.
-- **"What did you get wrong?"** The first path guard was a denylist. An attack test found the holes, and it became an allowlist. (You can say this once that fix is built.)
+- **"What did you get wrong?"** The first path guard was a denylist. An attack test found the holes, and it became an allowlist.
 
 ## 10. Words used here
 

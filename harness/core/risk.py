@@ -1,6 +1,5 @@
 """Risk rules in code. They can raise the model's risk, never lower it."""
 import re
-from fnmatch import fnmatchcase
 
 HIGH_AREAS = {"engine", "saves", "server", "ai", "player_data", "infra"}
 
@@ -14,20 +13,23 @@ _HIGH_WORDS = re.compile(
     re.I,
 )
 
-#: The builder may never touch these: they are what checks its work.
-PROTECTED = (
-    ".github/*", ".claude/*", "*CLAUDE.md", "infra/*", "*/tests/*", "tests/*", "*golden*",
-    "client/scripts/*", "*package.json", "*package-lock.json", "*Cargo.toml", "*Cargo.lock", "*build.rs",
-    "*vite.config.ts", "*tsconfig.json", "*.gitattributes", "*.gitmodules", "*CODEOWNERS",
-)
-HIGH_PATHS = ("crates/*", "client/public/models/*", "client/src/engine/*", "client/src/game/stats.ts")
+#: Areas that no allowed file belongs to. A request for one needs a person.
+LOCKED_AREAS = {"engine", "server", "ai", "infra"}
 
+#: The only files a build may change. Everything else is refused, so a file that
+#: nobody thought of is safe. A name has one dot, which keeps tests
+#: (`x.test.ts`) and type stubs (`x.d.ts`) out.
+_ALLOWED = re.compile(r"client/src/(ui|table|audio|i18n|game)/[A-Za-z0-9_-]+\.(ts|tsx|css)")
+#: Allowed, but always high risk: rules shown to players, statistics and saves.
+_HIGH_PATHS = re.compile(r"client/src/game/.*")
 
 def assess(claimed: str, flaggable: bool, areas: list[str], *texts: str) -> tuple[str, list[str]]:
     """The final risk, and the reasons it was raised."""
     why = []
     if touched := sorted(HIGH_AREAS & set(areas)):
         why.append(f"touches {', '.join(touched)}")
+    if locked := sorted(LOCKED_AREAS & set(areas)):
+        why.append(f"the builder may not change {', '.join(locked)}")
     if not flaggable:
         why.append("cannot be switched off with a flag")
     if any(_HIGH_WORDS.search(t) for t in texts):
@@ -35,12 +37,7 @@ def assess(claimed: str, flaggable: bool, areas: list[str], *texts: str) -> tupl
     return ("high" if why else claimed), why
 
 
-def _match(path: str, patterns) -> bool:
-    return any(fnmatchcase(path, p) for p in patterns)
-
-
 def check_paths(paths: list[str]) -> tuple[list[str], bool]:
-    """The protected files a build touched, and whether the rest is high risk."""
-    clean = [p.replace("\\", "/").removeprefix("./") for p in paths]
-    odd = [p for p in clean if p.startswith("/") or ".." in p.split("/") or ":" in p]
-    return sorted({p for p in clean if _match(p, PROTECTED)} | set(odd)), any(_match(p, HIGH_PATHS) for p in clean)
+    """The files a build had no right to change, and whether the rest is high
+    risk. A path must match exactly as Git writes it: nothing is tidied first."""
+    return sorted({p for p in paths if not _ALLOWED.fullmatch(p)}), any(_HIGH_PATHS.fullmatch(p) for p in paths)

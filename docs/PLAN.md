@@ -1,12 +1,12 @@
 # LaGrande Harness: plan
 
-Status: **revised on 25 December 2026 after an architecture review. Waiting for your approval.**
-Phase 1 is built and runs locally. Nothing has been deployed or changed in the game. No code was changed for this revision.
+Status: **revised after an architecture review and approved, with all its recommendations, on 26 December 2026.**
+Phases 1 and 1b are built and run locally. The free part of phase 2 is written: the prompt, the Bedrock connection, 72 draft test messages and the scoring. No AI has been called yet, so there are no results. Nothing has been deployed or changed in the game.
 Written against LaGrande at commit `bcb4f7b` (version 0.18.0).
 
 New to the design? Read [ARCHITECTURE.md](ARCHITECTURE.md) first. It explains every part in plain words.
 
-Contents: [1. What changed](#1-what-changed) · [2. Decisions](#2-decisions-i-need-from-you) · [3. Review findings](#3-review-findings) · [4. Architecture](#4-architecture) · [5. Repo layout](#5-repo-layout) · [6. Changes to LaGrande](#6-changes-to-lagrande) · [7. Phases](#7-phases) · [8. Risks](#8-risks) · [9. Cost](#9-cost) · [10. Open questions](#10-open-questions) · [11. Differences from the brief](#11-differences-from-the-brief) · [12. Sources](#12-sources)
+Contents: [1. What changed](#1-what-changed) · [2. Decisions](#2-decisions) · [3. Review findings](#3-review-findings) · [4. Architecture](#4-architecture) · [5. Repo layout](#5-repo-layout) · [6. Changes to LaGrande](#6-changes-to-lagrande) · [7. Phases](#7-phases) · [8. Risks](#8-risks) · [9. Cost](#9-cost) · [10. Open questions](#10-open-questions) · [11. Differences from the brief](#11-differences-from-the-brief) · [12. Sources](#12-sources)
 
 ## 1. What changed
 
@@ -14,16 +14,16 @@ Contents: [1. What changed](#1-what-changed) · [2. Decisions](#2-decisions-i-ne
 |---|---|
 | WhatsApp is gone. Telegram is the only messenger | Decided by you |
 | The project should also teach isolation, guardrails and network limits, so each gets a demo you can run | Your goal |
-| Starting a build needs an approval that neither Telegram nor AWS can fake | Proposed, D1 |
-| The harness gets its own AWS account | Proposed, D2 |
-| Nobody, you included, pushes straight to `master` | Proposed, D3 |
-| Claude writes code inside a locked container with almost no network | Proposed, D4 |
-| Three cuts: durable functions, percentage rollout, a video per release | Proposed, D5 to D7 |
-| Seven weaknesses found in the review get fixed | Proposed, [section 3](#3-review-findings) |
+| Starting a build needs an approval that neither Telegram nor AWS can fake | Approved, D1 |
+| The harness gets its own AWS account | Approved, D2 |
+| Nobody, you included, pushes straight to `master` | Approved, D3 |
+| Claude writes code inside a locked container with almost no network | Approved, D4 |
+| Three cuts: durable functions, percentage rollout, a video per release | Approved, D5 to D7 |
+| Seven weaknesses found in the review get fixed | Four are fixed, three belong to later phases: [section 3](#3-review-findings) |
 
-## 2. Decisions I need from you
+## 2. Decisions
 
-Approving the plan as it stands accepts every recommendation.
+You accepted every recommendation on 26 December 2026.
 
 | # | Decision | Recommendation | Why |
 |---|---|---|---|
@@ -74,14 +74,23 @@ I attacked the Phase 1 code with a model that obeys the attacker completely.
 
 ### Weaknesses I found in my own code
 
-None is fixed yet. They come first once you approve.
+All four are fixed in phase 1b. Each attack is now a test, and I checked that the tests fail when a fix is removed.
 
-| # | Weakness | Shown by | Fix |
+| # | Weakness | Shown by | Fixed by |
 |---|---|---|---|
-| 1 | The path guard lists forbidden files, and the list has holes | A patch to `controller.ts`, which holds players' saves, was not even marked high risk. `.cargo/config.toml` and `client/.npmrc` also passed | List what **is** allowed and refuse the rest. Save code is always high risk |
-| 2 | Some invisible or lookalike characters get through | Zero-width spaces are refused, but variation selectors, blank Hangul and Braille characters, and a Cyrillic "а" were accepted | Specs are written in English, so allow plain characters only |
-| 3 | A fooled model can quietly bury someone's request | A request marked "duplicate" closes and you hear nothing | A daily Telegram summary of everything closed without you |
-| 4 | Fake player IDs get around the limit of 5 a day | 60 of 60 messages accepted | A daily cap across all players. Extra messages wait until the next day |
+| 1 | The path guard lists forbidden files, and the list has holes | A patch to `controller.ts`, which holds players' saves, was not even marked high risk. `.cargo/config.toml` and `client/.npmrc` also passed | A list of what **is** allowed: code and styles in five folders of `client/src`. Everything else is refused. All of `client/src/game`, which holds the saves, is high risk |
+| 2 | Some invisible or lookalike characters get through | Zero-width spaces are refused, but variation selectors, blank Hangul and Braille characters, and a Cyrillic "а" were accepted | Only plain keyboard characters pass. Curly quotes and long dashes are turned into plain ones first |
+| 3 | A fooled model can quietly bury someone's request | A request marked "duplicate" closes and you hear nothing | A daily message listing everything closed without you, with the start of the player's words so you can judge |
+| 4 | Fake player IDs get around the limit of 5 a day | 60 of 60 messages accepted | 50 messages a day are read, across all players. Up to 200 more wait for the next days, then new ones are refused. You get one alert when the limit is hit |
+
+What these fixes cost:
+
+- **A spec can't quote French or Arabic text.** A translation fix has to name the text by its key or in English.
+- **The daily summary puts players' words in your Telegram chat.** Contact details the harness recognises are removed first, but the 90-day deletion doesn't reach Telegram. The privacy line in the game must say so.
+- **A flood can still delay real players**, or get them refused while 200 messages wait. It can't cost much or go unnoticed.
+- **The builder can't change the engine, server or bot.** Such a request says so in its risk line, and you build it yourself.
+
+Still to do in phase 4b, because they need a real patch: refuse links to other files (symlinks), check both names of a renamed file, and treat new uses of the browser's storage as high risk wherever they appear.
 
 ### Weaknesses in the design
 
@@ -181,7 +190,7 @@ The build container:
 
 ### 4.6 Path guard and gates
 
-The publish job's workflow comes from `master`, so a pull request can't weaken it. The guard has a short allowlist, starting with parts of `client/src` and the translations. Everything else is refused: workflows, tests, build scripts, dependencies, infrastructure, `CLAUDE.md`, and test blocks inside source files. Files can be added to the list by you, never by the harness.
+The publish job's workflow comes from `master`, so a pull request can't weaken it. The guard has a short allowlist: code and styles in `client/src/ui`, `table`, `audio`, `i18n` and `game`. Everything else is refused: workflows, tests, build scripts, dependencies, infrastructure, `CLAUDE.md`, and test blocks inside source files. Files can be added to the list by you, never by the harness.
 
 | Gate | Status |
 |---|---|
@@ -275,8 +284,8 @@ Each ends with a demo command, passing tests and a short summary, then stops for
 
 | Phase | Deliverable | Done when | What it teaches |
 |---|---|---|---|
-| 1 ✓ | Whole loop locally with simulated services | Done: 73 tests pass on Python 3.15 | State machines, idempotency, crash recovery |
-| 1b | Fix weaknesses 1 to 4 | Every attack in section 3 is a test that passes | Allowlist against denylist |
+| 1 ✓ | Whole loop locally with simulated services | Done | State machines, idempotency, crash recovery |
+| 1b ✓ | Fix weaknesses 1 to 4 | Done: every attack in section 3 is a test. All 83 tests pass on Python 3.15 | Allowlist against denylist |
 | 2 | Real triage and evals | 50+ labelled messages in EN, FR, AR, with attacks | Prompt injection, honest measurement |
 | 3 | AWS, Telegram and the **feedback box** | A real message from the live game reaches your phone | Serverless, webhooks, least privilege |
 | 4a | Safety net in the game | Flags, replays, error reporting and `master` rules are live | Feature flags, regression tests |
@@ -288,7 +297,7 @@ The feedback box moves up to phase 3, so real messages collect while the rest is
 
 **Escape tests: the piece to show employers.** A hostile script plays a fooled builder inside the real sandbox. It tries to reach an outside website, read files outside its folder, find secrets, write to system folders and start too many processes. The demo runs it twice, without the sandbox and with it, and prints what got through. The "without" run uses fake secrets.
 
-**Evals.** With 50 messages, one mistake moves the score by 2 points, so reports show counts ("46 of 50") beside percentages. The labels need to be yours. If I wrote both the answers and the labels, we would only measure agreement with me.
+**Evals.** With 50 messages, one mistake moves the score by 2 points, so reports show counts ("46 of 50") beside percentages. The labels need to be yours. I drafted them, so until you have checked them we would only measure agreement with me, and every report says so. Half of the messages are for improving the prompt. The other half is kept for the final measurement, and is run only once the prompt is settled.
 
 ## 8. Risks
 
@@ -321,10 +330,10 @@ Well under your $5 target. The cap in code stays at **$3**, with an AWS alarm at
 ## 10. Open questions
 
 1. Is `LaGrande-dev` deployed now? The preview needs it.
-2. Can you check about 50 labels in French and Arabic?
+2. Are the draft labels right? You check them before the first measurement.
 3. Which licence for the harness? I suggest MIT, so employers can run it.
 4. Do you expect players under 16, or in the EU? I plan a short notice, 90-day deletion and a "forget me" button either way.
-5. May I turn this folder into a local Git repository? Nothing would be pushed.
+5. Answered: you keep the harness in Git yourself.
 
 For D2, create a **standalone** account, not one inside AWS Organizations. The game's deploy guide warns that Organizations would end the game account's free credits.
 

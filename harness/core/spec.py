@@ -16,6 +16,11 @@ _TRIAGE_KEYS = {"category", "language", "duplicate_of", "risk", "flaggable", "sp
 _SPEC_KEYS = {"title", "problem", "change", "pass_criteria", "fail_criteria", "areas"}
 
 
+#: Visible marks that models like to use, and their plain form.
+_TYPOGRAPHY = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": "-",
+                             "\u2026": "...", "\u00d7": "x", "\u2265": ">=", "\u2264": "<="})
+
+
 class BadTriage(ValueError):
     """The model's answer cannot be used. The message never quotes it."""
 
@@ -25,10 +30,12 @@ def _text(value, name: str, limit: int) -> str:
         raise BadTriage(f"{name} is not text")
     if len(value) > limit:
         raise BadTriage(f"{name} is longer than {limit} characters")
-    # What the owner reads must be exactly what the builder reads: no line
-    # tricks, invisible characters or direction overrides.
-    if any(unicodedata.category(c)[0] == "C" or c in "\u2028\u2029" for c in value):
-        raise BadTriage(f"{name} contains hidden characters")
+    # What the owner reads must be exactly what the builder reads. Specs are in
+    # English, so only plain keyboard characters pass: no invisible ones, no
+    # lookalikes from other alphabets, no line or direction tricks.
+    value = value.translate(_TYPOGRAPHY)
+    if not re.fullmatch(r"[ -~]+", value):
+        raise BadTriage(f"{name} contains characters that are not plain English text")
     if re.search(r"https?:|www\.", value, re.I):
         raise BadTriage(f"{name} contains a link")
     return value.strip()
@@ -41,7 +48,9 @@ def _list(value, name: str) -> list[str]:
 
 
 def _words(text: str) -> list[str]:
-    return re.findall(r"\w+", unicodedata.normalize("NFKC", text).casefold())
+    # Without accents: a spec has none, so "telephone" must match "téléphone".
+    letters = (c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
+    return re.findall(r"\w+", "".join(letters).casefold())
 
 
 def quotes(text: str, source: str) -> bool:
