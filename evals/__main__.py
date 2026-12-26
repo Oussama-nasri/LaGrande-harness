@@ -97,7 +97,7 @@ def main(argv=None, connect=bedrock.connect) -> int:
     p.add_argument("file", nargs="?")
     p.add_argument("--split", choices=("practice", "final", "all"), default="practice")
     p.add_argument("--effort", choices=("low", "medium", "high"), default="medium")
-    p.add_argument("--region", default="us-east-2")
+    p.add_argument("--profile", default="lagrande-harness", help="the AWS sign-in to use")
     p.add_argument("--spend", type=float, help="the most this run may cost, in dollars")
     a = p.parse_args(argv)
     doc = load()
@@ -112,7 +112,7 @@ def main(argv=None, connect=bedrock.connect) -> int:
         if not a.spend or a.spend <= 0:
             print("This costs money. Say how much it may cost: --spend 0.50")
             return 2
-        triage = bedrock.BedrockTriage(connect(a.region), effort=a.effort)
+        triage = bedrock.BedrockTriage(connect(a.profile), effort=a.effort)
         date = time.strftime("%Y-%m-%d %H:%M")
         saved = {"date": date, "split": a.split, "model": triage.model, "effort": a.effort, "asked": len(cases),
                  "prompt": f"{VERSION} ({hashlib.sha256((INSTRUCTIONS + json.dumps(SCHEMA)).encode()).hexdigest()[:8]})",

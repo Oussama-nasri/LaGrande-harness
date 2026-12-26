@@ -166,7 +166,7 @@ class Running(unittest.TestCase):
 
     def run_cli(self, *args, client=None):
         with contextlib.redirect_stdout(io.StringIO()) as out:
-            code = cli.main(list(args), connect=(lambda region: client) if client else lambda region: self.fail("it connected"))
+            code = cli.main(list(args), connect=(lambda profile: client) if client else lambda profile: self.fail("it connected"))
         return code, out.getvalue()
 
     def test_nothing_is_spent_without_a_limit(self):

@@ -7,22 +7,27 @@ import json
 
 from ...triage import INSTRUCTIONS, SCHEMA, user_turn
 
-MODEL = "anthropic.claude-haiku-5-5"
+#: The US profile: Ohio does not serve this model itself, so AWS picks a region
+#: in the US. The global profile is 10% cheaper, but sends feedback anywhere.
+MODEL = "us.anthropic.claude-haiku-5-5"
 #: Millionths of a dollar per token, which is dollars per million tokens.
-#: Anthropic's list price on 24 December 2026. Bedrock sets its own: check it at
-#: https://aws.amazon.com/bedrock/pricing/ before the first call.
-PRICE_IN, PRICE_OUT = 0.10, 0.50
+#: From the AWS price list for us-east-2, published 22 December 2026, for
+#: prompts up to 100,000 tokens. Longer ones cost five times as much, but
+#: feedback is cut at 2,000 characters.
+PRICE_IN, PRICE_OUT = 0.11, 0.55
 #: Room for thinking and the longest spec.
 MAX_TOKENS = 8000
 #: The API turns the schema into extra input tokens. A generous guess.
 HIDDEN_TOKENS = 3000
 
 
-def connect(region: str = "us-east-2"):
-    from anthropic import AnthropicBedrockMantle
+def connect(profile: str, region: str = "us-east-2"):
+    """The profile is always named, so that the game's AWS account is never
+    used because it happened to be the default."""
+    from anthropic import AnthropicBedrock
     # No silent retries: each try may be billed, and the orchestrator counts
     # them. The first call with a new schema can take 90 seconds.
-    return AnthropicBedrockMantle(aws_region=region, max_retries=0, timeout=150)
+    return AnthropicBedrock(aws_profile=profile, aws_region=region, max_retries=0, timeout=150)
 
 
 class BedrockTriage:
