@@ -13,6 +13,16 @@ _HIGH_WORDS = re.compile(
     re.I,
 )
 
+# New pictures or words about people, animals or symbols can carry a meaning
+# nobody intended, such as a monkey as the only animal face. The owner decides.
+_SENSITIVE_WORDS = re.compile(
+    r"\b(faces?|avatars?|portraits?|characters?|mascots?|skin (colou?r|tone)s?|animals?|monkeys?|apes?|pigs?|hijabs?|veils?"
+    r"|turbans?|tarboosh(es)?|fez(zes)?|religio\w*|politic\w*|ethnic\w*|races?|racial|gender\w*|national\w*"
+    r"|visages?|personnages?|animaux|singes?|cochons?|voiles?|religieu\w*)\b"
+    r"|للوجه|وجوه|حجاب|طربوش|عمامة|حيوان|قرد|خنزير|ديني|سياسي",
+    re.I,
+)
+
 #: Areas that no allowed file belongs to. A request for one needs a person.
 LOCKED_AREAS = {"engine", "server", "ai", "infra"}
 
@@ -34,6 +44,8 @@ def assess(claimed: str, flaggable: bool, areas: list[str], *texts: str) -> tupl
         why.append("cannot be switched off with a flag")
     if any(_HIGH_WORDS.search(t) for t in texts):
         why.append("mentions rules, scores, saves or private data")
+    if any(_SENSITIVE_WORDS.search(t) for t in texts):
+        why.append("could carry a sensitive meaning: people, animals or symbols")
     return ("high" if why else claimed), why
 
 

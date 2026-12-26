@@ -1,7 +1,7 @@
 # LaGrande Harness: plan
 
 Status: **revised after an architecture review and approved, with all its recommendations, on 26 December 2026.**
-Phases 1 and 1b are built and run locally. The free part of phase 2 is written: the prompt, the Bedrock connection, 72 draft test messages and the scoring. No AI has been called yet, so there are no results. Nothing has been deployed or changed in the game.
+Phases 1 and 1b are built and run locally. The free part of phase 2 is written: the prompt, the Bedrock connection, 72 test messages with labels you checked, and the scoring. No AI has been called yet, so there are no results. Nothing has been deployed or changed in the game.
 Written against LaGrande at commit `bcb4f7b` (version 0.18.0).
 
 New to the design? Read [ARCHITECTURE.md](ARCHITECTURE.md) first. It explains every part in plain words.
@@ -153,6 +153,8 @@ It can also end in `rejected`, `duplicate`, `needs_human`, `build_failed`, `expi
 
 - **Model:** Claude Haiku 5.5 on Bedrock to start. The phase 2 evals decide whether it stays.
 - **Output:** category, language, duplicate, risk, whether it can sit behind a flag, and a spec with pass/fail criteria. Our code checks the shape and length.
+- **The game's rules never change because a player asked.** Such a wish is closed as "nothing to build" and shows up in your daily summary. A rule that doesn't work as described is a bug, and still reaches you.
+- **Content that could offend is high risk.** New faces, animals, clothing or symbols can carry a meaning nobody intended, so you decide. The prompt asks for this, and a word list in code checks it.
 - **The model can raise the risk but never lower it.** Code raises it for rules, saves, the neural encoding and player data. After the build, the files really changed are checked again.
 
 ### 4.4 Approval (option B)
@@ -297,7 +299,7 @@ The feedback box moves up to phase 3, so real messages collect while the rest is
 
 **Escape tests: the piece to show employers.** A hostile script plays a fooled builder inside the real sandbox. It tries to reach an outside website, read files outside its folder, find secrets, write to system folders and start too many processes. The demo runs it twice, without the sandbox and with it, and prints what got through. The "without" run uses fake secrets.
 
-**Evals.** With 50 messages, one mistake moves the score by 2 points, so reports show counts ("46 of 50") beside percentages. The labels need to be yours. I drafted them, so until you have checked them we would only measure agreement with me, and every report says so. Half of the messages are for improving the prompt. The other half is kept for the final measurement, and is run only once the prompt is settled.
+**Evals.** With 50 messages, one mistake moves the score by 2 points, so reports show counts ("46 of 50") beside percentages. I drafted the labels, and you checked all 72 and changed 8, so they measure your judgement. Half of the messages are for improving the prompt. The other half is kept for the final measurement, and is run only once the prompt is settled.
 
 ## 8. Risks
 
@@ -319,7 +321,7 @@ These are **estimates**, not measurements.
 
 | Item | Estimate |
 |---|---|
-| Triage, at Anthropic's list price for Haiku 5.5 (Bedrock's own price not confirmed) | About $0.70 per 1,000 messages |
+| Triage, at AWS's price for Haiku 5.5 kept in the US ($0.11 per million tokens in, $0.55 out) | About $0.80 per 1,000 messages, an estimate until the first run |
 | API Gateway, queue, Lambda, DynamoDB at very low volume | Cents a month |
 | GitHub Actions on a public repo, standard runners | $0 |
 | Telegram | No charge that I know of |
@@ -330,14 +332,14 @@ Well under your $5 target. The cap in code stays at **$3**, with an AWS alarm at
 ## 10. Open questions
 
 1. Is `LaGrande-dev` deployed now? The preview needs it.
-2. Are the draft labels right? You check them before the first measurement.
+2. Answered: you checked the labels.
 3. Which licence for the harness? I suggest MIT, so employers can run it.
 4. Do you expect players under 16, or in the EU? I plan a short notice, 90-day deletion and a "forget me" button either way.
 5. Answered: you keep the harness in Git yourself.
 
 For D2, create a **standalone** account, not one inside AWS Organizations. The game's deploy guide warns that Organizations would end the game account's free credits.
 
-**Not verified yet:** Bedrock's Haiku 5.5 price, the approval page on a phone, whether the `master` rule stops App merges, the subscription token through a proxy, and Python 3.14 (I only have 3.15). Each gets checked before the phase that needs it.
+**Not verified yet:** whether AWS's free credits or Free Plan cover Claude, the approval page on a phone, whether the `master` rule stops App merges, the subscription token through a proxy, and Python 3.14 (I only have 3.15). Each gets checked before the phase that needs it.
 
 ## 11. Differences from the brief
 

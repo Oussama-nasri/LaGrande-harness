@@ -64,7 +64,7 @@ python -m evals cost      # the most a run could cost, free
 ```
 
 A real run needs an AWS account and a spending limit, and has not happened yet.
-The labels are drafts until a person has checked them.
+The game's owner checked every label, and changed 8 of the 72 drafts.
 
 ## What the tests check
 

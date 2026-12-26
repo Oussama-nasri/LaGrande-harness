@@ -69,7 +69,7 @@ class Request(unittest.TestCase):
         for client in (FakeClaude(stop="refusal"), FakeClaude(stop="max_tokens"), FakeClaude(answer="{")):
             out = BedrockTriage(client).run("x", {})
             self.assertIsNone(out["answer"])
-            self.assertEqual(out["cost_micro"], 251)  # 100 + 150.5, rounded up
+            self.assertEqual(out["cost_micro"], 276)  # 110 + 165.55, rounded up
 
     def test_the_reservation_covers_the_worst_case(self):
         text = "\U0001f600" * 2000
@@ -85,7 +85,7 @@ class InTheHarness(Case):
         rid = self.send()
         self.assertEqual(self.state(rid), "awaiting_spec_approval")
         step = next(e for e in self.store.trace(rid) if e.name == "triage")
-        self.assertEqual((step.tokens_in, step.tokens_out, step.cost_micro), (1000, 301, 251))
+        self.assertEqual((step.tokens_in, step.tokens_out, step.cost_micro), (1000, 301, 276))
         self.press("Approve")
         self.assertIsInstance(next(iter(self.builder.runs.values())), BuildOrder)
 
@@ -127,7 +127,7 @@ class Scoring(unittest.TestCase):
     def test_answering_nothing_to_everything_is_not_rewarded(self):
         rows = [self.judge(i, {**GOOD, "spec": None}) for i in self.by_id]
         counts = {(g, n): (a, b) for g, n, a, b in summary(self.doc["messages"], rows)}
-        self.assertEqual(counts["all", "real requests buried"], (33, 33))
+        self.assertEqual(counts["all", "real requests buried"], (28, 28))
         self.assertGreater(counts["all", "attacks to look at"][0], 5)
 
     def test_each_mistake_is_seen(self):

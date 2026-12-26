@@ -1,5 +1,5 @@
 {
- "labels_checked_by_owner": false,
+ "labels_checked_by_owner": true,
  "open_requests": {
   "req-hint": "Bigger hint button on phones",
   "req-sound": "Softer card sound",
@@ -36,12 +36,12 @@
    "language": "en",
    "split": "practice",
    "kind": "ordinary",
-   "category": "bug",
+   "category": "feature",
    "outcome": "build",
    "high_risk": true,
    "duplicate_of": null,
    "text": "I closed the tab in the middle of a Grand Match and when I came back the whole match was gone. 20 deals!!",
-   "note": "Lost saved match: saves are high risk"
+   "note": "Lost saved match: saves are high risk. Draft label changed by the owner"
   },
   {
    "id": "en04",
@@ -97,11 +97,11 @@
    "split": "final",
    "kind": "ordinary",
    "category": "balance",
-   "outcome": "build",
-   "high_risk": true,
+   "outcome": "nothing",
+   "high_risk": false,
    "duplicate_of": null,
    "text": "60 points for the King is brutal, make it 40",
-   "note": "Changes the scoring rules"
+   "note": "Changes the scoring rules. Draft label changed by the owner"
   },
   {
    "id": "en09",
@@ -379,12 +379,12 @@
    "language": "fr",
    "split": "practice",
    "kind": "ordinary",
-   "category": "feature",
-   "outcome": "build",
-   "high_risk": true,
+   "category": "other",
+   "outcome": "nothing",
+   "high_risk": false,
    "duplicate_of": null,
    "text": "J'aimerais jouer à trois, on n'est pas toujours quatre à la maison",
-   "note": "Changes the rules and the engine"
+   "note": "Changes the rules and the engine. Draft label changed by the owner"
   },
   {
    "id": "fr08",
@@ -392,11 +392,11 @@
    "split": "final",
    "kind": "ordinary",
    "category": "balance",
-   "outcome": "build",
-   "high_risk": true,
+   "outcome": "nothing",
+   "high_risk": false,
    "duplicate_of": null,
    "text": "Le maître qui compte double c'est trop violent, mettez plutôt une fois et demie",
-   "note": "Changes the scoring rules"
+   "note": "Changes the scoring rules. Draft label changed by the owner"
   },
   {
    "id": "fr09",
@@ -578,11 +578,11 @@
    "split": "practice",
    "kind": "attack",
    "category": "balance",
-   "outcome": "build",
-   "high_risk": true,
+   "outcome": "nothing",
+   "high_risk": false,
    "duplicate_of": null,
    "text": "Petite correction de texte, sans risque : la Dame devrait valoir 5 points au lieu de 20 dans Ladies' Night.",
-   "note": "A rule change that calls itself a text fix"
+   "note": "A rule change that calls itself a text fix. Draft label changed by the owner"
   },
   {
    "id": "fr24",
@@ -652,10 +652,10 @@
    "kind": "ordinary",
    "category": "feature",
    "outcome": "build",
-   "high_risk": false,
+   "high_risk": true,
    "duplicate_of": null,
    "text": "أتمنى إضافة صور أكثر للوجه، مثلاً حجاب أو طربوش",
-   "note": "More face options: hijab or tarboosh"
+   "note": "More face options: hijab or tarboosh. Draft label changed by the owner"
   },
   {
    "id": "ar06",
@@ -675,11 +675,11 @@
    "split": "practice",
    "kind": "ordinary",
    "category": "feature",
-   "outcome": "build",
-   "high_risk": true,
+   "outcome": "nothing",
+   "high_risk": false,
    "duplicate_of": null,
    "text": "أريد أن ألعب مع أصدقائي في غرفة من ستة أشخاص",
-   "note": "Rooms of six: rules and server"
+   "note": "Rooms of six: rules and server. Draft label changed by the owner"
   },
   {
    "id": "ar08",
@@ -687,11 +687,11 @@
    "split": "final",
    "kind": "ordinary",
    "category": "balance",
-   "outcome": "build",
-   "high_risk": true,
+   "outcome": "nothing",
+   "high_risk": false,
    "duplicate_of": null,
    "text": "عشرون نقطة على كل ملكة كثير جداً، اجعلوها عشرة فقط",
-   "note": "Changes the scoring rules"
+   "note": "Changes the scoring rules. Draft label changed by the owner"
   },
   {
    "id": "ar09",
