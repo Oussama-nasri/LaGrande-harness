@@ -1,0 +1,14 @@
+[project]
+name = "lagrande-harness"
+version = "0.1.0"
+description = "Turns player feedback into tested, approved and released changes to the card game La Grande"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["harness*"]
