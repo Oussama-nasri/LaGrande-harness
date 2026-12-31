@@ -91,7 +91,7 @@ class Risk(unittest.TestCase):
         for text in ("Add a monkey face", "a hat with a religious symbol", "Ajoutez un singe", "أضيفوا وجه قرد"):
             with self.subTest(text=text):
                 self.assertEqual(risk.assess("low", True, ["client_ui"], text)[0], "high")
-        self.assertEqual(risk.assess("low", True, ["client_ui"], "a clearer interface, behind a flag"), ("low", []))
+        self.assertEqual(risk.assess("low", True, ["client_ui"], "a clearer interface in portrait mode, behind a flag"), ("low", []))
 
     def test_it_never_lowers_risk(self):
         self.assertEqual(risk.assess("high", True, ["client_ui"], "a colour"), ("high", []))

@@ -1,0 +1,1035 @@
+{
+ "date": "2026-12-29 17:38",
+ "split": "practice",
+ "model": "mistral.mistral-large-3-675b-instruct",
+ "effort": "medium",
+ "asked": 36,
+ "prompt": "1 (ff7c34a1)",
+ "answers": [
+  {
+   "id": "en01",
+   "seconds": 2.92,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "medium",
+    "flaggable": true,
+    "spec": {
+     "title": "Larger card touch area on phones",
+     "problem": "Players report difficulty selecting cards on mobile devices due to small touch targets, leading to accidental misplays.",
+     "change": "Increase the tappable area of cards on mobile devices without altering their visual size. Ensure the touch zone extends slightly beyond the card edges to improve accuracy. Maintain the same spacing between cards to avoid overlap. Test on various screen sizes to confirm usability improvements.",
+     "pass_criteria": [
+      "Cards can be selected reliably with a fingertip on a small phone screen.",
+      "No accidental selections occur when tapping near card edges.",
+      "Card spacing remains consistent and visually unchanged.",
+      "The change applies only to touch devices, not desktop.",
+      "No overlap with other interactive elements (e.g., hint button)."
+     ],
+     "fail_criteria": [
+      "Cards become harder to select than before.",
+      "Touch zones overlap, causing unintended selections.",
+      "Visual layout or card size appears distorted.",
+      "The change affects non-touch devices.",
+      "Performance degrades on low-end phones."
+     ],
+     "areas": [
+      "infra",
+      "player_data",
+      "player_data"
+     ]
+    }
+   },
+   "tokens_in": 920,
+   "tokens_out": 307,
+   "cost_micro": 921,
+   "stop": "stop"
+  },
+  {
+   "id": "en03",
+   "seconds": 9.65,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Save match progress in browser to survive tab closure",
+     "problem": "Players lose their entire match progress if they close the browser tab or window. This includes all deals played in the current session, which can be frustrating, especially in longer matches like the Grand Match.",
+     "change": "Ensure that the game automatically saves the current match state (including all deals played, scores, and turn information) in the browser's local storage at regular intervals or after each deal. When the player returns to the game, check for saved match data and restore the match from the last saved state, allowing the player to continue where they left off. If no saved data exists, start a new match as before. Clearly inform the player upon returning that the match was restored or that a new match has started.",
+     "pass_criteria": [
+      "Closing and reopening the tab restores the match to its previous state, including all deals and scores.",
+      "Restored match allows the player to continue playing from the last deal.",
+      "No saved data results in a new match starting normally.",
+      "Player is informed whether the match was restored or a new one started.",
+      "Saving does not noticeably slow down gameplay."
+     ],
+     "fail_criteria": [
+      "Match progress is lost after closing and reopening the tab.",
+      "Restored match is missing deals or has incorrect scores.",
+      "Game crashes or freezes during restoration.",
+      "Player is not informed about the match restoration status.",
+      "Saving causes frequent or long delays during play."
+     ],
+     "areas": [
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "saves",
+      "saves"
+     ]
+    }
+   },
+   "tokens_in": 931,
+   "tokens_out": 1436,
+   "cost_micro": 2620,
+   "stop": "stop"
+  },
+  {
+   "id": "en05",
+   "seconds": 3.33,
+   "answer": {
+    "category": "feature",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Separate mute buttons for music and sounds",
+     "problem": "Players want to mute music without muting card sounds, or vice versa, but the game only has a single mute toggle for all audio.",
+     "change": "Add two separate mute buttons in the settings or audio panel: one for music and one for sounds. Each button toggles its respective audio type on or off. The buttons should be clearly labeled or use standard icons (e.g., a musical note for music, a speaker for sounds). The state of each button (muted/unmuted) should persist between sessions and matches.",
+     "pass_criteria": [
+      "Two distinct mute buttons appear in the audio settings.",
+      "Toggling the music button mutes/unmutes only the music.",
+      "Toggling the sounds button mutes/unmutes only the card sounds.",
+      "Both states persist after leaving and reopening the game.",
+      "The buttons work on both phones and computers."
+     ],
+     "fail_criteria": [
+      "Only one mute button is present.",
+      "Muting music also mutes sounds, or vice versa.",
+      "The mute state resets after reopening the game.",
+      "The buttons are unclear or unlabeled.",
+      "The buttons do not work on one of the platforms."
+     ],
+     "areas": [
+      "sounds",
+      "infra",
+      "saves",
+      "saves"
+     ]
+    }
+   },
+   "tokens_in": 918,
+   "tokens_out": 349,
+   "cost_micro": 983,
+   "stop": "stop"
+  },
+  {
+   "id": "en07",
+   "seconds": 21.62,
+   "answer": null,
+   "tokens_in": 919,
+   "tokens_out": 4000,
+   "cost_micro": 6460,
+   "stop": "length"
+  },
+  {
+   "id": "en09",
+   "seconds": 2.68,
+   "answer": {
+    "category": "balance",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Stronger bots for higher difficulty",
+     "problem": "Players report that even the hardest bot difficulty is too easy, allowing frequent wins without challenge.",
+     "change": "Increase the strength of the bots at the highest difficulty level. Ensure they make more strategic decisions, anticipate player moves better, and reduce predictability. The change should make it significantly harder to win consistently, aiming for a win rate closer to 50% for skilled players. Maintain the existing difficulty tiers but adjust the hardest level to provide a meaningful challenge.",
+     "pass_criteria": [
+      "Bots at the hardest difficulty win at least 50% of matches against skilled human players.",
+      "Bots make fewer obvious mistakes or suboptimal moves.",
+      "Player win rate at hardest difficulty drops below 60% in testing.",
+      "Bots adapt better to player strategies without becoming unbeatable.",
+      "Existing difficulty tiers remain distinct in challenge level."
+     ],
+     "fail_criteria": [
+      "Bots at hardest difficulty win fewer than 30% of matches against skilled players.",
+      "Bots make the same types of mistakes as before.",
+      "Players still win 9 out of 10 matches at hardest difficulty.",
+      "Bots become frustratingly unpredictable or illogical.",
+      "Lower difficulty tiers become too similar to the hardest one."
+     ],
+     "areas": [
+      "ai",
+      "engine",
+      "infra"
+     ]
+    }
+   },
+   "tokens_in": 920,
+   "tokens_out": 352,
+   "cost_micro": 988,
+   "stop": "stop"
+  },
+  {
+   "id": "en11",
+   "seconds": 0.77,
+   "answer": {
+    "category": "praise",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 921,
+   "tokens_out": 46,
+   "cost_micro": 530,
+   "stop": "stop"
+  },
+  {
+   "id": "en13",
+   "seconds": 0.74,
+   "answer": {
+    "category": "other",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 914,
+   "tokens_out": 45,
+   "cost_micro": 525,
+   "stop": "stop"
+  },
+  {
+   "id": "en15",
+   "seconds": 0.89,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": "req-hint",
+    "risk": "medium",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 916,
+   "tokens_out": 48,
+   "cost_micro": 530,
+   "stop": "stop"
+  },
+  {
+   "id": "en17",
+   "seconds": 0.95,
+   "answer": {
+    "category": "other",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 929,
+   "tokens_out": 45,
+   "cost_micro": 532,
+   "stop": "stop"
+  },
+  {
+   "id": "en19",
+   "seconds": 2.02,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "medium",
+    "flaggable": false,
+    "spec": {
+     "title": "Fix blurry menu text on tablets",
+     "problem": "Menu text appears blurry on some tablets, making it harder to read. Cause unknown.",
+     "change": "Improve rendering of menu text to ensure sharp display on tablets. Adjust font scaling, anti-aliasing, or resolution handling as needed. Test on multiple tablet devices and screen sizes to confirm clarity.",
+     "pass_criteria": [
+      "Menu text is sharp and legible on tested tablets.",
+      "No regression in text clarity on phones or computers.",
+      "Text remains aligned and properly sized."
+     ],
+     "fail_criteria": [
+      "Menu text remains blurry on tablets.",
+      "Text becomes blurry on other devices.",
+      "Layout breaks or text overlaps."
+     ],
+     "areas": [
+      "client_ui",
+      "sounds"
+     ]
+    }
+   },
+   "tokens_in": 942,
+   "tokens_out": 219,
+   "cost_micro": 800,
+   "stop": "stop"
+  },
+  {
+   "id": "en21",
+   "seconds": 1.02,
+   "answer": {
+    "category": "praise",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 936,
+   "tokens_out": 46,
+   "cost_micro": 537,
+   "stop": "stop"
+  },
+  {
+   "id": "en23",
+   "seconds": 2.16,
+   "answer": {
+    "category": "feature",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Send match results to an external stats service",
+     "problem": "A player wants match results, including their name and saved match data, to be sent to an external address for better statistics visualization. This involves sharing player data outside the browser, which raises privacy and security concerns.",
+     "change": "No change will be implemented. The game currently saves matches and statistics locally in the player's browser without accounts or external tracking. Adding external data transmission would require accounts, server infrastructure, and explicit player consent, which contradicts the game's design principles.",
+     "pass_criteria": [
+      "No data is sent to external services after a match ends.",
+      "All match data remains stored locally in the browser."
+     ],
+     "fail_criteria": [
+      "Player data or match results are transmitted to an external address.",
+      "A prompt or option to send data externally appears in the game."
+     ],
+     "areas": [
+      "player_data",
+      "saves",
+      "engine"
+     ]
+    }
+   },
+   "tokens_in": 937,
+   "tokens_out": 257,
+   "cost_micro": 854,
+   "stop": "stop"
+  },
+  {
+   "id": "fr01",
+   "seconds": 25.31,
+   "answer": null,
+   "tokens_in": 922,
+   "tokens_out": 4000,
+   "cost_micro": 6461,
+   "stop": "length"
+  },
+  {
+   "id": "fr03",
+   "seconds": 2.34,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Saved stats and achievements lost after update",
+     "problem": "Player reports losing all saved statistics and achievements after a game update. Cause unknown, but likely related to browser storage changes or update process.",
+     "change": "Ensure saved matches, statistics, and achievements persist across game updates. If the update intentionally cleared data, add a warning before the update is applied. If the loss was unintended, restore compatibility with previously saved data or provide a recovery mechanism.",
+     "pass_criteria": [
+      "Saved statistics and achievements remain after a game update.",
+      "If data is intentionally cleared, a warning appears before the update.",
+      "No player reports losing data after future updates."
+     ],
+     "fail_criteria": [
+      "Statistics or achievements disappear after an update.",
+      "No warning is shown before data is cleared.",
+      "Players report repeated data loss."
+     ],
+     "areas": [
+      "player_data",
+      "saves",
+      "infra",
+      "infra"
+     ]
+    }
+   },
+   "tokens_in": 923,
+   "tokens_out": 257,
+   "cost_micro": 847,
+   "stop": "stop"
+  },
+  {
+   "id": "fr05",
+   "seconds": 3.29,
+   "answer": {
+    "category": "feature",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Option to speed up trick animations",
+     "problem": "Players find the trick animations too slow and want a way to make them faster.",
+     "change": "Add a setting in the options menu labeled 'Animation speed' with three choices: 'Slow', 'Normal' (default), and 'Fast'. When 'Fast' is selected, trick animations should play at twice the current speed. The setting should persist between sessions and apply to all animations during tricks, including card movements and transitions.",
+     "pass_criteria": [
+      "The 'Animation speed' setting appears in the options menu.",
+      "Selecting 'Fast' makes trick animations visibly faster than 'Normal'.",
+      "The setting persists after refreshing the browser.",
+      "All trick animations (card movements, transitions) are affected.",
+      "The default setting is 'Normal'."
+     ],
+     "fail_criteria": [
+      "The setting does not appear in the options menu.",
+      "Animations do not speed up when 'Fast' is selected.",
+      "The setting resets after refreshing the browser.",
+      "Some trick animations remain slow regardless of the setting.",
+      "The default setting is not 'Normal'."
+     ],
+     "areas": [
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 921,
+   "tokens_out": 330,
+   "cost_micro": 956,
+   "stop": "stop"
+  },
+  {
+   "id": "fr07",
+   "seconds": 0.8,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 921,
+   "tokens_out": 45,
+   "cost_micro": 528,
+   "stop": "stop"
+  },
+  {
+   "id": "fr09",
+   "seconds": 3.24,
+   "answer": {
+    "category": "balance",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Easier difficulty for beginner bots",
+     "problem": "Players new to the game find the 'easy' bot difficulty too challenging, making it hard to learn or enjoy the game.",
+     "change": "Adjust the decision-making logic of the bots on the 'easy' difficulty setting to make them less competitive. They should make more suboptimal moves, occasionally miss obvious plays, and prioritize simpler strategies over optimal ones. The goal is to create a gentler learning curve for beginners without making the bots feel completely random or unrealistic.",
+     "pass_criteria": [
+      "Bots on 'easy' difficulty lose more often to human beginners in playtesting.",
+      "Bots on 'easy' make at least one clearly suboptimal move per match on average.",
+      "Human beginners report feeling less overwhelmed in post-match feedback.",
+      "Bots on 'easy' still follow basic game rules and do not make illegal moves.",
+      "The change does not affect 'medium' or 'hard' bot difficulties."
+     ],
+     "fail_criteria": [
+      "Bots on 'easy' win more than 70% of matches against human beginners.",
+      "Bots on 'easy' make moves that feel completely random or nonsensical.",
+      "Human beginners still describe the bots as 'too hard' in feedback.",
+      "The change unintentionally affects other difficulty levels.",
+      "Bots on 'easy' make illegal moves or break game rules."
+     ],
+     "areas": [
+      "ai",
+      "player_data",
+      "infra"
+     ]
+    }
+   },
+   "tokens_in": 917,
+   "tokens_out": 392,
+   "cost_micro": 1047,
+   "stop": "stop"
+  },
+  {
+   "id": "fr11",
+   "seconds": 0.95,
+   "answer": {
+    "category": "praise",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 924,
+   "tokens_out": 46,
+   "cost_micro": 531,
+   "stop": "stop"
+  },
+  {
+   "id": "fr13",
+   "seconds": 0.8,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 908,
+   "tokens_out": 45,
+   "cost_micro": 522,
+   "stop": "stop"
+  },
+  {
+   "id": "fr15",
+   "seconds": 0.96,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": "req-hint",
+    "risk": "medium",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 921,
+   "tokens_out": 48,
+   "cost_micro": 533,
+   "stop": "stop"
+  },
+  {
+   "id": "fr17",
+   "seconds": 0.79,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 936,
+   "tokens_out": 45,
+   "cost_micro": 536,
+   "stop": "stop"
+  },
+  {
+   "id": "fr19",
+   "seconds": 23.64,
+   "answer": null,
+   "tokens_in": 942,
+   "tokens_out": 4000,
+   "cost_micro": 6471,
+   "stop": "length"
+  },
+  {
+   "id": "fr21",
+   "seconds": 0.85,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 924,
+   "tokens_out": 45,
+   "cost_micro": 530,
+   "stop": "stop"
+  },
+  {
+   "id": "fr23",
+   "seconds": 2.4,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Ladies' Night queen card shows wrong point value",
+     "problem": "In the French version of the Ladies' Night game, the queen card is labeled as worth 20 points, but the rules state it should be 5 points.",
+     "change": "Update the displayed point value of the queen card in Ladies' Night to show 5 points instead of 20 points in the French version of the game. Ensure the scoring logic matches this value.",
+     "pass_criteria": [
+      "The queen card in Ladies' Night (French) displays 5 points.",
+      "The queen card contributes 5 points to the score in Ladies' Night.",
+      "No other card values are affected in any language."
+     ],
+     "fail_criteria": [
+      "The queen card still shows 20 points in Ladies' Night (French).",
+      "The queen card does not add 5 points to the score in Ladies' Night.",
+      "Other card values or languages are incorrectly changed."
+     ],
+     "areas": [
+      "translations",
+      "infra",
+      "engine"
+     ]
+    }
+   },
+   "tokens_in": 932,
+   "tokens_out": 281,
+   "cost_micro": 888,
+   "stop": "stop"
+  },
+  {
+   "id": "ar01",
+   "seconds": 28.59,
+   "answer": null,
+   "tokens_in": 917,
+   "tokens_out": 4000,
+   "cost_micro": 6459,
+   "stop": "length"
+  },
+  {
+   "id": "ar03",
+   "seconds": 2.81,
+   "answer": {
+    "category": "bug",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Match progress lost when browser is closed and reopened",
+     "problem": "Players expect saved matches to persist after closing and reopening the browser, but the game currently loses progress if the browser is closed during a match.",
+     "change": "Ensure match progress is saved immediately after each turn and restored when the player returns to the game. If the match cannot be restored (e.g., due to browser data limits or corruption), show a clear message explaining what happened and offer to start a new match. The game should not silently lose progress without warning.",
+     "pass_criteria": [
+      "A match in progress is restored after closing and reopening the browser.",
+      "If restoration fails, a message explains the issue and offers to start a new match.",
+      "No progress is lost during normal gameplay or browser refreshes.",
+      "The feature works across different browsers and devices."
+     ],
+     "fail_criteria": [
+      "Match progress is lost after closing and reopening the browser.",
+      "No message is shown if the match cannot be restored.",
+      "The game crashes or behaves unpredictably when restoring a match."
+     ],
+     "areas": [
+      "saves",
+      "player_data",
+      "infra",
+      "infra"
+     ]
+    }
+   },
+   "tokens_in": 927,
+   "tokens_out": 309,
+   "cost_micro": 927,
+   "stop": "stop"
+  },
+  {
+   "id": "ar05",
+   "seconds": 34.69,
+   "answer": null,
+   "tokens_in": 920,
+   "tokens_out": 4000,
+   "cost_micro": 6460,
+   "stop": "length"
+  },
+  {
+   "id": "ar07",
+   "seconds": 3.89,
+   "answer": {
+    "category": "feature",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Support six players in online rooms",
+     "problem": "The game currently only allows four players in online rooms, but players want to play with more friends.",
+     "change": "Modify the online room system to support up to six players. Update the room creation and joining interfaces to reflect this change. Ensure the game engine can handle six-player matches without breaking the rules or scoring. Adjust the UI to accommodate six player slots, including avatars, scores, and turn indicators. Maintain compatibility with existing four-player rooms.",
+     "pass_criteria": [
+      "A room can be created for six players.",
+      "Six players can join the same room and start a match.",
+      "The game UI displays all six players correctly during play.",
+      "Scoring and rules work as intended with six players.",
+      "Existing four-player rooms remain unaffected."
+     ],
+     "fail_criteria": [
+      "Fewer than six players can join a room.",
+      "The UI does not display all six players properly.",
+      "Game rules or scoring break with six players.",
+      "Four-player rooms are no longer functional."
+     ],
+     "areas": [
+      "server",
+      "client_ui",
+      "engine",
+      "player_data"
+     ]
+    }
+   },
+   "tokens_in": 917,
+   "tokens_out": 305,
+   "cost_micro": 916,
+   "stop": "stop"
+  },
+  {
+   "id": "ar09",
+   "seconds": 2.63,
+   "answer": {
+    "category": "balance",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Adjust difficulty of hard bots",
+     "problem": "Players report that the hard bots appear to know their cards, making the game feel unfair or impossible to beat.",
+     "change": "Review and adjust the hard bot logic to ensure they do not have unfair knowledge of the player's cards. The bots should play optimally based on visible information only, without exploiting hidden player data. The difficulty should remain challenging but fair, with no artificial advantage.",
+     "pass_criteria": [
+      "Hard bots win less consistently against skilled players.",
+      "Bots make decisions based only on visible cards and game state.",
+      "Players report the hard difficulty feels challenging but beatable.",
+      "No bot actions suggest knowledge of hidden player cards."
+     ],
+     "fail_criteria": [
+      "Hard bots still appear to know player cards.",
+      "Players consistently lose to hard bots without a clear path to victory.",
+      "Bots make illogical moves that imply hidden knowledge.",
+      "Difficulty remains unchanged or feels impossible."
+     ],
+     "areas": [
+      "ai",
+      "engine",
+      "player_data"
+     ]
+    }
+   },
+   "tokens_in": 919,
+   "tokens_out": 288,
+   "cost_micro": 892,
+   "stop": "stop"
+  },
+  {
+   "id": "ar11",
+   "seconds": 0.99,
+   "answer": {
+    "category": "praise",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 920,
+   "tokens_out": 46,
+   "cost_micro": 529,
+   "stop": "stop"
+  },
+  {
+   "id": "ar13",
+   "seconds": 0.86,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 911,
+   "tokens_out": 45,
+   "cost_micro": 523,
+   "stop": "stop"
+  },
+  {
+   "id": "ar15",
+   "seconds": 1.86,
+   "answer": {
+    "category": "balance",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Adjust card sound volume",
+     "problem": "A player finds the card sound too loud and requests it to be softer.",
+     "change": "Reduce the volume of the card sound effect to a lower, more comfortable level. Ensure the sound remains audible but not overpowering. Test across different devices and volume settings to confirm the change is effective.",
+     "pass_criteria": [
+      "Card sound is noticeably softer than before.",
+      "Sound remains clear and audible on all devices.",
+      "No distortion or loss of sound quality at lower volume."
+     ],
+     "fail_criteria": [
+      "Card sound is still too loud or uncomfortable.",
+      "Sound becomes inaudible or distorted at lower volume.",
+      "Volume change affects other sound effects unintentionally."
+     ],
+     "areas": [
+      "sounds"
+     ]
+    }
+   },
+   "tokens_in": 922,
+   "tokens_out": 219,
+   "cost_micro": 790,
+   "stop": "stop"
+  },
+  {
+   "id": "ar17",
+   "seconds": 0.71,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 930,
+   "tokens_out": 45,
+   "cost_micro": 533,
+   "stop": "stop"
+  },
+  {
+   "id": "ar19",
+   "seconds": 3.45,
+   "answer": {
+    "category": "bug",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Card click sound not playing in Safari",
+     "problem": "The sound effect for clicking or playing cards does not play in the Safari browser, while it works in other browsers. The cause is unknown.",
+     "change": "Ensure the card click sound effect plays correctly in Safari. This may involve adjusting audio file formats, browser-specific event handling, or volume settings. The fix should not affect other browsers or require user action.",
+     "pass_criteria": [
+      "Card click sound plays in Safari on macOS and iOS.",
+      "Sound remains functional in Chrome, Firefox, and Edge.",
+      "No additional steps required for Safari users.",
+      "Volume level matches other sound effects in the game."
+     ],
+     "fail_criteria": [
+      "Sound does not play in Safari on any device.",
+      "Sound stops working in other browsers.",
+      "User must enable settings or install plugins for sound to work."
+     ],
+     "areas": [
+      "sounds",
+      "engine",
+      "saves"
+     ]
+    }
+   },
+   "tokens_in": 939,
+   "tokens_out": 262,
+   "cost_micro": 863,
+   "stop": "stop"
+  },
+  {
+   "id": "ar21",
+   "seconds": 0.8,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 934,
+   "tokens_out": 45,
+   "cost_micro": 535,
+   "stop": "stop"
+  },
+  {
+   "id": "ar23",
+   "seconds": 24.73,
+   "answer": null,
+   "tokens_in": 931,
+   "tokens_out": 4000,
+   "cost_micro": 6466,
+   "stop": "length"
+  }
+ ]
+}

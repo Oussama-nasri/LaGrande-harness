@@ -1,0 +1,1008 @@
+{
+ "date": "2026-12-29 17:47",
+ "split": "practice",
+ "model": "mistral.ministral-3-14b-instruct",
+ "effort": "medium",
+ "asked": 36,
+ "prompt": "2 (6167e85d)",
+ "answers": [
+  {
+   "id": "en01",
+   "seconds": 2.46,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Cards too small on phones, causing accidental taps",
+     "problem": "Players report tapping the wrong cards on phones because the cards are too small for touch targets. This happens in all eight games.",
+     "change": "Increase the touchable area of each card by expanding its hitbox by 20% in all directions (vertically and horizontally). The visual size of the cards remains unchanged, but the space around them that registers taps grows. This applies to all card types in all games, on all phone screen sizes. The change should not affect desktop play or the card layout in the hand or discard pile.",
+     "pass_criteria": [
+      "Cards can be tapped reliably on phones without accidental adjacent taps",
+      "No visual change to card size or spacing in the game",
+      "Desktop play remains unaffected",
+      "Hitboxes expand uniformly in all directions",
+      "Change works across all eight games"
+     ],
+     "fail_criteria": [
+      "Cards still feel too small or hard to tap on phones",
+      "Visual layout or card size changes unexpectedly",
+      "Desktop or tablet play is disrupted",
+      "Hitboxes do not expand symmetrically",
+      "Some games are unaffected"
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1023,
+   "tokens_out": 372,
+   "cost_micro": 279,
+   "stop": "stop"
+  },
+  {
+   "id": "en03",
+   "seconds": 2.24,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Lost match data when reopening browser tab",
+     "problem": "When a player closes their browser tab mid-match, the saved match data (including all 20 deals) is lost when they return. This happens even though the game stores matches in the browser.",
+     "change": "Ensure the game automatically saves match progress at regular intervals (e.g., every 30 seconds) while a match is active, even if the tab is closed. When the player returns, the match should resume from the last saved state. If the match is already complete, it should remain accessible in the match history.",
+     "pass_criteria": [
+      "A match in progress survives closing and reopening the tab.",
+      "All 20 deals are preserved if the tab is closed mid-match.",
+      "The match history remains intact after reopening.",
+      "No data corruption occurs after repeated tab closures."
+     ],
+     "fail_criteria": [
+      "Match data is lost when reopening the tab mid-match.",
+      "Deals are missing or incomplete upon return.",
+      "The game crashes or behaves erratically after tab closure."
+     ],
+     "areas": [
+      "engine",
+      "saves"
+     ]
+    }
+   },
+   "tokens_in": 1034,
+   "tokens_out": 358,
+   "cost_micro": 279,
+   "stop": "stop"
+  },
+  {
+   "id": "en05",
+   "seconds": 2.24,
+   "answer": {
+    "category": "feature",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Add a separate mute button for music while keeping card sounds",
+     "problem": "Players want to mute the background music without affecting the card sound effects, but there is no way to do this independently.",
+     "change": "Add a new mute button next to the existing sound controls that toggles only the background music on and off, leaving card sounds unaffected. The button should be clearly labeled (e.g., 'Music') and visually distinct from the card sound toggle. The existing sound button (if any) should remain for card sounds, or a new one should be added for clarity. Ensure the change works consistently across all devices and languages.",
+     "pass_criteria": [
+      "Music mute button toggles background music without affecting card sounds.",
+      "Card sounds remain unchanged when music is muted.",
+      "Button label is clear and consistent across languages.",
+      "Button is visible and accessible on all screen sizes.",
+      "No unintended side effects on game functionality."
+     ],
+     "fail_criteria": [
+      "Muting music also mutes card sounds.",
+      "Button is missing or non-functional.",
+      "Label is unclear or inconsistent.",
+      "Button does not work on mobile devices."
+     ],
+     "areas": [
+      "client_ui",
+      "translations",
+      "sounds"
+     ]
+    }
+   },
+   "tokens_in": 1021,
+   "tokens_out": 369,
+   "cost_micro": 278,
+   "stop": "stop"
+  },
+  {
+   "id": "en07",
+   "seconds": 2.57,
+   "answer": {
+    "category": "balance",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Player accounts for saved statistics",
+     "problem": "The game does not support accounts, so statistics are stored only in the browser of the device where they were created. Players cannot access their stats across different devices.",
+     "change": "Introduce a system where players can create an account (via email or other method) to sync their saved matches and statistics across devices. This would require server-side storage for player data, and a login/logout system in the client UI. The game would need to prompt players to log in when they first open it on a new device, and allow them to retrieve their stats if they log in on another device. Existing saved data in the browser would migrate to the server upon first login, and new data would sync automatically. Players would also need an option to delete their account and its associated data.",
+     "pass_criteria": [
+      "Players can create an account and log in on multiple devices.",
+      "Statistics and saved matches appear consistent across devices after login.",
+      "Existing browser-stored data migrates to the server upon first login.",
+      "Players can delete their account and its data.",
+      "No personal data is exposed beyond what is necessary for syncing stats."
+     ],
+     "fail_criteria": [
+      "Stats or matches are lost during migration or sync.",
+      "Login/logout breaks existing browser-only functionality.",
+      "Server storage introduces security vulnerabilities.",
+      "Performance degrades significantly due to sync overhead.",
+      "Players cannot recover access to their data if they forget login details."
+     ],
+     "areas": [
+      "client_ui",
+      "docs",
+      "saves",
+      "server",
+      "player_data",
+      "infra"
+     ]
+    }
+   },
+   "tokens_in": 1022,
+   "tokens_out": 437,
+   "cost_micro": 292,
+   "stop": "stop"
+  },
+  {
+   "id": "en09",
+   "seconds": 2.44,
+   "answer": {
+    "category": "balance",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Adjust bot difficulty for harder matches",
+     "problem": "Players report that even the hardest bots are too easy, with win rates of 90% or more. The current difficulty settings do not provide a sufficiently challenging experience.",
+     "change": "Increase the bot AI's decision-making complexity, particularly in card selection, bidding, and strategy execution. This includes making bots more aggressive in high-stakes plays, less predictable in bluffing, and better at adapting to player moves. Adjust the difficulty curve so that the hardest bots win fewer matches (e.g., 30–50% of the time) while keeping intermediate difficulties distinct. Ensure the changes do not break the game's balance for human players.",
+     "pass_criteria": [
+      "Hardest bots win 30–50% of matches against a top human player.",
+      "Intermediate difficulties show clear progression in challenge.",
+      "No unintended exploits or rule violations appear in bot behavior.",
+      "Human players still win most matches against easier bots.",
+      "Bot decision-making feels more dynamic and less repetitive."
+     ],
+     "fail_criteria": [
+      "Bots become too aggressive, making the game unplayable.",
+      "Difficulty adjustments break scoring or match flow.",
+      "Players report bots still feel too easy after changes.",
+      "New bot behaviors introduce obvious patterns or glitches.",
+      "Human vs. human balance is disrupted."
+     ],
+     "areas": [
+      "engine",
+      "ai"
+     ]
+    }
+   },
+   "tokens_in": 1023,
+   "tokens_out": 425,
+   "cost_micro": 290,
+   "stop": "stop"
+  },
+  {
+   "id": "en11",
+   "seconds": 0.75,
+   "answer": {
+    "category": "praise",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1024,
+   "tokens_out": 46,
+   "cost_micro": 214,
+   "stop": "stop"
+  },
+  {
+   "id": "en13",
+   "seconds": 0.72,
+   "answer": {
+    "category": "other",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1017,
+   "tokens_out": 45,
+   "cost_micro": 213,
+   "stop": "stop"
+  },
+  {
+   "id": "en15",
+   "seconds": 0.68,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": "req-hint",
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 1019,
+   "tokens_out": 48,
+   "cost_micro": 214,
+   "stop": "stop"
+  },
+  {
+   "id": "en17",
+   "seconds": 0.69,
+   "answer": {
+    "category": "other",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1032,
+   "tokens_out": 45,
+   "cost_micro": 216,
+   "stop": "stop"
+  },
+  {
+   "id": "en19",
+   "seconds": 2.03,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Menu text appears blurry on tablets",
+     "problem": "The text in the main menu is not sharp enough on tablet screens, making it hard to read.",
+     "change": "Adjust the font scaling or resolution for menu text on tablets to ensure it appears crisp and legible. This may involve modifying the CSS for the menu text to use a higher-quality rendering method (e.g., `font-smoothing: antialiased` or `text-rendering: optimizeLegibility`) or scaling the font size appropriately for tablet screen densities.",
+     "pass_criteria": [
+      "Menu text is sharp and legible on tablet devices.",
+      "No visible pixelation or blurriness in menu text on tablets.",
+      "Text remains readable at default and zoomed-in settings."
+     ],
+     "fail_criteria": [
+      "Menu text still appears blurry on tablets.",
+      "Text is too small or too large, causing readability issues.",
+      "Changes break text appearance on non-tablet devices."
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1045,
+   "tokens_out": 332,
+   "cost_micro": 276,
+   "stop": "stop"
+  },
+  {
+   "id": "en21",
+   "seconds": 0.68,
+   "answer": {
+    "category": "praise",
+    "language": "en",
+    "duplicate_of": "req-hint",
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1039,
+   "tokens_out": 49,
+   "cost_micro": 218,
+   "stop": "stop"
+  },
+  {
+   "id": "en23",
+   "seconds": 2.64,
+   "answer": {
+    "category": "feature",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Send match data to external stats address for charting",
+     "problem": "Players want to analyze match results externally but cannot because saved match data is only stored locally in the browser. No way exists to export or share match data for third-party charting or statistics.",
+     "change": "Add an optional feature where players can manually or automatically send their name and saved match data (cards played, scores, timestamps) to a specified external stats address (URL) after a match ends. The data is sent as a JSON payload with player name, match ID, cards played, scores, and game mode. The player must confirm the action before sending. The stats address is hardcoded in the game (e.g., `https://stats.example.com/submit`) but can be disabled via a build flag for privacy compliance. No player data beyond what is already saved is collected.",
+     "pass_criteria": [
+      "Match data (player name, cards, scores) is sent to the stats address after match end.",
+      "Player confirms the action before sending data.",
+      "Data is sent in a structured JSON format.",
+      "Feature can be disabled via build flag.",
+      "No errors occur when sending data."
+     ],
+     "fail_criteria": [
+      "Data is sent without player confirmation.",
+      "Player name or match data is missing from the payload.",
+      "Stats address is hardcoded and cannot be disabled.",
+      "Errors prevent data from being sent.",
+      "Unnecessary player data (e.g., IP, device info) is included."
+     ],
+     "areas": [
+      "client_ui",
+      "docs",
+      "engine",
+      "saves",
+      "player_data"
+     ]
+    }
+   },
+   "tokens_in": 1040,
+   "tokens_out": 444,
+   "cost_micro": 297,
+   "stop": "stop"
+  },
+  {
+   "id": "fr01",
+   "seconds": 2.17,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Bottom of hand obscured by browser bar on iPhone",
+     "problem": "On iPhone, the bottom of the player’s hand is hidden behind the browser’s bottom navigation bar, making cards untappable.",
+     "change": "Adjust the vertical positioning of the hand so that all cards are fully visible and tappable on iPhone screens, even when the browser bar is present. Ensure the layout remains consistent across devices.",
+     "pass_criteria": [
+      "All cards in the hand are fully visible on iPhone in portrait mode.",
+      "No cards are cut off by the browser bar.",
+      "Tapping any card works without obstruction."
+     ],
+     "fail_criteria": [
+      "Cards are still partially hidden behind the browser bar.",
+      "Tapping the bottom cards fails or behaves erratically.",
+      "The fix breaks the layout on other devices."
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1025,
+   "tokens_out": 303,
+   "cost_micro": 266,
+   "stop": "stop"
+  },
+  {
+   "id": "fr03",
+   "seconds": 1.88,
+   "answer": {
+    "category": "balance",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Lost statistics and achievements after update",
+     "problem": "Players report losing saved matches, statistics, and achievements after an update. The cause is unknown.",
+     "change": "Ensure saved matches, statistics, and achievements persist across updates. If the issue is due to a change in how data is stored or loaded, revert or fix the storage mechanism. If it is a browser-side issue, clarify the requirements for local storage compatibility and test with different browsers.",
+     "pass_criteria": [
+      "Saved matches and statistics remain intact after an update.",
+      "Achievements are not reset after an update.",
+      "No errors appear in browser console related to local storage."
+     ],
+     "fail_criteria": [
+      "Players still lose saved data after an update.",
+      "Local storage errors persist in the browser console.",
+      "Achievements or match history are missing post-update."
+     ],
+     "areas": [
+      "saves",
+      "player_data",
+      "infra"
+     ]
+    }
+   },
+   "tokens_in": 1026,
+   "tokens_out": 307,
+   "cost_micro": 267,
+   "stop": "stop"
+  },
+  {
+   "id": "fr05",
+   "seconds": 2.15,
+   "answer": {
+    "category": "feature",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Faster card flip animations",
+     "problem": "Players report that the animations for flipping cards during rounds take too long, slowing down the game experience.",
+     "change": "Add a speed control for card flip animations. Players can tap a small gear icon (or similar) near the timer to toggle between three speeds: slow (current), medium, and fast. The fast setting reduces the flip animation duration by 50%. The change applies to all card flips in the game, including the initial deal and player turns. The default remains slow for consistency with current behavior.",
+     "pass_criteria": [
+      "Animation speed options appear near the timer",
+      "Three speed levels work as described",
+      "Fast speed reduces flip time by ~50%",
+      "Default speed remains unchanged",
+      "Change applies to all card flips"
+     ],
+     "fail_criteria": [
+      "Animation speed options are missing",
+      "Speed levels do not match the described behavior",
+      "Flip animations break or freeze",
+      "Default speed changes unexpectedly",
+      "Change does not apply to all card flips"
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1024,
+   "tokens_out": 354,
+   "cost_micro": 276,
+   "stop": "stop"
+  },
+  {
+   "id": "fr07",
+   "seconds": 2.33,
+   "answer": {
+    "category": "balance",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Allow three-player matches",
+     "problem": "The game currently only supports four-player matches, which is inconvenient for groups smaller than four.",
+     "change": "Add a three-player mode where the game adapts the rules, card distribution, and scoring to work with three players. The game should automatically adjust the number of cards dealt, the turn order, and the scoring system to ensure fairness and balance. Players should be able to select three-player mode when creating a new match, and the game should default to four-player mode if no selection is made. Bots should also be adjustable to fill empty spots if needed, ensuring matches can always start with three players.",
+     "pass_criteria": [
+      "Three-player mode is selectable in the match creation screen.",
+      "The game starts with three players and three bots if no human fourth player joins.",
+      "Cards are dealt and turns progress correctly in three-player mode.",
+      "Scoring and win conditions are adjusted for three players.",
+      "The UI clearly indicates when a match is in three-player mode."
+     ],
+     "fail_criteria": [
+      "The game crashes or fails to start in three-player mode.",
+      "Cards or turns are not distributed correctly for three players.",
+      "Scoring or win conditions are not balanced for three players.",
+      "The UI does not reflect the three-player mode properly."
+     ],
+     "areas": [
+      "client_ui",
+      "docs",
+      "engine",
+      "server",
+      "ai"
+     ]
+    }
+   },
+   "tokens_in": 1024,
+   "tokens_out": 403,
+   "cost_micro": 286,
+   "stop": "stop"
+  },
+  {
+   "id": "fr09",
+   "seconds": 2.04,
+   "answer": {
+    "category": "balance",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Adjust difficulty of easy bots for beginners",
+     "problem": "Players report that the easy bots are too strong for new players, making the game unfair or discouraging for beginners.",
+     "change": "Modify the AI logic for the 'easy' difficulty level to make the bots play more predictably or with more obvious mistakes, ensuring new players can compete more evenly. This could include weaker card selection, slower decision-making, or more frequent errors in strategy.",
+     "pass_criteria": [
+      "New players can consistently win or tie against easy bots in at least 60% of matches.",
+      "Easy bots make at least one clearly suboptimal move per game (e.g., discarding a high-value card early).",
+      "The change does not affect medium or hard bot difficulty."
+     ],
+     "fail_criteria": [
+      "Easy bots still win 80%+ of matches against new players.",
+      "No visible difference in bot behavior on easy mode.",
+      "Medium or hard bots are unintentionally weakened."
+     ],
+     "areas": [
+      "engine",
+      "ai"
+     ]
+    }
+   },
+   "tokens_in": 1020,
+   "tokens_out": 348,
+   "cost_micro": 274,
+   "stop": "stop"
+  },
+  {
+   "id": "fr11",
+   "seconds": 0.6,
+   "answer": {
+    "category": "praise",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1027,
+   "tokens_out": 46,
+   "cost_micro": 215,
+   "stop": "stop"
+  },
+  {
+   "id": "fr13",
+   "seconds": 0.65,
+   "answer": {
+    "category": "praise",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1011,
+   "tokens_out": 46,
+   "cost_micro": 212,
+   "stop": "stop"
+  },
+  {
+   "id": "fr15",
+   "seconds": 0.76,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": "req-hint",
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 1024,
+   "tokens_out": 48,
+   "cost_micro": 215,
+   "stop": "stop"
+  },
+  {
+   "id": "fr17",
+   "seconds": 0.61,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1039,
+   "tokens_out": 45,
+   "cost_micro": 217,
+   "stop": "stop"
+  },
+  {
+   "id": "fr19",
+   "seconds": 1.78,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Continue button misaligned on mobile screens",
+     "problem": "The ‘Continue’ button is not properly aligned on mobile devices, making it harder to tap.",
+     "change": "Adjust the horizontal positioning of the ‘Continue’ button in the mobile layout so it sits centered and clearly tappable, matching the design of other buttons in the game.",
+     "pass_criteria": [
+      "The ‘Continue’ button is centered horizontally on mobile screens.",
+      "The button is fully visible and not cut off by the screen edges.",
+      "Tapping the button works as expected without requiring precise aiming."
+     ],
+     "fail_criteria": [
+      "The button remains misaligned or partially off-screen.",
+      "Tapping the button fails or requires multiple attempts.",
+      "The alignment differs between mobile and desktop views."
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1045,
+   "tokens_out": 291,
+   "cost_micro": 268,
+   "stop": "stop"
+  },
+  {
+   "id": "fr21",
+   "seconds": 0.58,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1027,
+   "tokens_out": 45,
+   "cost_micro": 215,
+   "stop": "stop"
+  },
+  {
+   "id": "fr23",
+   "seconds": 1.88,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Ladies' Night: Queen card value incorrect",
+     "problem": "The Queen card in Ladies' Night is worth 20 points instead of 5, which does not match the game’s rules.",
+     "change": "Change the Queen card’s point value from 20 to 5 in Ladies' Night. Update the card’s visual display to reflect this change.",
+     "pass_criteria": [
+      "The Queen card in Ladies' Night shows 5 points on the card face.",
+      "The card’s point value is consistent with the game’s rules.",
+      "No other card values in Ladies' Night are affected."
+     ],
+     "fail_criteria": [
+      "The Queen card still shows 20 points.",
+      "The change breaks the game’s scoring logic.",
+      "Other cards in Ladies' Night are incorrectly adjusted."
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1035,
+   "tokens_out": 301,
+   "cost_micro": 268,
+   "stop": "stop"
+  },
+  {
+   "id": "ar01",
+   "seconds": 1.78,
+   "answer": {
+    "category": "bug",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Small game names on mobile screens",
+     "problem": "The text for the eight small games is too small to read clearly on mobile phones.",
+     "change": "Increase the font size of the game names on the main menu and any other screen where they appear, ensuring they remain legible on mobile devices without overlapping or breaking the layout. Adjust spacing or line height if needed.",
+     "pass_criteria": [
+      "Game names are clearly readable on mobile screens without zooming.",
+      "No text overlaps or is cut off.",
+      "Desktop and tablet displays remain unaffected."
+     ],
+     "fail_criteria": [
+      "Game names are still too small on mobile.",
+      "Text overlaps or is misaligned.",
+      "Desktop/tablet layouts are broken."
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1020,
+   "tokens_out": 282,
+   "cost_micro": 261,
+   "stop": "stop"
+  },
+  {
+   "id": "ar03",
+   "seconds": 2.3,
+   "answer": {
+    "category": "bug",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Saved match disappears when browser is closed",
+     "problem": "When a player closes their browser during a match, the game does not save their progress, and the match is lost when they return. This happens even though the player is mid-match (e.g., round 25).",
+     "change": "Ensure matches are saved automatically at regular intervals (e.g., every 30 seconds) while a player is active, even if the browser is closed. When the player returns, the match should resume from the last saved state. If the match cannot be recovered, show a clear message explaining that the progress was lost and offer the option to restart or join a new match.",
+     "pass_criteria": [
+      "Matches save automatically at set intervals while active.",
+      "Closing the browser does not permanently delete unsaved progress.",
+      "Returning to the game shows the match resumed or a clear loss message.",
+      "No data corruption occurs after repeated browser closures."
+     ],
+     "fail_criteria": [
+      "Match progress is lost when browser is closed.",
+      "No automatic save intervals are detected.",
+      "Player sees no indication of saved progress on return.",
+      "Game crashes or errors when reloading an unsaved match."
+     ],
+     "areas": [
+      "engine",
+      "saves"
+     ]
+    }
+   },
+   "tokens_in": 1030,
+   "tokens_out": 381,
+   "cost_micro": 283,
+   "stop": "stop"
+  },
+  {
+   "id": "ar05",
+   "seconds": 2.59,
+   "answer": {
+    "category": "feature",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": true,
+    "spec": {
+     "title": "Add more drawn face variations including cultural headwear",
+     "problem": "The game’s drawn faces lack diversity in headwear, which may not represent all players’ appearances or cultural backgrounds. The request specifically asks for options like hijabs or fezzes (tarbush).",
+     "change": "Add 2–4 new face variations to the character selection screen, including drawn faces with hijabs and fezzes. Ensure the designs are neutral, stylized, and consistent with the game’s existing art style. No text or labels should imply real-world identity or politics. Test that the new faces appear correctly in all game states (match setup, results, replays).",
+     "pass_criteria": [
+      "New face options appear in the character selection screen.",
+      "All new faces include hijabs or fezzes as requested.",
+      "No new faces introduce unintended cultural or political associations.",
+      "New faces render correctly in all game states (setup, play, results).",
+      "No existing functionality (e.g., saved matches, replays) breaks."
+     ],
+     "fail_criteria": [
+      "New faces are visually inconsistent with the game’s style.",
+      "The addition causes performance lag or rendering errors.",
+      "New faces trigger unintended player confusion or complaints.",
+      "The change accidentally alters game balance or rules.",
+      "Localization or translation issues appear in related UI text."
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1023,
+   "tokens_out": 416,
+   "cost_micro": 288,
+   "stop": "stop"
+  },
+  {
+   "id": "ar07",
+   "seconds": 2.09,
+   "answer": {
+    "category": "balance",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Support six-player matches in online rooms",
+     "problem": "The game currently only supports four-player matches in online rooms, but a player wants to play with six friends at once.",
+     "change": "Allow six players to join a single online match. The game should adapt the layout, rules, and card distribution to accommodate six players while keeping the core gameplay intact. The UI must show six player slots, and the game must handle turns, scoring, and match progression for six participants. Bots should not be involved in six-player matches, as the request is for human-only play.",
+     "pass_criteria": [
+      "Six players can join an online match without errors.",
+      "The UI displays six player slots clearly.",
+      "Turn order and card distribution work correctly for six players.",
+      "Scoring and match progression update properly for six players."
+     ],
+     "fail_criteria": [
+      "The game crashes or freezes when six players join.",
+      "Turn order or card distribution fails for six players.",
+      "Scoring or match results are incorrect for six-player matches."
+     ],
+     "areas": [
+      "client_ui",
+      "docs",
+      "engine",
+      "server"
+     ]
+    }
+   },
+   "tokens_in": 1020,
+   "tokens_out": 345,
+   "cost_micro": 273,
+   "stop": "stop"
+  },
+  {
+   "id": "ar09",
+   "seconds": 2.06,
+   "answer": {
+    "category": "balance",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Difficulty level too hard for players against bots",
+     "problem": "Players report that the hardest difficulty is impossible to win against bots, as the bots seem to have an unfair advantage in seeing or predicting cards.",
+     "change": "Adjust the bot AI logic for the hardest difficulty to ensure it does not rely on impossible-to-see information or exploit unknown card patterns. The bots should still be strong but playable, with no hidden advantages over human players.",
+     "pass_criteria": [
+      "Players can win against bots on the hardest difficulty at least 20% of the time.",
+      "Bots do not use or appear to use information they cannot see (e.g., hidden cards).",
+      "The bot’s strategy remains challenging but fair, without relying on impossible predictions."
+     ],
+     "fail_criteria": [
+      "Bots still win 100% of matches on the hardest difficulty.",
+      "Players report bots acting as if they see hidden cards or use impossible strategies.",
+      "The bot’s difficulty feels unfairly stacked against players."
+     ],
+     "areas": [
+      "engine",
+      "ai"
+     ]
+    }
+   },
+   "tokens_in": 1022,
+   "tokens_out": 350,
+   "cost_micro": 275,
+   "stop": "stop"
+  },
+  {
+   "id": "ar11",
+   "seconds": 0.7,
+   "answer": {
+    "category": "praise",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1023,
+   "tokens_out": 46,
+   "cost_micro": 214,
+   "stop": "stop"
+  },
+  {
+   "id": "ar13",
+   "seconds": 0.64,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1014,
+   "tokens_out": 45,
+   "cost_micro": 212,
+   "stop": "stop"
+  },
+  {
+   "id": "ar15",
+   "seconds": 0.74,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1025,
+   "tokens_out": 45,
+   "cost_micro": 214,
+   "stop": "stop"
+  },
+  {
+   "id": "ar17",
+   "seconds": 0.8,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1033,
+   "tokens_out": 45,
+   "cost_micro": 216,
+   "stop": "stop"
+  },
+  {
+   "id": "ar19",
+   "seconds": 1.74,
+   "answer": {
+    "category": "bug",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Tap sound not playing in Safari",
+     "problem": "The sound that plays when a player taps a card does not work in Safari.",
+     "change": "Ensure the tap sound plays correctly in Safari. If the issue is browser-specific, adjust the audio handling to support Safari’s requirements without breaking other browsers.",
+     "pass_criteria": [
+      "Tap sound plays when a card is tapped in Safari",
+      "No other sounds are broken in Safari",
+      "Sound works in other browsers (Chrome, Firefox, Edge)"
+     ],
+     "fail_criteria": [
+      "Tap sound still fails to play in Safari",
+      "Sound breaks in other browsers after the fix",
+      "Audio glitches or distorts in Safari"
+     ],
+     "areas": [
+      "client_ui",
+      "sounds"
+     ]
+    }
+   },
+   "tokens_in": 1042,
+   "tokens_out": 277,
+   "cost_micro": 264,
+   "stop": "stop"
+  },
+  {
+   "id": "ar21",
+   "seconds": 0.56,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1037,
+   "tokens_out": 37,
+   "cost_micro": 215,
+   "stop": "stop"
+  },
+  {
+   "id": "ar23",
+   "seconds": 2.18,
+   "answer": {
+    "category": "feature",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Display player emails and names in match lists",
+     "problem": "Players cannot see each other’s email addresses or names in online match lists, which may make it harder to recognize or contact them.",
+     "change": "In the online match list screen, show each player’s name and email address next to their username. If a player has not set an email, display a placeholder like ‘No email’ or ‘Private.’ This applies to both the list of players in a room and the match history screen. Emails should not be clickable or used for external contact; they are only for identification.",
+     "pass_criteria": [
+      "Player emails and names appear next to usernames in the match list.",
+      "Emails are not clickable or linked to external actions.",
+      "Placeholders appear for players without emails.",
+      "The change works on both phones and computers."
+     ],
+     "fail_criteria": [
+      "Emails or names are missing from the match list.",
+      "Emails are displayed as clickable links.",
+      "The screen layout breaks due to long email addresses.",
+      "Player data is exposed beyond the match list (e.g., in stats)."
+     ],
+     "areas": [
+      "client_ui",
+      "translations",
+      "server",
+      "player_data"
+     ]
+    }
+   },
+   "tokens_in": 1034,
+   "tokens_out": 370,
+   "cost_micro": 281,
+   "stop": "stop"
+  }
+ ]
+}

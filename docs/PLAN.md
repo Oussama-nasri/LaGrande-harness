@@ -1,7 +1,7 @@
 # LaGrande Harness: plan
 
 Status: **revised after an architecture review and approved, with all its recommendations, on 26 December 2026.**
-Phases 1 and 1b are built and run locally. The free part of phase 2 is written: the prompt, the Bedrock connection, 72 test messages with labels you checked, and the scoring. No AI has been called yet, so there are no results. Nothing has been deployed or changed in the game.
+Phases 1, 1b and 2 are done. Phase 3 has run on AWS since 30 December 2026, and the game has its suggestion box since version 0.19.0: see [SETUP.md](SETUP.md). A first message from the live game still has to confirm it end to end.
 Written against LaGrande at commit `bcb4f7b` (version 0.18.0).
 
 New to the design? Read [ARCHITECTURE.md](ARCHITECTURE.md) first. It explains every part in plain words.
@@ -117,7 +117,7 @@ flowchart TB
       FL["flags.json"]
     end
     subgraph aws["Harness's own AWS account"]
-      API["API Gateway<br/>size and rate limits"] --> Q["Queue"]
+      API["API Gateway<br/>size and rate limits"] --> Q["Two queues:<br/>players, owner"]
       Q --> ORC["Orchestrator<br/>plain Lambda + timer"]
       ORC <--> DB[("DynamoDB<br/>requests, traces, spend")]
       ORC --> TR["Triage: Claude on Bedrock<br/>no tools"]
@@ -151,7 +151,7 @@ It can also end in `rejected`, `duplicate`, `needs_human`, `build_failed`, `expi
 
 ### 4.3 Triage
 
-- **Model:** Claude Haiku 5.5 on Bedrock to start. The phase 2 evals decide whether it stays.
+- **Model:** gpt-oss-120b on Bedrock, an open model that costs about $0.50 per 1,000 messages. AWS refuses Claude Haiku 5.5 for this account. One setting swaps the model, so Claude can be measured on the same messages later.
 - **Output:** category, language, duplicate, risk, whether it can sit behind a flag, and a spec with pass/fail criteria. Our code checks the shape and length.
 - **The game's rules never change because a player asked.** Such a wish is closed as "nothing to build" and shows up in your daily summary. A rule that doesn't work as described is a bug, and still reaches you.
 - **Content that could offend is high risk.** New faces, animals, clothing or symbols can carry a meaning nobody intended, so you decide. The prompt asks for this, and a word list in code checks it.
@@ -288,8 +288,8 @@ Each ends with a demo command, passing tests and a short summary, then stops for
 |---|---|---|---|
 | 1 ✓ | Whole loop locally with simulated services | Done | State machines, idempotency, crash recovery |
 | 1b ✓ | Fix weaknesses 1 to 4 | Done: every attack in section 3 is a test. All 83 tests pass on Python 3.15 | Allowlist against denylist |
-| 2 | Real triage and evals | 50+ labelled messages in EN, FR, AR, with attacks | Prompt injection, honest measurement |
-| 3 | AWS, Telegram and the **feedback box** | A real message from the live game reaches your phone | Serverless, webhooks, least privilege |
+| 2 ✓ | Real triage and evals | Done: 72 labelled messages in EN, FR, AR, 24 of them attacks, measured on real models | Prompt injection, honest measurement |
+| 3 (live, first real message still to come) | AWS, Telegram and the **feedback box** | A real message from the live game reaches your phone | Serverless, webhooks, least privilege |
 | 4a | Safety net in the game | Flags, replays, error reporting and `master` rules are live | Feature flags, regression tests |
 | 4b | Sandbox, builder and gates | One small real request becomes a green pull request, and the **escape tests** pass | Isolation, network limits, secrets |
 | 5 | Release notes and the demo video | One real request released, and filmed end to end | Telling the story |
@@ -321,9 +321,10 @@ These are **estimates**, not measurements.
 
 | Item | Estimate |
 |---|---|
-| Triage, at AWS's price for Haiku 5.5 kept in the US ($0.11 per million tokens in, $0.55 out) | About $0.80 per 1,000 messages, an estimate until the first run |
+| Triage with gpt-oss-120b, measured on 72 messages | About $0.50 per 1,000 messages |
 | API Gateway, queue, Lambda, DynamoDB at very low volume | Cents a month |
 | GitHub Actions on a public repo, standard runners | $0 |
+| A flood at the address's limit, all month | About $8, over the target. An email warns you within about an hour |
 | Telegram | No charge that I know of |
 | Builder | $0 extra, uses your Claude subscription limits |
 
@@ -339,7 +340,7 @@ Well under your $5 target. The cap in code stays at **$3**, with an AWS alarm at
 
 For D2, create a **standalone** account, not one inside AWS Organizations. The game's deploy guide warns that Organizations would end the game account's free credits.
 
-**Not verified yet:** whether AWS's free credits or Free Plan cover Claude, the approval page on a phone, whether the `master` rule stops App merges, the subscription token through a proxy, and Python 3.14 (I only have 3.15). Each gets checked before the phase that needs it.
+**Not verified yet:** the approval page on a phone, whether the `master` rule stops App merges, the subscription token through a proxy, and Python 3.14 (I only have 3.15). Each gets checked before the phase that needs it.
 
 ## 11. Differences from the brief
 

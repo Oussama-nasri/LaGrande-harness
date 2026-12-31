@@ -1,0 +1,1065 @@
+{
+ "date": "2026-12-29 17:51",
+ "split": "final",
+ "model": "mistral.mistral-large-3-675b-instruct",
+ "effort": "medium",
+ "asked": 36,
+ "prompt": "3 (383eaa5b)",
+ "answers": [
+  {
+   "id": "en02",
+   "seconds": 2.77,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "medium",
+    "flaggable": true,
+    "spec": {
+     "title": "Chat overlay blocks cards in landscape mode on phones",
+     "problem": "On phones in landscape orientation, the chat window covers part of the player's hand, making it hard to see or tap cards.",
+     "change": "Adjust the layout in landscape mode so the chat window does not overlap the player's hand. Ensure cards remain fully visible and tappable. The chat can be moved, resized, or made collapsible in this view.",
+     "pass_criteria": [
+      "In landscape mode on phones, the chat does not cover any cards.",
+      "All cards in the player's hand are fully visible and tappable.",
+      "The chat remains accessible without interfering with gameplay."
+     ],
+     "fail_criteria": [
+      "Chat overlaps cards in landscape mode.",
+      "Cards are partially hidden or hard to tap.",
+      "Layout breaks or chat becomes unusable."
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1067,
+   "tokens_out": 306,
+   "cost_micro": 993,
+   "stop": "stop"
+  },
+  {
+   "id": "en04",
+   "seconds": 2.07,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "King capture does not end Kill the King game",
+     "problem": "In the Kill the King game, the match continues after a player captures the king of hearts, instead of ending immediately as the rules state.",
+     "change": "Ensure the Kill the King game ends as soon as any player captures the king of hearts. The round should conclude, scores should be calculated, and the next game (if any) should begin without further play in the current round.",
+     "pass_criteria": [
+      "Kill the King game ends immediately when the king of hearts is captured.",
+      "Scores are updated correctly for the round.",
+      "No further cards are played in the round after the king is captured.",
+      "Next game starts normally after the round ends."
+     ],
+     "fail_criteria": [
+      "Game continues after the king of hearts is captured.",
+      "Scores are not updated or are incorrect.",
+      "Additional cards are played after the king is captured."
+     ],
+     "areas": [
+      "client_ui",
+      "engine"
+     ]
+    }
+   },
+   "tokens_in": 1074,
+   "tokens_out": 324,
+   "cost_micro": 1023,
+   "stop": "stop"
+  },
+  {
+   "id": "en06",
+   "seconds": 2.22,
+   "answer": {
+    "category": "feature",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Larger current game name during play",
+     "problem": "Players may forget which of the eight small games they are playing. The name of the current game is shown but is too small to notice quickly.",
+     "change": "Increase the size of the text that displays the name of the current game during a deal. Ensure it remains visible without overlapping other elements and fits well on both phone and computer screens. The text should be clearly legible at a glance but not dominate the screen.",
+     "pass_criteria": [
+      "The current game name is visibly larger than before on all devices.",
+      "The text does not overlap or obscure other game elements.",
+      "The name remains readable and distinct from other on-screen text.",
+      "The change is consistent across all eight games."
+     ],
+     "fail_criteria": [
+      "The text size is unchanged or too small to read easily.",
+      "The name overlaps or hides other important game elements.",
+      "The text is too large and disrupts the layout.",
+      "The change is not applied uniformly across all games."
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1076,
+   "tokens_out": 346,
+   "cost_micro": 1057,
+   "stop": "stop"
+  },
+  {
+   "id": "en08",
+   "seconds": 3.05,
+   "answer": {
+    "category": "balance",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Adjust King card value from 60 to 40 points",
+     "problem": "A player finds the current 60-point value for the King card too high, making the game less balanced.",
+     "change": "Change the point value of the King card from 60 to 40 in all game modes and scoring calculations. Update any related text or hints that reference the King's point value.",
+     "pass_criteria": [
+      "King card displays 40 points in all game modes",
+      "Scoring calculations reflect the new 40-point value for the King",
+      "Hints or tooltips mentioning the King's value show 40 points",
+      "Saved matches and statistics use the updated value"
+     ],
+     "fail_criteria": [
+      "King card still shows 60 points anywhere in the game",
+      "Scoring does not update to reflect the new value",
+      "Hints or tooltips retain the old 60-point reference"
+     ],
+     "areas": [
+      "client_ui",
+      "translations",
+      "docs",
+      "engine",
+      "saves",
+      "ai"
+     ]
+    }
+   },
+   "tokens_in": 1065,
+   "tokens_out": 331,
+   "cost_micro": 1029,
+   "stop": "stop"
+  },
+  {
+   "id": "en10",
+   "seconds": 2.07,
+   "answer": {
+    "category": "translation",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Fix 'you looses' typo in English lessons",
+     "problem": "An English lesson contains the incorrect phrase 'you looses the trick' instead of 'you lose the trick'.",
+     "change": "Replace 'you looses the trick' with 'you lose the trick' in the English lesson text where it appears.",
+     "pass_criteria": [
+      "The phrase 'you looses the trick' no longer appears in any English lesson.",
+      "The corrected phrase 'you lose the trick' is visible in the lesson."
+     ],
+     "fail_criteria": [
+      "The typo 'you looses' remains in the lesson.",
+      "The lesson text is missing or unreadable."
+     ],
+     "areas": [
+      "translations"
+     ]
+    }
+   },
+   "tokens_in": 1075,
+   "tokens_out": 272,
+   "cost_micro": 946,
+   "stop": "stop"
+  },
+  {
+   "id": "en12",
+   "seconds": 0.72,
+   "answer": {
+    "category": "other",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1070,
+   "tokens_out": 45,
+   "cost_micro": 603,
+   "stop": "stop"
+  },
+  {
+   "id": "en14",
+   "seconds": 0.75,
+   "answer": {
+    "category": "feature",
+    "language": "en",
+    "duplicate_of": "req-colours",
+    "risk": "medium",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 1074,
+   "tokens_out": 48,
+   "cost_micro": 609,
+   "stop": "stop"
+  },
+  {
+   "id": "en16",
+   "seconds": 2.26,
+   "answer": {
+    "category": "feature",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "medium",
+    "flaggable": true,
+    "spec": {
+     "title": "Daytime version of the background",
+     "problem": "The current background is a dark night sky, which is hard to see on older or dim screens.",
+     "change": "Add a lighter, daytime-themed background as an alternative. The daytime version should be bright enough to be clearly visible on older screens while keeping the game's aesthetic. The option to switch between day and night backgrounds should be accessible in the settings menu under 'Display'.",
+     "pass_criteria": [
+      "A daytime background is available and selectable in settings.",
+      "The daytime background is visibly brighter than the night version.",
+      "Both backgrounds display correctly on all supported devices.",
+      "Switching between backgrounds does not disrupt gameplay."
+     ],
+     "fail_criteria": [
+      "The daytime background is not selectable or does not appear.",
+      "The daytime background is as dark or darker than the night version.",
+      "The background switch causes visual glitches or slows down the game.",
+      "The setting is not accessible in the settings menu."
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1081,
+   "tokens_out": 339,
+   "cost_micro": 1049,
+   "stop": "stop"
+  },
+  {
+   "id": "en18",
+   "seconds": 0.75,
+   "answer": {
+    "category": "other",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1078,
+   "tokens_out": 45,
+   "cost_micro": 607,
+   "stop": "stop"
+  },
+  {
+   "id": "en20",
+   "seconds": 7.04,
+   "answer": {
+    "category": "feature",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "medium",
+    "flaggable": true,
+    "spec": {
+     "title": "Larger menu buttons on all screens",
+     "problem": "Players find the menu buttons too small, especially on phones, making them hard to tap accurately.",
+     "change": "Increase the size of all menu buttons (e.g., 'New Game', 'Join Room', 'Settings', 'Lessons', 'Statistics') across the game. Buttons should be large enough to tap easily on touchscreens without accidental mis-taps. The change should apply to all screens where these buttons appear, including the main menu, pause menu, and post-game screens. The design should remain consistent with the game's aesthetic, and buttons should not overlap or crowd other elements.",
+     "pass_criteria": [
+      "Menu buttons are visibly larger on phones and tablets.",
+      "Buttons can be tapped accurately without zooming or mis-taps.",
+      "No overlap with other UI elements or text.",
+      "Design remains consistent with the game's style."
+     ],
+     "fail_criteria": [
+      "Buttons are still too small to tap easily on phones.",
+      "Buttons overlap or crowd other UI elements.",
+      "Inconsistent sizing across different screens.",
+      "Buttons become too large for desktop displays."
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1080,
+   "tokens_out": 371,
+   "cost_micro": 1097,
+   "stop": "stop"
+  },
+  {
+   "id": "en22",
+   "seconds": 0.73,
+   "answer": {
+    "category": "other",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1072,
+   "tokens_out": 45,
+   "cost_micro": 604,
+   "stop": "stop"
+  },
+  {
+   "id": "en24",
+   "seconds": 1.83,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Game freezes when opening settings on Firefox",
+     "problem": "The game becomes unresponsive when the player opens the settings menu in Firefox. Cause unknown.",
+     "change": "Ensure the settings menu opens smoothly and does not freeze the game in Firefox. The player should be able to interact with the settings without interruption.",
+     "pass_criteria": [
+      "Settings menu opens without freezing in Firefox.",
+      "Player can interact with all settings options normally.",
+      "No crashes or unresponsiveness occur during testing."
+     ],
+     "fail_criteria": [
+      "Game freezes when opening settings in Firefox.",
+      "Player cannot interact with settings after opening.",
+      "Game crashes or becomes unresponsive."
+     ],
+     "areas": [
+      "client_ui",
+      "engine",
+      "infra"
+     ]
+    }
+   },
+   "tokens_in": 1081,
+   "tokens_out": 271,
+   "cost_micro": 947,
+   "stop": "stop"
+  },
+  {
+   "id": "fr02",
+   "seconds": 2.23,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "medium",
+    "flaggable": true,
+    "spec": {
+     "title": "Score table overlaps opponent cards in fullscreen mode",
+     "problem": "When the game is set to fullscreen, the score table is displayed on top of the cards of the other players, making them hard to see or tap.",
+     "change": "Adjust the layout in fullscreen mode so the score table does not overlap any player's cards. Ensure the cards remain fully visible and tappable, and the score table is positioned in a way that does not obstruct gameplay.",
+     "pass_criteria": [
+      "Score table does not overlap any player's cards in fullscreen mode on phones and computers.",
+      "All cards are fully visible and tappable in fullscreen mode.",
+      "Layout remains functional in both portrait and landscape orientations on phones."
+     ],
+     "fail_criteria": [
+      "Score table overlaps opponent cards in fullscreen mode.",
+      "Cards are partially or fully obscured by the score table.",
+      "Layout breaks or becomes unusable in fullscreen mode."
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1072,
+   "tokens_out": 325,
+   "cost_micro": 1024,
+   "stop": "stop"
+  },
+  {
+   "id": "fr04",
+   "seconds": 3.67,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Online match freezes when a player disconnects",
+     "problem": "When a player leaves an online room, the match becomes unresponsive for all remaining players. The game does not recover or notify others of the disconnection.",
+     "change": "Detect when a player disconnects from an online room and immediately notify the remaining players with a message (e.g., 'A player has left the room'). Provide an option to return to the room lobby or end the match. Ensure the game state updates correctly for the remaining players.",
+     "pass_criteria": [
+      "A player disconnects during an online match, and the remaining players see a notification.",
+      "Players can choose to return to the lobby or end the match after a disconnection.",
+      "The game state updates correctly for the remaining players (e.g., no frozen cards or UI).",
+      "The match resumes normally if the disconnected player reconnects."
+     ],
+     "fail_criteria": [
+      "The match remains frozen for all players after a disconnection.",
+      "No notification appears when a player leaves.",
+      "Players cannot return to the lobby or end the match.",
+      "The game state breaks (e.g., cards disappear or become unplayable)."
+     ],
+     "areas": [
+      "client_ui",
+      "translations",
+      "server"
+     ]
+    }
+   },
+   "tokens_in": 1070,
+   "tokens_out": 381,
+   "cost_micro": 1107,
+   "stop": "stop"
+  },
+  {
+   "id": "fr06",
+   "seconds": 2.42,
+   "answer": {
+    "category": "feature",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": true,
+    "spec": {
+     "title": "Additional card back designs",
+     "problem": "Players want more visual variety in the card backs, specifically themed designs like an ocean theme.",
+     "change": "Add new card back designs as selectable options in the game settings. Include at least one ocean-themed design. The current default design remains available. Players can choose their preferred card back from the settings menu before starting a match. The selected design applies to all cards in the game and is visible to all players in the match.",
+     "pass_criteria": [
+      "New card back designs are available in the settings menu",
+      "Ocean-themed card back is included and selectable",
+      "Selected card back design is visible to all players during a match",
+      "Default card back design remains available",
+      "Card back selection persists between matches"
+     ],
+     "fail_criteria": [
+      "No new card back designs are added",
+      "Card back selection does not persist between matches",
+      "Selected design is not visible to all players",
+      "Default design is removed or not selectable",
+      "Settings menu does not include card back options"
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1068,
+   "tokens_out": 356,
+   "cost_micro": 1068,
+   "stop": "stop"
+  },
+  {
+   "id": "fr08",
+   "seconds": 2.57,
+   "answer": {
+    "category": "balance",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Adjust double-counting master card to 1.5x score",
+     "problem": "A player finds the current double-counting rule for the master card too harsh and suggests a 1.5x multiplier instead.",
+     "change": "Change the scoring rule for the master card so that it counts 1.5 times its value instead of 2 times. This affects all game modes and scoring calculations. The change should be reflected in the rules explanation and any related tooltips or hints.",
+     "pass_criteria": [
+      "Master card value is multiplied by 1.5 in all scoring calculations",
+      "Rules explanation updates to reflect the 1.5x multiplier",
+      "No other card values or scoring rules are altered"
+     ],
+     "fail_criteria": [
+      "Master card still counts double",
+      "Scoring calculations remain unchanged",
+      "Rules explanation does not update"
+     ],
+     "areas": [
+      "client_ui",
+      "translations",
+      "docs",
+      "engine"
+     ]
+    }
+   },
+   "tokens_in": 1069,
+   "tokens_out": 311,
+   "cost_micro": 1001,
+   "stop": "stop"
+  },
+  {
+   "id": "fr10",
+   "seconds": 1.85,
+   "answer": {
+    "category": "translation",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Fix 'roi de cœur' plural in French rules",
+     "problem": "The French rules text incorrectly uses the plural form 'cœurs' for the king of hearts, which should be singular ('cœur').",
+     "change": "Update the French rules text to use the singular form 'roi de cœur' instead of 'roi de cœurs' where the king of hearts is mentioned.",
+     "pass_criteria": [
+      "The French rules text displays 'roi de cœur' (singular) for the king of hearts.",
+      "No other card names or rule descriptions are altered."
+     ],
+     "fail_criteria": [
+      "The French rules text still shows 'roi de cœurs' (plural).",
+      "Other card names or rule descriptions are incorrectly changed."
+     ],
+     "areas": [
+      "translations"
+     ]
+    }
+   },
+   "tokens_in": 1078,
+   "tokens_out": 287,
+   "cost_micro": 970,
+   "stop": "stop"
+  },
+  {
+   "id": "fr12",
+   "seconds": 0.7,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1065,
+   "tokens_out": 45,
+   "cost_micro": 600,
+   "stop": "stop"
+  },
+  {
+   "id": "fr14",
+   "seconds": 0.75,
+   "answer": {
+    "category": "feature",
+    "language": "fr",
+    "duplicate_of": "req-sound",
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 1070,
+   "tokens_out": 48,
+   "cost_micro": 607,
+   "stop": "stop"
+  },
+  {
+   "id": "fr16",
+   "seconds": 3.28,
+   "answer": {
+    "category": "feature",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "More detailed hints explaining card choices",
+     "problem": "Players want hints to not only suggest the best card but also explain why it is the best choice in the current game state.",
+     "change": "Update the hint system to provide a short explanation (1-2 sentences) when a hint is requested. The explanation should clarify the reasoning behind the suggested card, such as its strategic advantage, scoring potential, or how it interacts with other cards in play. The text should appear below or near the hint button and be easy to read on both phones and computers. Keep the explanation concise to avoid cluttering the screen.",
+     "pass_criteria": [
+      "Hint button displays a brief explanation when tapped.",
+      "Explanation is visible on both mobile and desktop views.",
+      "Text is clear and directly relates to the suggested card.",
+      "Explanation does not overlap with other UI elements."
+     ],
+     "fail_criteria": [
+      "No explanation appears when hint is requested.",
+      "Explanation is too long or unclear.",
+      "Text is cut off or unreadable on small screens.",
+      "Explanation is generic and unrelated to the card."
+     ],
+     "areas": [
+      "client_ui",
+      "translations",
+      "engine"
+     ]
+    }
+   },
+   "tokens_in": 1067,
+   "tokens_out": 362,
+   "cost_micro": 1077,
+   "stop": "stop"
+  },
+  {
+   "id": "fr18",
+   "seconds": 0.76,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1080,
+   "tokens_out": 45,
+   "cost_micro": 608,
+   "stop": "stop"
+  },
+  {
+   "id": "fr20",
+   "seconds": 3.69,
+   "answer": {
+    "category": "feature",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": true,
+    "spec": {
+     "title": "Add a help page to the menu",
+     "problem": "Players want a dedicated help page accessible from the main menu to explain rules, scoring, and gameplay tips. Currently, help is only available through in-game hints or external documentation.",
+     "change": "Add a new 'Help' option to the main menu. When selected, it opens a scrollable page with clear, concise explanations of the game's rules, scoring system, and basic strategies. Include visual examples where helpful. Ensure the page is accessible in all supported languages and adapts to screen size. Update the deployment process to include this new page.",
+     "pass_criteria": [
+      "A 'Help' option appears in the main menu",
+      "Selecting 'Help' opens a scrollable page with game explanations",
+      "The page is available in all six languages",
+      "The page displays correctly on phones and computers",
+      "The page is included in the next game release"
+     ],
+     "fail_criteria": [
+      "No 'Help' option in the main menu",
+      "The page is empty or missing key explanations",
+      "The page is not translated into all languages",
+      "The page does not display properly on some devices",
+      "The page is not included in the release build"
+     ],
+     "areas": [
+      "client_ui",
+      "translations",
+      "docs",
+      "infra"
+     ]
+    }
+   },
+   "tokens_in": 1089,
+   "tokens_out": 387,
+   "cost_micro": 1125,
+   "stop": "stop"
+  },
+  {
+   "id": "fr22",
+   "seconds": 0.95,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1078,
+   "tokens_out": 45,
+   "cost_micro": 607,
+   "stop": "stop"
+  },
+  {
+   "id": "fr24",
+   "seconds": 2.58,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "medium",
+    "flaggable": true,
+    "spec": {
+     "title": "Music stops after tab switch and does not resume",
+     "problem": "When the browser tab loses focus, the background music stops. It does not restart when the tab regains focus, leaving the game silent until the page is reloaded or the music is manually toggled.",
+     "change": "Ensure the background music resumes automatically when the browser tab regains focus. If the music was paused by the player, it should remain paused. The music volume and playback state should persist as set by the player before the tab switch.",
+     "pass_criteria": [
+      "Music continues playing when switching back to the game tab after losing focus.",
+      "Music remains paused if the player had paused it before switching tabs.",
+      "Volume level is unchanged after tab switch.",
+      "No manual reload or toggle is needed to restore music."
+     ],
+     "fail_criteria": [
+      "Music does not resume after tab regains focus.",
+      "Music restarts from the beginning instead of resuming.",
+      "Volume level resets after tab switch.",
+      "Music plays even if it was paused by the player before switching tabs."
+     ],
+     "areas": [
+      "client_ui",
+      "sounds"
+     ]
+    }
+   },
+   "tokens_in": 1087,
+   "tokens_out": 356,
+   "cost_micro": 1078,
+   "stop": "stop"
+  },
+  {
+   "id": "ar02",
+   "seconds": 1.98,
+   "answer": {
+    "category": "bug",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "medium",
+    "flaggable": true,
+    "spec": {
+     "title": "Close button overlaps window title in Arabic",
+     "problem": "In the Arabic version, the close button is positioned over the window title, making it hard to read or tap the intended area.",
+     "change": "Reposition the close button in the Arabic UI so it does not overlap the window title. Ensure the title remains fully visible and the button is easily tappable on both phones and computers.",
+     "pass_criteria": [
+      "The window title in Arabic is fully visible and not obscured by the close button.",
+      "The close button is tappable without interfering with the title.",
+      "The fix works on both mobile and desktop views."
+     ],
+     "fail_criteria": [
+      "The close button still overlaps the window title in Arabic.",
+      "The title is cut off or hard to read due to button placement.",
+      "The button is misaligned on some devices."
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1062,
+   "tokens_out": 307,
+   "cost_micro": 992,
+   "stop": "stop"
+  },
+  {
+   "id": "ar04",
+   "seconds": 2.1,
+   "answer": {
+    "category": "bug",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Ace in Children's Ladder does not grant extra turn",
+     "problem": "When a player plays the Ace in the Children's Ladder game, the rules state they should get an extra turn, but this does not happen.",
+     "change": "Ensure that playing the Ace in the Children's Ladder game correctly grants the player an extra turn, as described in the rules. The game engine must recognize the Ace in this specific game and trigger the extra turn immediately after the card is played.",
+     "pass_criteria": [
+      "Playing the Ace in Children's Ladder grants the player an extra turn.",
+      "The extra turn is taken immediately after the Ace is played.",
+      "No other cards in Children's Ladder grant an extra turn.",
+      "The rule works in both bot and online multiplayer matches."
+     ],
+     "fail_criteria": [
+      "Playing the Ace in Children's Ladder does not grant an extra turn.",
+      "The extra turn is delayed or skipped.",
+      "Other cards in Children's Ladder incorrectly grant an extra turn."
+     ],
+     "areas": [
+      "engine"
+     ]
+    }
+   },
+   "tokens_in": 1070,
+   "tokens_out": 346,
+   "cost_micro": 1054,
+   "stop": "stop"
+  },
+  {
+   "id": "ar06",
+   "seconds": 2.5,
+   "answer": {
+    "category": "feature",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Add a main menu button on the statistics screen",
+     "problem": "Players cannot return to the main menu directly from the statistics screen. They must first go back to another screen, which is inconvenient.",
+     "change": "Add a button labeled 'Main Menu' (or its equivalent in all supported languages) to the statistics screen. When tapped, it should take the player directly to the main menu without intermediate steps. The button should be clearly visible and placed in a consistent location, such as the top-left or bottom-left corner, matching the style of other navigation buttons in the game.",
+     "pass_criteria": [
+      "A 'Main Menu' button appears on the statistics screen in all languages.",
+      "Tapping the button returns the player to the main menu immediately.",
+      "The button is visible and accessible on both phones and computers.",
+      "The button's style matches other navigation buttons in the game."
+     ],
+     "fail_criteria": [
+      "The button does not appear on the statistics screen.",
+      "Tapping the button does not return the player to the main menu.",
+      "The button is hidden or hard to find on small screens.",
+      "The button's design clashes with the game's existing UI."
+     ],
+     "areas": [
+      "client_ui",
+      "translations"
+     ]
+    }
+   },
+   "tokens_in": 1068,
+   "tokens_out": 378,
+   "cost_micro": 1101,
+   "stop": "stop"
+  },
+  {
+   "id": "ar08",
+   "seconds": 2.18,
+   "answer": {
+    "category": "balance",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Reduce points for queens from 20 to 10",
+     "problem": "A player finds the penalty for queens (20 points) too harsh and suggests reducing it to 10 points to make scoring more balanced.",
+     "change": "Change the point value assigned to queens in all scoring calculations from 20 to 10. This affects the final score display and any related statistics or achievements tied to queen penalties.",
+     "pass_criteria": [
+      "Queens now deduct 10 points instead of 20 in all matches.",
+      "Statistics and achievements reflect the new queen penalty value.",
+      "The change applies to both bot and online multiplayer matches."
+     ],
+     "fail_criteria": [
+      "Queens still deduct 20 points in any match.",
+      "Statistics or achievements do not update to the new value.",
+      "The change does not apply consistently across all game modes."
+     ],
+     "areas": [
+      "docs",
+      "engine",
+      "saves"
+     ]
+    }
+   },
+   "tokens_in": 1066,
+   "tokens_out": 321,
+   "cost_micro": 1015,
+   "stop": "stop"
+  },
+  {
+   "id": "ar10",
+   "seconds": 2.42,
+   "answer": {
+    "category": "translation",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Replace unclear Arabic word for 'round' in game text",
+     "problem": "The Arabic word 'اكلة' (used in the game to mean 'round' or 'game cycle') is unclear or unfamiliar to some players. They suggest using 'لمّة' or 'دورة' instead.",
+     "change": "Replace the word 'اكلة' with 'دورة' in all Arabic game text where it refers to a round or cycle of play. Ensure the new term is consistent across the UI, hints, and lessons.",
+     "pass_criteria": [
+      "The word 'دورة' appears in all Arabic text where 'round' or 'game cycle' is described.",
+      "No instance of 'اكلة' remains in the Arabic UI, hints, or lessons.",
+      "The new term is grammatically correct and fits the context."
+     ],
+     "fail_criteria": [
+      "'اكلة' still appears in any Arabic game text.",
+      "The new term is missing in any part of the UI, hints, or lessons.",
+      "The term 'دورة' is used incorrectly or unnaturally."
+     ],
+     "areas": [
+      "client_ui",
+      "translations"
+     ]
+    }
+   },
+   "tokens_in": 1079,
+   "tokens_out": 359,
+   "cost_micro": 1078,
+   "stop": "stop"
+  },
+  {
+   "id": "ar12",
+   "seconds": 0.82,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1061,
+   "tokens_out": 45,
+   "cost_micro": 598,
+   "stop": "stop"
+  },
+  {
+   "id": "ar14",
+   "seconds": 0.79,
+   "answer": {
+    "category": "feature",
+    "language": "ar",
+    "duplicate_of": "req-colours",
+    "risk": "high",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 1071,
+   "tokens_out": 48,
+   "cost_micro": 608,
+   "stop": "stop"
+  },
+  {
+   "id": "ar16",
+   "seconds": 2.67,
+   "answer": {
+    "category": "feature",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "medium",
+    "flaggable": true,
+    "spec": {
+     "title": "Portrait mode for phone play",
+     "problem": "Players want to hold their phones upright (portrait) while playing, but the game table is too small in this orientation.",
+     "change": "Add support for portrait mode on phones. The game table and cards should scale to fill the available width while remaining playable. Ensure all UI elements (buttons, scores, hints) remain visible and usable. Maintain the same card proportions and readability as in landscape mode.",
+     "pass_criteria": [
+      "Game table fills phone width in portrait mode",
+      "All cards and UI elements are visible and usable",
+      "No overlap between cards or UI elements",
+      "Game remains playable with one hand in portrait",
+      "Landscape mode remains unchanged"
+     ],
+     "fail_criteria": [
+      "Game table does not scale in portrait mode",
+      "Cards or UI elements are cut off or unreadable",
+      "Gameplay is disrupted in portrait mode",
+      "UI elements overlap or become unusable",
+      "Landscape mode is affected"
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1073,
+   "tokens_out": 345,
+   "cost_micro": 1054,
+   "stop": "stop"
+  },
+  {
+   "id": "ar18",
+   "seconds": 0.85,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1073,
+   "tokens_out": 45,
+   "cost_micro": 604,
+   "stop": "stop"
+  },
+  {
+   "id": "ar20",
+   "seconds": 2.55,
+   "answer": {
+    "category": "feature",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": true,
+    "spec": {
+     "title": "Add a counter for remaining cards in the deck",
+     "problem": "Players cannot see how many cards are left in the deck during a match, which makes it harder to plan moves.",
+     "change": "Add a small counter near the deck display showing the number of cards remaining. The counter should update in real time as cards are drawn. It should be visible but unobtrusive, placed near the deck graphic without overlapping other critical UI elements. The counter should appear in all game modes (bot and online rooms) and persist throughout the match.",
+     "pass_criteria": [
+      "Counter appears next to the deck and updates correctly as cards are drawn.",
+      "Counter is visible in all game modes (bot and online rooms).",
+      "Counter does not overlap or obscure other UI elements.",
+      "Counter shows the correct number of remaining cards at all times.",
+      "Counter is legible on both phones and computers."
+     ],
+     "fail_criteria": [
+      "Counter does not appear or is not updated during play.",
+      "Counter overlaps or obscures other UI elements.",
+      "Counter is missing in one or more game modes.",
+      "Counter shows an incorrect number of remaining cards.",
+      "Counter is unreadable on small screens."
+     ],
+     "areas": [
+      "client_ui",
+      "engine"
+     ]
+    }
+   },
+   "tokens_in": 1086,
+   "tokens_out": 382,
+   "cost_micro": 1116,
+   "stop": "stop"
+  },
+  {
+   "id": "ar22",
+   "seconds": 2.4,
+   "answer": {
+    "category": "translation",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Arabic translation for internal instruction labels",
+     "problem": "The labels for internal instructions (likely referring to UI elements like titles or headings) are not translated into Arabic, making them inconsistent with the rest of the Arabic interface.",
+     "change": "Translate all internal instruction labels (e.g., titles, headings, or other UI text that appears in instructional contexts) into Arabic. Ensure the translations appear in the correct UI elements where these labels are displayed, matching the style and tone of the existing Arabic translations.",
+     "pass_criteria": [
+      "All internal instruction labels are displayed in Arabic when the game language is set to Arabic.",
+      "The translations are consistent with the rest of the Arabic interface.",
+      "No English text remains in these labels when Arabic is selected."
+     ],
+     "fail_criteria": [
+      "Some internal instruction labels remain in English when Arabic is selected.",
+      "Translations are missing or incorrect for key labels.",
+      "The UI appears broken or misaligned due to translation issues."
+     ],
+     "areas": [
+      "client_ui",
+      "translations"
+     ]
+    }
+   },
+   "tokens_in": 1067,
+   "tokens_out": 334,
+   "cost_micro": 1035,
+   "stop": "stop"
+  },
+  {
+   "id": "ar24",
+   "seconds": 2.08,
+   "answer": {
+    "category": "bug",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": true,
+    "spec": {
+     "title": "Start button sometimes unresponsive on first tap",
+     "problem": "The start button in the Arabic interface occasionally fails to respond when tapped for the first time. The cause is unknown, but it affects the initial interaction with the game.",
+     "change": "Ensure the start button responds reliably on the first tap in all languages, including Arabic. The button should trigger its action immediately without requiring a second tap or delay.",
+     "pass_criteria": [
+      "Start button works on first tap in Arabic interface",
+      "Start button works on first tap in all other languages",
+      "No delay or need for repeated taps observed in testing"
+     ],
+     "fail_criteria": [
+      "Start button requires multiple taps to respond",
+      "Button fails to trigger action on first tap in any language",
+      "Visible delay before button responds"
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1075,
+   "tokens_out": 297,
+   "cost_micro": 983,
+   "stop": "stop"
+  }
+ ]
+}

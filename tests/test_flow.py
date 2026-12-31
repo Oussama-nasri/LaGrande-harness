@@ -1,4 +1,3 @@
-from pathlib import Path
 
 from harness.adapters.local.simulated import SimPublisher
 from harness.orchestrator import DAY, GATES
@@ -199,7 +198,7 @@ class Limits(Case):
         self.assertNotIn("sam@", self.store.feedback(rid).text)
         self.wait(91 * DAY)
         self.assertIsNone(self.store.feedback(rid))
-        self.assertNotIn(b"hint button is small", Path(self.store.path).read_bytes())
+        self.assertNotIn("hint button is small", self.everything_stored())
 
 
 class KillSwitch(Case):

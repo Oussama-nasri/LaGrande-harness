@@ -1,6 +1,6 @@
 # How the harness works, in plain words
 
-This describes the design in [PLAN.md](PLAN.md). Today only the local version with simulated services exists: no sandbox, GitHub, AWS or Telegram yet.
+This describes the design in [PLAN.md](PLAN.md). Since 30 December 2026, receiving messages, triage and Telegram run on AWS, and the live game has a suggestion box connected to them. The sandbox, the builder and the GitHub parts are not built. The whole loop runs on one computer with simulated services.
 
 Contents: [1. The idea](#1-the-idea) · [2. One request, start to finish](#2-one-request-start-to-finish) · [3. Can a player pretend to be you?](#3-can-a-player-pretend-to-be-you) · [4. Guardrails](#4-guardrails) · [5. Isolation](#5-isolation-the-sandbox) · [6. Network limits](#6-network-limits) · [7. Secrets](#7-secrets) · [8. Which tool when](#8-which-tool-when) · [9. Explaining it in an interview](#9-explaining-it-in-an-interview) · [10. Words used here](#10-words-used-here)
 

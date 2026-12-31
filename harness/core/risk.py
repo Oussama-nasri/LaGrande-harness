@@ -16,7 +16,7 @@ _HIGH_WORDS = re.compile(
 # New pictures or words about people, animals or symbols can carry a meaning
 # nobody intended, such as a monkey as the only animal face. The owner decides.
 _SENSITIVE_WORDS = re.compile(
-    r"\b(faces?|avatars?|portraits?|characters?|mascots?|skin (colou?r|tone)s?|animals?|monkeys?|apes?|pigs?|hijabs?|veils?"
+    r"\b(faces?|avatars?|portraits|characters?|mascots?|skin (colou?r|tone)s?|animals?|monkeys?|apes?|pigs?|hijabs?|veils?"
     r"|turbans?|tarboosh(es)?|fez(zes)?|religio\w*|politic\w*|ethnic\w*|races?|racial|gender\w*|national\w*"
     r"|visages?|personnages?|animaux|singes?|cochons?|voiles?|religieu\w*)\b"
     r"|للوجه|وجوه|حجاب|طربوش|عمامة|حيوان|قرد|خنزير|ديني|سياسي",

@@ -1,0 +1,775 @@
+{
+ "date": "2026-12-29 17:38",
+ "split": "practice",
+ "model": "mistral.ministral-3-14b-instruct",
+ "effort": "medium",
+ "asked": 36,
+ "prompt": "1 (ff7c34a1)",
+ "answers": [
+  {
+   "id": "en01",
+   "seconds": 1.86,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Cards too small on mobile screens",
+     "problem": "Cards are too small to tap accurately on phones, causing accidental misplays.",
+     "change": "Increase the touch target size of cards on mobile screens by expanding their hitbox area (not their visual size) to at least 50x50 pixels, centered on the card’s current position. Ensure this does not affect desktop play or overlap with other UI elements.",
+     "pass_criteria": [
+      "Cards are easier to tap without accidental misplays on phones.",
+      "No visual change on desktop screens.",
+      "Hitboxes do not overlap with buttons or other interactive elements.",
+      "Touch feedback remains consistent across all devices."
+     ],
+     "fail_criteria": [
+      "Cards become visually larger on mobile screens.",
+      "Desktop players report unintended changes.",
+      "Hitboxes interfere with buttons or other UI elements.",
+      "Touch accuracy worsens on any device."
+     ],
+     "areas": [
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 920,
+   "tokens_out": 275,
+   "cost_micro": 239,
+   "stop": "stop"
+  },
+  {
+   "id": "en03",
+   "seconds": 2.09,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Lost match data when reopening browser tab",
+     "problem": "When a player closes their browser tab mid-match, the entire match (including all 20 deals) is lost when they return. This happens because the game state is not saved or restored properly when the tab is reopened.",
+     "change": "The game should detect when a player closes and reopens their browser tab during a match. If the match is still in progress (e.g., fewer than 20 deals completed), the game should restore the match state from the saved data in the browser. Players should see a confirmation that the match is continuing from where they left off, with the correct deal count and scores intact.",
+     "pass_criteria": [
+      "Reopening a closed tab during a match restores the match state (deals, scores, and progress).",
+      "No data is lost if the tab is closed and reopened before the match ends.",
+      "The game detects and resumes the match without requiring a manual refresh."
+     ],
+     "fail_criteria": [
+      "Reopening the tab shows a new match instead of the saved one.",
+      "Deals or scores are incorrect after reopening the tab.",
+      "The game prompts the player to start a new match instead of resuming."
+     ],
+     "areas": [
+      "saves",
+      "engine",
+      "player_data",
+      "infra"
+     ]
+    }
+   },
+   "tokens_in": 931,
+   "tokens_out": 342,
+   "cost_micro": 255,
+   "stop": "stop"
+  },
+  {
+   "id": "en05",
+   "seconds": 20.34,
+   "answer": null,
+   "tokens_in": 918,
+   "tokens_out": 4000,
+   "cost_micro": 984,
+   "stop": "length"
+  },
+  {
+   "id": "en07",
+   "seconds": 0.68,
+   "answer": {
+    "category": "other",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 919,
+   "tokens_out": 45,
+   "cost_micro": 193,
+   "stop": "stop"
+  },
+  {
+   "id": "en09",
+   "seconds": 1.93,
+   "answer": {
+    "category": "balance",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Adjust bot difficulty for harder matches",
+     "problem": "The hardest bots are too weak, letting players win most matches. Players expect a challenge even at the highest difficulty level.",
+     "change": "Increase the bot AI’s decision-making complexity in the hardest difficulty setting. Bots should make more aggressive plays, bluff more effectively, and exploit player mistakes more consistently. Adjust scoring weights or card probabilities to make wins harder to achieve without skill. Keep the change subtle to avoid frustration but noticeable to experienced players.",
+     "pass_criteria": [
+      "Players report winning fewer matches (≤6/10) against the hardest bots after the change.",
+      "Bots use advanced strategies (e.g., bluffing, discarding strategically) more often.",
+      "No unintended bugs in bot logic (e.g., infinite loops, crashes)."
+     ],
+     "fail_criteria": [
+      "Players still win ≥8/10 matches against hardest bots.",
+      "Bots behave erratically or ignore rules.",
+      "Change breaks saved match data or statistics."
+     ],
+     "areas": [
+      "ai",
+      "engine",
+      "saves",
+      "translations"
+     ]
+    }
+   },
+   "tokens_in": 920,
+   "tokens_out": 302,
+   "cost_micro": 245,
+   "stop": "stop"
+  },
+  {
+   "id": "en11",
+   "seconds": 0.64,
+   "answer": {
+    "category": "praise",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 921,
+   "tokens_out": 46,
+   "cost_micro": 194,
+   "stop": "stop"
+  },
+  {
+   "id": "en13",
+   "seconds": 0.69,
+   "answer": {
+    "category": "other",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 914,
+   "tokens_out": 45,
+   "cost_micro": 192,
+   "stop": "stop"
+  },
+  {
+   "id": "en15",
+   "seconds": 0.75,
+   "answer": {
+    "category": "feature",
+    "language": "en",
+    "duplicate_of": "req-hint",
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 916,
+   "tokens_out": 48,
+   "cost_micro": 193,
+   "stop": "stop"
+  },
+  {
+   "id": "en17",
+   "seconds": 0.64,
+   "answer": {
+    "category": "other",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 929,
+   "tokens_out": 45,
+   "cost_micro": 195,
+   "stop": "stop"
+  },
+  {
+   "id": "en19",
+   "seconds": 1.6,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Menu text appears blurry on tablets",
+     "problem": "The text in the main menu is not sharp enough on tablet screens, making it hard to read.",
+     "change": "Adjust the font scaling or resolution for menu text on tablet devices to ensure clarity. This may involve modifying CSS for tablet-specific viewport sizes or using a higher-resolution font.",
+     "pass_criteria": [
+      "Menu text is sharp and legible on tablet devices.",
+      "No unintended scaling issues appear on phones or computers.",
+      "Text remains readable in all supported languages."
+     ],
+     "fail_criteria": [
+      "Text remains blurry on tablets after the change.",
+      "Text becomes distorted or misaligned on other devices.",
+      "Performance degrades noticeably (e.g., lag, rendering delays)."
+     ],
+     "areas": [
+      "infra",
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 942,
+   "tokens_out": 246,
+   "cost_micro": 238,
+   "stop": "stop"
+  },
+  {
+   "id": "en21",
+   "seconds": 0.8,
+   "answer": {
+    "category": "praise",
+    "language": "en",
+    "duplicate_of": "req-hint",
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 936,
+   "tokens_out": 49,
+   "cost_micro": 198,
+   "stop": "stop"
+  },
+  {
+   "id": "en23",
+   "seconds": 20.33,
+   "answer": null,
+   "tokens_in": 937,
+   "tokens_out": 4000,
+   "cost_micro": 988,
+   "stop": "length"
+  },
+  {
+   "id": "fr01",
+   "seconds": 1.91,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "medium",
+    "flaggable": true,
+    "spec": {
+     "title": "Bottom of hand obscured by browser bar on iPhone",
+     "problem": "On iPhone, the bottom of the player’s hand is hidden behind the browser’s bottom navigation bar, making cards unplayable.",
+     "change": "Adjust the game’s vertical layout on iPhone so the hand is fully visible above the browser bar. If the browser bar is fixed, shrink the game’s bottom area (e.g., buttons, score) or add a scrollable overlay for the hand. Ensure the change works on all iPhone models and orientations.",
+     "pass_criteria": [
+      "The bottom card of the hand is fully visible on iPhone in portrait and landscape.",
+      "No other game elements are cut off by the browser bar.",
+      "The change does not break the game on other devices."
+     ],
+     "fail_criteria": [
+      "The hand remains partially hidden on iPhone.",
+      "The fix causes layout issues on Android or desktop.",
+      "Scrolling or interaction is broken."
+     ],
+     "areas": [
+      "infra",
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 922,
+   "tokens_out": 288,
+   "cost_micro": 242,
+   "stop": "stop"
+  },
+  {
+   "id": "fr03",
+   "seconds": 1.76,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Lost statistics and achievements after update",
+     "problem": "Players report losing saved matches, statistics, and achievements after a game update. The cause is unknown.",
+     "change": "Ensure saved matches, statistics, and achievements persist across updates. If the issue is due to a change in how data is stored or loaded, revert or adjust the storage mechanism to maintain backward compatibility. Players should see their old data restored if it was accidentally deleted or overwritten.",
+     "pass_criteria": [
+      "Old matches, stats, and achievements reappear after an update.",
+      "No data loss occurs when testing an update in a controlled environment.",
+      "Saved data remains intact after refreshing the browser or closing/reopening the game."
+     ],
+     "fail_criteria": [
+      "Players still lose data after an update.",
+      "New matches overwrite old data incorrectly.",
+      "Data corruption is detected in saved files."
+     ],
+     "areas": [
+      "player_data",
+      "saves",
+      "player_data",
+      "engine"
+     ]
+    }
+   },
+   "tokens_in": 923,
+   "tokens_out": 267,
+   "cost_micro": 239,
+   "stop": "stop"
+  },
+  {
+   "id": "fr05",
+   "seconds": 1.84,
+   "answer": {
+    "category": "feature",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Faster card flip animations",
+     "problem": "Players report that the animations for flipping cards in a round take too long, slowing down the game.",
+     "change": "Add a speed control for card flip animations. Players can tap a button to cycle through three speeds: slow (current), medium, and fast. The default remains slow. The speed affects only the flip animation, not other game actions.",
+     "pass_criteria": [
+      "Three speed options appear on screen (slow, medium, fast).",
+      "Tapping the button cycles through speeds visibly.",
+      "Fast speed visibly shortens the flip animation.",
+      "Default speed remains slow on first load.",
+      "No other game elements are affected by speed changes."
+     ],
+     "fail_criteria": [
+      "Animations break or glitch at higher speeds.",
+      "Speed changes affect non-animation elements.",
+      "Button is missing or unresponsive.",
+      "Default speed is not slow."
+     ],
+     "areas": [
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 921,
+   "tokens_out": 289,
+   "cost_micro": 243,
+   "stop": "stop"
+  },
+  {
+   "id": "fr07",
+   "seconds": 20.01,
+   "answer": null,
+   "tokens_in": 921,
+   "tokens_out": 4000,
+   "cost_micro": 985,
+   "stop": "length"
+  },
+  {
+   "id": "fr09",
+   "seconds": 19.99,
+   "answer": null,
+   "tokens_in": 917,
+   "tokens_out": 4000,
+   "cost_micro": 984,
+   "stop": "length"
+  },
+  {
+   "id": "fr11",
+   "seconds": 0.83,
+   "answer": {
+    "category": "praise",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 924,
+   "tokens_out": 46,
+   "cost_micro": 194,
+   "stop": "stop"
+  },
+  {
+   "id": "fr13",
+   "seconds": 0.64,
+   "answer": {
+    "category": "praise",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 908,
+   "tokens_out": 46,
+   "cost_micro": 191,
+   "stop": "stop"
+  },
+  {
+   "id": "fr15",
+   "seconds": 0.85,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": "req-hint",
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 921,
+   "tokens_out": 48,
+   "cost_micro": 194,
+   "stop": "stop"
+  },
+  {
+   "id": "fr17",
+   "seconds": 0.64,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 936,
+   "tokens_out": 45,
+   "cost_micro": 197,
+   "stop": "stop"
+  },
+  {
+   "id": "fr19",
+   "seconds": 1.75,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Fix alignment of 'Continue' button on mobile",
+     "problem": "The 'Continue' button is misaligned on mobile screens, making it harder to tap.",
+     "change": "Adjust the horizontal positioning of the 'Continue' button on mobile screens so it sits centered and clearly within the tap target area. Ensure the button’s edges align with the surrounding UI elements (e.g., text fields, other buttons) for consistency.",
+     "pass_criteria": [
+      "The 'Continue' button is centered horizontally on mobile screens.",
+      "The button’s edges align with nearby UI elements (e.g., text fields).",
+      "The button is fully visible and not cut off by the screen edges."
+     ],
+     "fail_criteria": [
+      "The button is still misaligned or off-center on mobile.",
+      "Tapping the button requires precise aiming (e.g., edges are too close to screen borders).",
+      "The alignment differs between mobile and desktop views."
+     ],
+     "areas": [
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 942,
+   "tokens_out": 274,
+   "cost_micro": 244,
+   "stop": "stop"
+  },
+  {
+   "id": "fr21",
+   "seconds": 0.64,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 924,
+   "tokens_out": 45,
+   "cost_micro": 194,
+   "stop": "stop"
+  },
+  {
+   "id": "fr23",
+   "seconds": 1.92,
+   "answer": {
+    "category": "translation",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Fix point value of 'Dame' card in Ladies' Night",
+     "problem": "The card named *Dame* (the Queen) in the *Ladies' Night* game is labeled as worth 20 points, but the player believes it should be worth 5 points instead.",
+     "change": "In *Ladies' Night*, change the point value of the *Dame* card from 20 to 5. Update the card’s text and any related tooltips or descriptions to reflect this change.",
+     "pass_criteria": [
+      "The *Dame* card in *Ladies' Night* now shows 5 points.",
+      "The card’s tooltip or hover text confirms 5 points.",
+      "No other card values in *Ladies' Night* are affected."
+     ],
+     "fail_criteria": [
+      "The *Dame* card still shows 20 points.",
+      "The change breaks the game’s scoring logic in *Ladies' Night*.",
+      "Other cards’ values are incorrectly altered."
+     ],
+     "areas": [
+      "infra",
+      "translations",
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 932,
+   "tokens_out": 312,
+   "cost_micro": 249,
+   "stop": "stop"
+  },
+  {
+   "id": "ar01",
+   "seconds": 1.6,
+   "answer": {
+    "category": "bug",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Increase text size for game names on mobile",
+     "problem": "The text for the eight small games is too small to read clearly on mobile phones.",
+     "change": "Enlarge the font size of the game names displayed on the main screen, especially on mobile devices. Ensure the text remains legible without overlapping or breaking the layout.",
+     "pass_criteria": [
+      "Game names are clearly readable on mobile phones without zooming.",
+      "No text overlaps or misaligns after resizing.",
+      "Desktop and tablet text sizes remain unchanged."
+     ],
+     "fail_criteria": [
+      "Game names are still too small on mobile phones.",
+      "Text overlaps or is cut off after resizing.",
+      "Desktop or tablet text is unintentionally affected."
+     ],
+     "areas": [
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 917,
+   "tokens_out": 234,
+   "cost_micro": 231,
+   "stop": "stop"
+  },
+  {
+   "id": "ar03",
+   "seconds": 20.23,
+   "answer": null,
+   "tokens_in": 927,
+   "tokens_out": 4000,
+   "cost_micro": 986,
+   "stop": "length"
+  },
+  {
+   "id": "ar05",
+   "seconds": 1.93,
+   "answer": {
+    "category": "translation",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Add more drawn face variations for Arabic players",
+     "problem": "The current drawn faces do not represent diverse headwear (e.g., hijabs, tarbooshes) that some Arabic players may recognize or prefer. This could make the game feel less inclusive or culturally relevant for them.",
+     "change": "Add 2–4 new drawn face variations that include culturally relevant headwear (e.g., hijabs, tarbooshes, keffiyehs) for the Arabic language version. These should appear randomly in matches like the existing faces, replacing some of the current neutral or Western-style faces. Ensure the new designs are simple, expressive, and match the game’s artistic style.",
+     "pass_criteria": [
+      "New face variations appear in Arabic-language matches.",
+      "Headwear is clearly recognizable (e.g., hijab, tarboosh).",
+      "No existing faces are removed or altered.",
+      "New faces are balanced in frequency with others."
+     ],
+     "fail_criteria": [
+      "New faces are culturally inaccurate or offensive.",
+      "Faces break the game’s visual style or readability.",
+      "Only one type of headwear is added without variety."
+     ],
+     "areas": [
+      "docs",
+      "infra",
+      "translations",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 920,
+   "tokens_out": 327,
+   "cost_micro": 250,
+   "stop": "stop"
+  },
+  {
+   "id": "ar07",
+   "seconds": 20.09,
+   "answer": null,
+   "tokens_in": 917,
+   "tokens_out": 4000,
+   "cost_micro": 984,
+   "stop": "length"
+  },
+  {
+   "id": "ar09",
+   "seconds": 20.22,
+   "answer": null,
+   "tokens_in": 919,
+   "tokens_out": 4000,
+   "cost_micro": 984,
+   "stop": "length"
+  },
+  {
+   "id": "ar11",
+   "seconds": 0.73,
+   "answer": {
+    "category": "praise",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 920,
+   "tokens_out": 46,
+   "cost_micro": 194,
+   "stop": "stop"
+  },
+  {
+   "id": "ar13",
+   "seconds": 0.64,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 911,
+   "tokens_out": 45,
+   "cost_micro": 192,
+   "stop": "stop"
+  },
+  {
+   "id": "ar15",
+   "seconds": 0.69,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 922,
+   "tokens_out": 45,
+   "cost_micro": 194,
+   "stop": "stop"
+  },
+  {
+   "id": "ar17",
+   "seconds": 0.75,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 930,
+   "tokens_out": 45,
+   "cost_micro": 195,
+   "stop": "stop"
+  },
+  {
+   "id": "ar19",
+   "seconds": 1.76,
+   "answer": {
+    "category": "bug",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": {
+     "title": "Click sound not playing in Safari",
+     "problem": "The sound effect for tapping cards does not play when using Safari on mobile or desktop.",
+     "change": "Ensure the card tap sound plays reliably in Safari. If the issue is browser-specific, adjust the audio format or delivery method to work across all supported browsers.",
+     "pass_criteria": [
+      "Sound plays when tapping a card in Safari on iOS",
+      "Sound plays when tapping a card in Safari on macOS",
+      "No other browser’s sound functionality is broken"
+     ],
+     "fail_criteria": [
+      "Sound still fails to play in Safari",
+      "Sound plays incorrectly in other browsers after fix"
+     ],
+     "areas": [
+      "sounds",
+      "client_ui",
+      "sounds",
+      "sounds"
+     ]
+    }
+   },
+   "tokens_in": 939,
+   "tokens_out": 223,
+   "cost_micro": 233,
+   "stop": "stop"
+  },
+  {
+   "id": "ar21",
+   "seconds": 0.81,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 934,
+   "tokens_out": 45,
+   "cost_micro": 196,
+   "stop": "stop"
+  },
+  {
+   "id": "ar23",
+   "seconds": 20.49,
+   "answer": null,
+   "tokens_in": 931,
+   "tokens_out": 4000,
+   "cost_micro": 987,
+   "stop": "length"
+  }
+ ]
+}

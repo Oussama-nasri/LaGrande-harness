@@ -8,6 +8,8 @@ dependencies = []
 
 [project.optional-dependencies]
 aws = ["anthropic[bedrock]>=2.25,<3", "botocore[crt]"]
+# Only for the tests of the AWS parts, and to print or deploy infra/.
+dev = ["boto3", "moto[dynamodb]", "aws-cdk-lib>=2.280,<3"]
 
 [build-system]
 requires = ["setuptools>=77"]

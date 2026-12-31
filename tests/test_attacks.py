@@ -103,7 +103,7 @@ class Attacks(Case):
     def test_the_trace_page_runs_no_code(self):
         self.answer_with(spec(title="<script>alert(1)</script><img src=x onerror=alert(1)>"))
         rid = self.send()
-        folder = Path(self.store.path).parent / "trace"
+        folder = self.folder / "trace"
         write_pages(self.store, folder)
         for page in ("index", rid):
             html = (folder / f"{page}.html").read_text(encoding="utf-8")

@@ -10,6 +10,7 @@ repaired by calling it again.
 """
 import hashlib
 import secrets
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 
@@ -42,6 +43,7 @@ class Settings:
     keep_feedback_days: float = 90
     lease_seconds: float = 300  # how long a crashed step stays claimed
     max_step_failures: int = 5
+    can_build: bool = True  # False: approved ideas have nowhere to go yet, so there is no button for it
 
 
 class Waiting(Exception):
@@ -112,6 +114,8 @@ class Orchestrator:
         def move(to: State, **data):
             self._move(req, to, code=code, **data)
         match code.action:
+            case "approve_spec" if not self.cfg.can_build:
+                return "Building is not possible yet."
             case "approve_spec" if req.data["risk"] == "high" and not req.data.get("confirming"):
                 move(State.AWAITING_SPEC_APPROVAL, confirming=True)
                 return "High risk: please confirm."
@@ -174,10 +178,13 @@ class Orchestrator:
             return True
         raise Conflict
 
-    def tick(self) -> None:
-        """Runs now and then: finishes what a crash left, and lets time pass."""
+    def tick(self, time_left: Callable[[], bool] = lambda: True) -> None:
+        """Runs now and then: finishes what a crash left, and lets time pass.
+        Takes up no new request once `time_left` says no."""
         self.store.purge_feedback(self.clock.now() - self.cfg.keep_feedback_days * DAY)
         for req in self.store.unfinished():
+            if not time_left():
+                break
             self.advance(req.id)
         if not self.store.stopped():
             self._digest()
@@ -215,10 +222,13 @@ class Orchestrator:
     def _quiet_line(self, req: Request) -> str:
         """The player's words go to the owner's phone only, and on one line, so
         that they cannot pass for a message from the harness."""
+        return f"{req.id}: {req.data['quiet']}\n{self._words(req)}"
+
+    def _words(self, req: Request) -> str:
         fb = self.store.feedback(req.id)
         words = " ".join("".join(c if c.isprintable() else " " for c in fb.text).split()) if fb else "(deleted)"
         said = words[:SNIPPET] + ("..." if len(words) > SNIPPET else "")
-        return f"{req.id}: {req.data['quiet']}\nPlayer: \"{said}\""
+        return f"Player: \"{said}\""
 
     def kill(self) -> list[str]:
         """Stops everything. Returns what could not be stopped."""
@@ -288,6 +298,11 @@ class Orchestrator:
                 if late:
                     self._move(req, State.EXPIRED, reason="no answer in time")
                     return True
+                if not self.cfg.can_build:
+                    why = "; ".join(d["risk_why"])
+                    self._ask(req, "New request", f"{d['spec_text']}\n\nRisk: {d['risk']}{f' ({why})' if why else ''}. It is kept until building is possible.",
+                              ("Reject", "reject_spec"))
+                    return False
                 again = "Please confirm. " if d.get("confirming") else ""
                 why = f" ({'; '.join(d['risk_why'])})" if d["risk_why"] else ""
                 self._ask(req, f"{again}Risk: {d['risk']}{why}", d["spec_text"],
@@ -322,10 +337,12 @@ class Orchestrator:
                 return False
         return True
 
-    @staticmethod
-    def _story(req: Request) -> str:
-        title = req.data.get("spec", {}).get("title", f"Request {req.id}")
-        return f"{title}\n\nWhy: {req.data.get('reason', 'unknown')}."
+    def _story(self, req: Request) -> str:
+        why = f"Why: {req.data.get('reason', 'unknown')}."
+        if "spec" in req.data:
+            return f"{req.data['spec']['title']}\n\n{why}"
+        # Without a spec, the player's own words are all there is to go by.
+        return f"Request {req.id}\n\n{why}\n{self._words(req)}"
 
     def _run_triage(self, key: str) -> dict:
         rid = key.split(":")[0]

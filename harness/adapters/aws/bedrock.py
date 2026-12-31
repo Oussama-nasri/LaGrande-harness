@@ -5,7 +5,7 @@ one model and nothing else.
 """
 import json
 
-from ...triage import INSTRUCTIONS, SCHEMA, user_turn
+from ...triage import INSTRUCTIONS, SCHEMA, plain, user_turn
 
 #: The US profile: Ohio does not serve this model itself, so AWS picks a region
 #: in the US. The global profile is 10% cheaper, but sends feedback anywhere.
@@ -49,7 +49,7 @@ class BedrockTriage:
         answer = None  # refused, cut off or unreadable: check_triage turns it down
         if reply.stop_reason == "end_turn":
             try:
-                answer = json.loads("".join(b.text for b in reply.content if b.type == "text"))
+                answer = plain(json.loads("".join(b.text for b in reply.content if b.type == "text")))
             except ValueError:
                 pass
         used = reply.usage

@@ -18,6 +18,7 @@ _SPEC_KEYS = {"title", "problem", "change", "pass_criteria", "fail_criteria", "a
 
 #: Visible marks that models like to use, and their plain form.
 _TYPOGRAPHY = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"', "\u2013": "-", "\u2014": "-",
+                             "\u2010": "-", "\u2011": "-",
                              "\u2026": "...", "\u00d7": "x", "\u2265": ">=", "\u2264": "<="})
 
 

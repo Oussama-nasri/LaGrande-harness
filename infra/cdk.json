@@ -1,0 +1,9 @@
+{
+  "app": "python app.py",
+  "context": {
+    "gameOrigins": "https://d14trmss0zt5gs.cloudfront.net",
+    "model": "gpt-oss-120b",
+    "aiCapUsd": 3,
+    "budgetUsd": 5
+  }
+}

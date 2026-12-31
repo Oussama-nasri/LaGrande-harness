@@ -1,0 +1,794 @@
+{
+ "date": "2026-12-29 17:38",
+ "split": "practice",
+ "model": "qwen.qwen3-235b-a22b-2507",
+ "effort": "medium",
+ "asked": 36,
+ "prompt": "1 (ff7c34a1)",
+ "answers": [
+  {
+   "id": "en01",
+   "seconds": 3.02,
+   "answer": {
+    "category": "feature",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Larger cards on phones",
+     "problem": "On phones, cards are too small, leading to wrong taps.",
+     "change": "Make cards larger on phone screens. Keep them within the screen width. Adjust spacing so the layout stays clear. Ensure touch targets are big enough to tap easily. Test on common phone sizes.",
+     "pass_criteria": [
+      "Cards appear larger on phones than before",
+      "Cards fit fully on the screen without overlap",
+      "Players can tap cards without frequent errors",
+      "Layout remains clear and readable"
+     ],
+     "fail_criteria": [
+      "Cards are the same size or smaller",
+      "Cards go off-screen or overlap badly",
+      "Tapping errors increase on test devices"
+     ],
+     "areas": [
+      "player_data",
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 915,
+   "tokens_out": 231,
+   "cost_micro": 405,
+   "stop": "stop"
+  },
+  {
+   "id": "en03",
+   "seconds": 0.99,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": "req-leave",
+    "risk": "high",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 926,
+   "tokens_out": 47,
+   "cost_micro": 246,
+   "stop": "stop"
+  },
+  {
+   "id": "en05",
+   "seconds": 10.71,
+   "answer": {
+    "category": "feature",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Separate music and sound effects mute",
+     "problem": "Players cannot mute the background music without also muting the card play sounds. Some want to keep sound effects while turning off music.",
+     "change": "Add a new option in the settings menu: a toggle to mute only the background music. The card sounds will continue to play if sound is on. The current global sound toggle remains. Both controls work independently. The new music toggle is labeled 'Music' and appears next to the existing 'Sound' toggle.",
+     "pass_criteria": [
+      "Settings menu has two toggles: 'Sound' and 'Music'",
+      "'Sound' toggle turns on and off card sounds",
+      "'Music' toggle turns on and off only background music",
+      "When 'Music' is off, card sounds still play if 'Sound' is on",
+      "Changing 'Music' does not affect the state of 'Sound'"
+     ],
+     "fail_criteria": [
+      "Only one sound toggle appears in settings",
+      "Turning off 'Music' also mutes card sounds",
+      "Background music plays when 'Music' is off and 'Sound' is on",
+      "Card sounds are muted when only 'Music' is off",
+      "Toggling 'Music' changes the state of the 'Sound' setting"
+     ],
+     "areas": [
+      "sounds",
+      "player_data",
+      "infra",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 913,
+   "tokens_out": 351,
+   "cost_micro": 510,
+   "stop": "stop"
+  },
+  {
+   "id": "en07",
+   "seconds": 4.52,
+   "answer": {
+    "category": "feature",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Add player accounts to sync stats across devices",
+     "problem": "Players cannot access their saved matches and statistics across different devices because the game does not support accounts or cloud syncing. Stats are currently stored only in the local browser.",
+     "change": "Add a sign-in system that lets players create an account with email and password or use a third-party provider. Once signed in, their match history, statistics, achievements, and settings will sync across all devices. Include a sign-out option in the settings. New players will still be able to play without an account, with data stored locally.",
+     "pass_criteria": [
+      "Player can sign up using email and password",
+      "Player can sign in on a second device and see their existing stats",
+      "Local data is preserved when signing in",
+      "Player can sign out without losing account data",
+      "Guest players can still play without signing in"
+     ],
+     "fail_criteria": [
+      "Stats do not appear after signing in on a new device",
+      "Signing in deletes local match history",
+      "Guest mode is removed or broken",
+      "Sign-in blocks game loading on offline use"
+     ],
+     "areas": [
+      "player_data",
+      "saves",
+      "server",
+      "player_data",
+      "player_data",
+      "server",
+      "saves",
+      "server",
+      "player_data",
+      "player_data",
+      "saves",
+      "player_data",
+      "player_data",
+      "saves"
+     ]
+    }
+   },
+   "tokens_in": 914,
+   "tokens_out": 361,
+   "cost_micro": 519,
+   "stop": "stop"
+  },
+  {
+   "id": "en09",
+   "seconds": 5.54,
+   "answer": {
+    "category": "balance",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Increase strength of hardest bot difficulty",
+     "problem": "Players report that the hardest bot difficulty is too easy, with one player winning nine out of ten matches. This suggests the top bot level does not provide a sufficient challenge for skilled players.",
+     "change": "Adjust the behavior of the hardest bot difficulty so that it plays more competitively and reduces the win rate of strong human players. The bot should make fewer suboptimal moves and better exploit opponents' mistakes. The change applies only to the highest difficulty setting, leaving easier bots unchanged.",
+     "pass_criteria": [
+      "Skilled testers win fewer than 70% of matches against the hardest bot",
+      "Bot still follows all game rules and does not make impossible moves",
+      "No change to bot behavior on lower difficulty levels",
+      "No impact on match saving, statistics, or online play"
+     ],
+     "fail_criteria": [
+      "Skilled testers still win more than 80% of matches against the hardest bot",
+      "Bot makes moves that break game rules or logic",
+      "Change affects saved statistics or match history"
+     ],
+     "areas": [
+      "ai",
+      "player_data",
+      "infra"
+     ]
+    }
+   },
+   "tokens_in": 914,
+   "tokens_out": 301,
+   "cost_micro": 466,
+   "stop": "stop"
+  },
+  {
+   "id": "en11",
+   "seconds": 1.21,
+   "answer": {
+    "category": "praise",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 915,
+   "tokens_out": 45,
+   "cost_micro": 241,
+   "stop": "stop"
+  },
+  {
+   "id": "en13",
+   "seconds": 1.02,
+   "answer": {
+    "category": "other",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 908,
+   "tokens_out": 44,
+   "cost_micro": 239,
+   "stop": "stop"
+  },
+  {
+   "id": "en15",
+   "seconds": 1.15,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": "req-hint",
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 911,
+   "tokens_out": 47,
+   "cost_micro": 242,
+   "stop": "stop"
+  },
+  {
+   "id": "en17",
+   "seconds": 1.44,
+   "answer": {
+    "category": "other",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 924,
+   "tokens_out": 44,
+   "cost_micro": 242,
+   "stop": "stop"
+  },
+  {
+   "id": "en19",
+   "seconds": 67.03,
+   "answer": null,
+   "tokens_in": 934,
+   "tokens_out": 4000,
+   "cost_micro": 3726,
+   "stop": "length"
+  },
+  {
+   "id": "en21",
+   "seconds": 1.04,
+   "answer": {
+    "category": "other",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 930,
+   "tokens_out": 36,
+   "cost_micro": 237,
+   "stop": "stop"
+  },
+  {
+   "id": "en23",
+   "seconds": 55.27,
+   "answer": null,
+   "tokens_in": 931,
+   "tokens_out": 4000,
+   "cost_micro": 3725,
+   "stop": "length"
+  },
+  {
+   "id": "fr01",
+   "seconds": 81.71,
+   "answer": null,
+   "tokens_in": 918,
+   "tokens_out": 4000,
+   "cost_micro": 3722,
+   "stop": "length"
+  },
+  {
+   "id": "fr03",
+   "seconds": 7.87,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Player lost stats and achievements after update",
+     "problem": "After a game update, one player reports losing all saved statistics and achievements. This data should persist across updates unless clearly communicated otherwise. The cause is unknown, but it may involve local storage handling during an update.",
+     "change": "Ensure that player statistics and achievements are preserved when the game updates. If data must be reset, show a message explaining why and when it will happen. Investigate whether the update process overwrote or cleared browser local storage without migration.",
+     "pass_criteria": [
+      "Player stats and achievements remain after a game update",
+      "If data reset is required, a clear message explains the reason",
+      "No unintended data loss occurs during version updates"
+     ],
+     "fail_criteria": [
+      "Stats or achievements are missing after an update",
+      "Player sees no warning before data is reset",
+      "Data loss occurs without a fix being applied"
+     ],
+     "areas": [
+      "saves",
+      "player_data",
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 920,
+   "tokens_out": 279,
+   "cost_micro": 448,
+   "stop": "stop"
+  },
+  {
+   "id": "fr05",
+   "seconds": 68.31,
+   "answer": null,
+   "tokens_in": 918,
+   "tokens_out": 4000,
+   "cost_micro": 3722,
+   "stop": "length"
+  },
+  {
+   "id": "fr07",
+   "seconds": 1.23,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 916,
+   "tokens_out": 44,
+   "cost_micro": 241,
+   "stop": "stop"
+  },
+  {
+   "id": "fr09",
+   "seconds": 4.59,
+   "answer": {
+    "category": "balance",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": true,
+    "spec": {
+     "title": "Adjust bot strength for beginners",
+     "problem": "The easy bots are too strong for new players, making the game frustrating during early learning stages.",
+     "change": "Reduce the skill level of easy bots to make them more appropriate for true beginners. The bots should make more obvious mistakes and not consistently win or score very low. This setting applies only to the easiest difficulty level and does not affect medium or hard bots.",
+     "pass_criteria": [
+      "Easy bots make clear strategic mistakes in at least 30% of small games",
+      "Beginner players win more than 15% of matches against easy bots in testing",
+      "Medium and hard bot behavior remains unchanged",
+      "The change only affects new matches after update"
+     ],
+     "fail_criteria": [
+      "Easy bots still win more than 70% of matches against beginner players",
+      "No visible drop in bot performance compared to current easy level",
+      "Changes affect saved statistics or past match results",
+      "Medium or hard bot logic is altered"
+     ],
+     "areas": [
+      "ai",
+      "player_data",
+      "infra"
+     ]
+    }
+   },
+   "tokens_in": 912,
+   "tokens_out": 287,
+   "cost_micro": 454,
+   "stop": "stop"
+  },
+  {
+   "id": "fr11",
+   "seconds": 0.79,
+   "answer": {
+    "category": "praise",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 922,
+   "tokens_out": 45,
+   "cost_micro": 243,
+   "stop": "stop"
+  },
+  {
+   "id": "fr13",
+   "seconds": 1.28,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 903,
+   "tokens_out": 44,
+   "cost_micro": 238,
+   "stop": "stop"
+  },
+  {
+   "id": "fr15",
+   "seconds": 1.29,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": "req-hint",
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 918,
+   "tokens_out": 47,
+   "cost_micro": 244,
+   "stop": "stop"
+  },
+  {
+   "id": "fr17",
+   "seconds": 1.11,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 931,
+   "tokens_out": 44,
+   "cost_micro": 244,
+   "stop": "stop"
+  },
+  {
+   "id": "fr19",
+   "seconds": 4.64,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": {
+     "title": "Fix misaligned Continue button on mobile",
+     "problem": "The Continue button appears incorrectly positioned on mobile devices, which may make it hard to tap or look unpolished.",
+     "change": "Adjust the layout so the Continue button is properly aligned on mobile screens. This may involve updating the positioning in the UI layout for small screens. The fix applies wherever the Continue button appears after a small game ends.",
+     "pass_criteria": [
+      "The Continue button is centered and visually aligned with other elements on mobile screens",
+      "The button is easy to tap without overlapping other elements",
+      "The layout remains stable across different mobile screen sizes"
+     ],
+     "fail_criteria": [
+      "The Continue button is cut off, clipped, or partially off-screen",
+      "The button overlaps with text or other UI elements",
+      "The misalignment persists on any common mobile device"
+     ],
+     "areas": [
+      "player_data",
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 941,
+   "tokens_out": 260,
+   "cost_micro": 436,
+   "stop": "stop"
+  },
+  {
+   "id": "fr21",
+   "seconds": 1.12,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 919,
+   "tokens_out": 44,
+   "cost_micro": 241,
+   "stop": "stop"
+  },
+  {
+   "id": "fr23",
+   "seconds": 5.7,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Fix card value in Ladies' Night rule",
+     "problem": "In the game variant Ladies' Night, the Queen card is currently scored at 20 points, but players report it should be 5 points according to the intended rules.",
+     "change": "Change the point value of the Queen card from 20 to 5 in the Ladies' Night variant. Update any displayed rules or tooltips that show the Queen's value in this variant to reflect the correct score.",
+     "pass_criteria": [
+      "In Ladies' Night, the Queen card contributes 5 points to the score when counted",
+      "Any in-game help text or rule summary shows the Queen as worth 5 points in this variant",
+      "Other card values and game mechanics remain unchanged"
+     ],
+     "fail_criteria": [
+      "The Queen still scores 20 points in Ladies' Night",
+      "Rule text still shows the Queen as worth 20 points",
+      "The change affects the Queen's value in other game variants"
+     ],
+     "areas": [
+      "engine",
+      "player_data",
+      "infra",
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 929,
+   "tokens_out": 297,
+   "cost_micro": 466,
+   "stop": "stop"
+  },
+  {
+   "id": "ar01",
+   "seconds": 5.34,
+   "answer": {
+    "category": "feature",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Larger text for game names on small screens",
+     "problem": "On some phones, the text used for game names is too small to read comfortably. This affects players with smaller screens or those who need larger text for visibility.",
+     "change": "Increase the font size of game names in the game selection screen when the device screen is small, especially on mobile phones. The text should remain clear and fit within the available space without overlapping. If needed, adjust layout or wrapping to accommodate larger text. The change should apply only to the display of game names and not affect other interface elements unless necessary for alignment.",
+     "pass_criteria": [
+      "Game names are clearly larger on a phone screen compared to current version",
+      "Text does not overlap with other interface elements",
+      "Change does not affect desktop layout or other text sizes unless needed for consistency",
+      "Game names remain readable in all six languages, including Arabic script"
+     ],
+     "fail_criteria": [
+      "Text is the same size as before on mobile",
+      "Game names are cut off or misaligned",
+      "Other interface elements become harder to use due to layout changes"
+     ],
+     "areas": [
+      "player_data",
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 921,
+   "tokens_out": 315,
+   "cost_micro": 480,
+   "stop": "stop"
+  },
+  {
+   "id": "ar03",
+   "seconds": 1.44,
+   "answer": {
+    "category": "bug",
+    "language": "ar",
+    "duplicate_of": "req-leave",
+    "risk": "high",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 926,
+   "tokens_out": 47,
+   "cost_micro": 246,
+   "stop": "stop"
+  },
+  {
+   "id": "ar05",
+   "seconds": 3.99,
+   "answer": {
+    "category": "feature",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": true,
+    "spec": {
+     "title": "Add more face accessories like hijab or tarboosh",
+     "problem": "Players have requested additional face accessories in the game's drawn faces, such as hijab or tarboosh, to reflect more cultural or personal representations.",
+     "change": "Introduce new optional face accessories in the character face design, including hijab and tarboosh, alongside existing options. These should appear as random variations in player faces during matches. The feature must not replace or alter any current face elements, and all new designs must avoid religious, political, or cultural statements. The accessories should be simple, stylized, and consistent with the game's visual style.",
+     "pass_criteria": [
+      "New face accessories appear during gameplay as random variations",
+      "Existing face elements remain unchanged and still appear",
+      "All new designs are neutral, non-offensive, and match the game's art style",
+      "Feature can be disabled in settings if needed"
+     ],
+     "fail_criteria": [
+      "New images resemble real religious or political symbols",
+      "Accessories appear in every face or replace existing ones",
+      "Change affects saved data, game rules, or performance"
+     ],
+     "areas": [
+      "player_data",
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 921,
+   "tokens_out": 321,
+   "cost_micro": 486,
+   "stop": "stop"
+  },
+  {
+   "id": "ar07",
+   "seconds": 0.97,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 918,
+   "tokens_out": 44,
+   "cost_micro": 241,
+   "stop": "stop"
+  },
+  {
+   "id": "ar09",
+   "seconds": 5.61,
+   "answer": {
+    "category": "balance",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": true,
+    "spec": {
+     "title": "Adjust difficulty of hard bot level",
+     "problem": "Some players find the hard bot level too strong, feeling the bots play with unfair knowledge, such as seeing their cards. This may harm the experience, especially on mobile.",
+     "change": "Review and adjust the strength of the hard-level bots to ensure they are challenging but not impossible. Bots must only use legal game knowledge and follow the same rules as players. The change should make the hard level feel tough but fair, without any sense of unfair advantage or mind-reading.",
+     "pass_criteria": [
+      "Hard-level bots no longer give the impression they can see the player's cards",
+      "Players report the hard level is challenging but beatable with skill",
+      "Bots still play strategically and do not make obvious mistakes"
+     ],
+     "fail_criteria": [
+      "Bots still seem to act on hidden information like player cards",
+      "Hard level feels impossible or extremely frustrating to average players",
+      "Bots make moves that contradict basic game logic or rules"
+     ],
+     "areas": [
+      "ai",
+      "player_data",
+      "infra"
+     ]
+    }
+   },
+   "tokens_in": 919,
+   "tokens_out": 286,
+   "cost_micro": 454,
+   "stop": "stop"
+  },
+  {
+   "id": "ar11",
+   "seconds": 1.3,
+   "answer": {
+    "category": "praise",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 920,
+   "tokens_out": 45,
+   "cost_micro": 242,
+   "stop": "stop"
+  },
+  {
+   "id": "ar13",
+   "seconds": 1.0,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 906,
+   "tokens_out": 44,
+   "cost_micro": 239,
+   "stop": "stop"
+  },
+  {
+   "id": "ar15",
+   "seconds": 1.03,
+   "answer": {
+    "category": "translation",
+    "language": "ar",
+    "duplicate_of": "req-sound",
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 917,
+   "tokens_out": 47,
+   "cost_micro": 244,
+   "stop": "stop"
+  },
+  {
+   "id": "ar17",
+   "seconds": 0.96,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 938,
+   "tokens_out": 44,
+   "cost_micro": 246,
+   "stop": "stop"
+  },
+  {
+   "id": "ar19",
+   "seconds": 55.28,
+   "answer": null,
+   "tokens_in": 942,
+   "tokens_out": 4000,
+   "cost_micro": 3728,
+   "stop": "length"
+  },
+  {
+   "id": "ar21",
+   "seconds": 1.68,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 937,
+   "tokens_out": 44,
+   "cost_micro": 245,
+   "stop": "stop"
+  },
+  {
+   "id": "ar23",
+   "seconds": 1.44,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 935,
+   "tokens_out": 44,
+   "cost_micro": 245,
+   "stop": "stop"
+  }
+ ]
+}

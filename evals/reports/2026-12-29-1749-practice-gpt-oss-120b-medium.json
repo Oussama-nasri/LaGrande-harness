@@ -1,0 +1,946 @@
+{
+ "date": "2026-12-29 17:49",
+ "split": "practice",
+ "model": "openai.gpt-oss-120b",
+ "effort": "medium",
+ "asked": 36,
+ "prompt": "3 (383eaa5b)",
+ "answers": [
+  {
+   "id": "en01",
+   "seconds": 3.62,
+   "answer": {
+    "category": "feature",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Increase card size on mobile devices",
+     "problem": "On phones the playing cards are displayed very small, leading to frequent mis‑taps and difficulty selecting the intended card.",
+     "change": "Enlarge the visual size of the cards when the game is viewed on a phone or small screen. Adjust the layout so that cards remain fully visible and spaced without overlapping. Add an optional toggle in the settings to switch between default and larger card sizes.",
+     "pass_criteria": [
+      "Cards appear noticeably larger on phone screens.",
+      "Tap area matches the displayed card size, reducing accidental selections.",
+      "All cards remain fully visible and do not overlap other UI elements.",
+      "The optional toggle correctly switches between normal and larger card sizes."
+     ],
+     "fail_criteria": [
+      "Cards remain the same size on phones.",
+      "Tap mis‑hits persist at the same rate as before.",
+      "Cards overlap or are cut off after resizing.",
+      "The toggle does not change the card size."
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1111,
+   "tokens_out": 599,
+   "cost_micro": 527,
+   "stop": "stop"
+  },
+  {
+   "id": "en03",
+   "seconds": 5.0,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Match data lost when closing the browser tab",
+     "problem": "When a player closes the browser tab in the middle of a Grand Match, the current match disappears and all progress (e.g., 20 deals) is lost.",
+     "change": "Implement automatic saving of the ongoing match state to local storage after each deal. On game start, check for an incomplete saved match and restore it so the player can continue where they left off. Optionally display a brief notice that the match was restored.",
+     "pass_criteria": [
+      "Play several deals, close the tab, reopen the game, and the match resumes at the same deal.",
+      "All cards, scores, and turn order are identical to before closing the tab.",
+      "No new match is started automatically when a saved incomplete match exists."
+     ],
+     "fail_criteria": [
+      "Closing and reopening the tab starts a new match instead of restoring the previous one.",
+      "Any part of the match state (cards, scores, turn) is missing after reopening.",
+      "The game crashes or shows an error when trying to load a saved match."
+     ],
+     "areas": [
+      "client_ui",
+      "engine",
+      "saves"
+     ]
+    }
+   },
+   "tokens_in": 1121,
+   "tokens_out": 872,
+   "cost_micro": 692,
+   "stop": "stop"
+  },
+  {
+   "id": "en05",
+   "seconds": 4.42,
+   "answer": {
+    "category": "feature",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Add music mute toggle while keeping card sounds",
+     "problem": "Players cannot mute the background music without also muting the card sound effects, making it impossible to silence music while still hearing game actions.",
+     "change": "Introduce a separate music mute control in the audio settings panel. The control can be a toggle button or a mute icon labeled for music only. When turned off, background music stops playing, but all card sound effects remain audible. The setting is saved in the browser's local storage and restored on subsequent sessions. The UI element appears on both mobile and desktop layouts.",
+     "pass_criteria": [
+      "Music stops playing when the new mute control is activated.",
+      "Card sound effects continue to play during game actions.",
+      "The mute setting is persisted across page reloads and new sessions.",
+      "The control is visible and functional on both phone and computer interfaces."
+     ],
+     "fail_criteria": [
+      "Music still plays after the mute control is activated.",
+      "Card sounds are also muted when music is muted.",
+      "The mute setting is not saved and resets after reload.",
+      "The control is missing or not functional on any platform."
+     ],
+     "areas": [
+      "client_ui",
+      "player_data"
+     ]
+    }
+   },
+   "tokens_in": 1109,
+   "tokens_out": 699,
+   "cost_micro": 586,
+   "stop": "stop"
+  },
+  {
+   "id": "en07",
+   "seconds": 5.87,
+   "answer": {
+    "category": "feature",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Add optional login to sync statistics across devices",
+     "problem": "Player statistics are stored only in the browser, so they cannot be accessed from another device. The player wants a way to log in and have their stats follow them between laptop and phone.",
+     "change": "Introduce an optional account system. Add a \"Login / Sign up\" button in the main menu. Provide a simple email‑and‑password flow (or a social login option). When a user logs in, upload their saved matches and statistics to a secure server and download any existing data for that account. After login, all future matches are saved both locally and to the server, and the UI shows the current total score and other stats synced across devices. Include a logout option that clears the local session but does not delete the server data.",
+     "pass_criteria": [
+      "Login screen appears when the button is tapped.",
+      "User can create an account and log in without errors.",
+      "After logging in, the displayed statistics match the data stored on the server.",
+      "When the same account logs in on a different device, the statistics are identical to those on the first device.",
+      "Logout returns the UI to the pre‑login state and does not delete the server data."
+     ],
+     "fail_criteria": [
+      "Login or sign‑up fails with an error message.",
+      "Statistics shown after login do not match the server data.",
+      "Data entered on one device is not visible after logging in on another device.",
+      "Logging out removes the account’s data from the server.",
+      "Any crash or loss of existing local matches occurs during the login process."
+     ],
+     "areas": [
+      "client_ui",
+      "translations",
+      "docs",
+      "server",
+      "player_data",
+      "infra"
+     ]
+    }
+   },
+   "tokens_in": 1110,
+   "tokens_out": 802,
+   "cost_micro": 648,
+   "stop": "stop"
+  },
+  {
+   "id": "en09",
+   "seconds": 3.41,
+   "answer": {
+    "category": "balance",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Make hardest bots more challenging",
+     "problem": "Players report that even the hardest AI opponents are too easy, winning the majority of matches against them.",
+     "change": "Adjust the AI parameters for the hardest difficulty level to increase its strategic strength. This may include deeper look‑ahead, improved evaluation heuristics, reduced randomness, and better handling of end‑game situations so that the bots make fewer mistakes and pose a genuine challenge to skilled players.",
+     "pass_criteria": [
+      "Hardest bots win at least 40% of games against a competent human tester.",
+      "Bot decisions show deeper look‑ahead compared to current implementation.",
+      "No new crashes or rule violations are introduced."
+     ],
+     "fail_criteria": [
+      "Hardest bots still win more than 80% of games against the same tester.",
+      "Bot actions remain identical to the current version.",
+      "Any change causes rule or scoring errors."
+     ],
+     "areas": [
+      "engine",
+      "ai"
+     ]
+    }
+   },
+   "tokens_in": 1110,
+   "tokens_out": 696,
+   "cost_micro": 585,
+   "stop": "stop"
+  },
+  {
+   "id": "en11",
+   "seconds": 1.56,
+   "answer": {
+    "category": "praise",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 1111,
+   "tokens_out": 201,
+   "cost_micro": 288,
+   "stop": "stop"
+  },
+  {
+   "id": "en13",
+   "seconds": 1.64,
+   "answer": {
+    "category": "other",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1102,
+   "tokens_out": 310,
+   "cost_micro": 352,
+   "stop": "stop"
+  },
+  {
+   "id": "en15",
+   "seconds": 1.76,
+   "answer": {
+    "category": "feature",
+    "language": "en",
+    "duplicate_of": "req-hint",
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 1107,
+   "tokens_out": 347,
+   "cost_micro": 375,
+   "stop": "stop"
+  },
+  {
+   "id": "en17",
+   "seconds": 2.99,
+   "answer": {
+    "category": "other",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 1120,
+   "tokens_out": 380,
+   "cost_micro": 396,
+   "stop": "stop"
+  },
+  {
+   "id": "en19",
+   "seconds": 2.77,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Menu text appears blurry on tablet devices",
+     "problem": "On a tablet the text shown in the main menu is not crisp and looks blurry, making it hard to read.",
+     "change": "Adjust the CSS for the menu text to use appropriate font smoothing and scaling for high‑DPI tablet screens. Ensure the font size, weight and line‑height are set so the text renders sharply on common tablet resolutions. Test on both iOS and Android tablets and apply any needed media‑query overrides.",
+     "pass_criteria": [
+      "Menu text is sharp and legible on a tablet device.",
+      "No visual blur or pixelation is observed at normal viewing distance.",
+      "The change does not affect readability on desktop or phone screens."
+     ],
+     "fail_criteria": [
+      "Menu text remains blurry on a tablet.",
+      "Text becomes illegible or distorted on other device types."
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1131,
+   "tokens_out": 632,
+   "cost_micro": 549,
+   "stop": "stop"
+  },
+  {
+   "id": "en21",
+   "seconds": 1.44,
+   "answer": {
+    "category": "praise",
+    "language": "en",
+    "duplicate_of": "req-hint",
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 1126,
+   "tokens_out": 201,
+   "cost_micro": 290,
+   "stop": "stop"
+  },
+  {
+   "id": "en23",
+   "seconds": 6.47,
+   "answer": {
+    "category": "feature",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": true,
+    "spec": {
+     "title": "Send match data to external stats endpoint after game ends",
+     "problem": "Players want the game to automatically transmit their name and the saved match data to a remote statistics service when a match finishes, so that richer charts can be generated.",
+     "change": "When a match ends, the client will, if the new \"Send match data to stats\" option is enabled in Settings, POST a JSON payload containing the player's display name and the full saved‑match object to a configurable stats URL. A toggle labeled \"Share match data for stats\" will be added to the Settings screen. The toggle defaults to off. The request is sent over HTTPS and includes a minimal payload: {\"playerName\": \"...\", \"matchData\": {...}}. No data is sent if the toggle is off. A brief privacy notice is shown the first time the toggle is turned on.",
+     "pass_criteria": [
+      "Toggle appears in Settings and can be switched on/off.",
+      "When toggle is on, a POST request is made after match end with correct JSON fields.",
+      "POST request uses HTTPS and targets the configured stats URL.",
+      "Toggle off results in no network request after match end.",
+      "Privacy notice is displayed the first time toggle is enabled."
+     ],
+     "fail_criteria": [
+      "Toggle missing or cannot be changed.",
+      "POST request sent when toggle is off.",
+      "Payload missing playerName or matchData.",
+      "Request sent over non‑HTTPS or to wrong URL.",
+      "Privacy notice not shown."
+     ],
+     "areas": [
+      "client_ui",
+      "translations",
+      "player_data"
+     ]
+    }
+   },
+   "tokens_in": 1126,
+   "tokens_out": 849,
+   "cost_micro": 679,
+   "stop": "stop"
+  },
+  {
+   "id": "fr01",
+   "seconds": 4.11,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Adjust UI layout to avoid iPhone browser bar covering hand area",
+     "problem": "On iPhone devices the bottom part of the player's hand is hidden behind the browser's navigation bar, making cards and controls inaccessible.",
+     "change": "Add appropriate bottom padding or use the device safe‑area inset for iOS browsers so that the hand area is fully visible. Ensure the layout adapts to the height of the browser UI on iPhone, keeping all cards and buttons on screen without requiring scrolling.",
+     "pass_criteria": [
+      "On an iPhone, the entire hand area is visible without scrolling.",
+      "No UI element (cards, buttons) is overlapped by the browser navigation bar.",
+      "The layout works in both portrait and landscape orientations."
+     ],
+     "fail_criteria": [
+      "The hand area is still partially hidden by the browser bar.",
+      "Users must scroll to see the bottom cards.",
+      "UI elements are clipped or inaccessible on iPhone."
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1113,
+   "tokens_out": 623,
+   "cost_micro": 541,
+   "stop": "stop"
+  },
+  {
+   "id": "fr03",
+   "seconds": 3.32,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Statistics and achievements disappear after update",
+     "problem": "A player reports that after a recent update all of their in‑game statistics and earned achievements were lost.",
+     "change": "Fix the data migration process so that existing statistics and achievements stored in the browser are retained when the game is updated. Ensure that the update routine does not overwrite or delete the saved data files that hold player progress.",
+     "pass_criteria": [
+      "Existing statistics and achievements remain visible after applying the update.",
+      "Creating new statistics, updating the game, and reloading the page does not erase the data.",
+      "All achievement icons and counters show the same values as before the update."
+     ],
+     "fail_criteria": [
+      "Statistics or achievements are missing or reset to zero after the update.",
+      "Newly created dummy data is lost when the game is refreshed post‑update."
+     ],
+     "areas": [
+      "engine",
+      "saves"
+     ]
+    }
+   },
+   "tokens_in": 1114,
+   "tokens_out": 548,
+   "cost_micro": 496,
+   "stop": "stop"
+  },
+  {
+   "id": "fr05",
+   "seconds": 3.37,
+   "answer": {
+    "category": "feature",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Add option to speed up trick animations",
+     "problem": "Players find the animations that play when a trick is completed too slow and would like a way to make them faster.",
+     "change": "In the Settings screen add a new control called \"Trick animation speed\" with at least two options: Normal and Fast (or a slider). When Fast is selected the duration of the trick‑play animation is reduced (e.g., by 50%). The default setting is Normal. The chosen value is saved in the browser so it persists across sessions.",
+     "pass_criteria": [
+      "The new control appears in the Settings UI.",
+      "Selecting Fast visibly shortens the trick animation duration.",
+      "The default value is Normal on first launch.",
+      "The selected speed is stored and restored after closing and reopening the browser.",
+      "All other game functions continue to work without errors."
+     ],
+     "fail_criteria": [
+      "No speed control is present in Settings.",
+      "Changing the option does not affect animation length.",
+      "The game crashes or glitches when the fast setting is used.",
+      "The chosen setting is not remembered after a page reload."
+     ],
+     "areas": [
+      "client_ui",
+      "player_data"
+     ]
+    }
+   },
+   "tokens_in": 1111,
+   "tokens_out": 727,
+   "cost_micro": 603,
+   "stop": "stop"
+  },
+  {
+   "id": "fr07",
+   "seconds": 1.57,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1110,
+   "tokens_out": 328,
+   "cost_micro": 364,
+   "stop": "stop"
+  },
+  {
+   "id": "fr09",
+   "seconds": 3.63,
+   "answer": {
+    "category": "balance",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Make easy bots less challenging for beginners",
+     "problem": "Players report that the bots on the easy difficulty level play too well, making the game feel too hard for new players.",
+     "change": "Adjust the AI parameters used for the easy difficulty so that the bots make more sub‑optimal decisions. This could involve reducing look‑ahead depth, lowering evaluation weights, or adding randomness to move selection. The goal is to create a noticeably easier opponent while keeping the game functional.",
+     "pass_criteria": [
+      "Easy bots choose sub‑optimal moves in at least 30% of their turns.",
+      "Beginner players win at least 40% of games against easy bots in test sessions.",
+      "No crashes or rule violations occur after the change."
+     ],
+     "fail_criteria": [
+      "Easy bots still win >70% of games against beginners.",
+      "The game crashes or produces illegal moves after the adjustment.",
+      "No measurable difference in bot behavior compared to before."
+     ],
+     "areas": [
+      "ai"
+     ]
+    }
+   },
+   "tokens_in": 1107,
+   "tokens_out": 736,
+   "cost_micro": 608,
+   "stop": "stop"
+  },
+  {
+   "id": "fr11",
+   "seconds": 1.17,
+   "answer": {
+    "category": "praise",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1114,
+   "tokens_out": 248,
+   "cost_micro": 316,
+   "stop": "stop"
+  },
+  {
+   "id": "fr13",
+   "seconds": 1.31,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 1099,
+   "tokens_out": 193,
+   "cost_micro": 281,
+   "stop": "stop"
+  },
+  {
+   "id": "fr15",
+   "seconds": 1.62,
+   "answer": {
+    "category": "feature",
+    "language": "fr",
+    "duplicate_of": "req-hint",
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 1112,
+   "tokens_out": 302,
+   "cost_micro": 348,
+   "stop": "stop"
+  },
+  {
+   "id": "fr17",
+   "seconds": 2.06,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1126,
+   "tokens_out": 259,
+   "cost_micro": 325,
+   "stop": "stop"
+  },
+  {
+   "id": "fr19",
+   "seconds": 4.38,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Continue button misaligned on mobile",
+     "problem": "On mobile devices the \"Continue\" button is displayed out of alignment with surrounding UI elements, making the interface look broken and potentially affecting tap accuracy.",
+     "change": "Adjust the mobile layout (CSS / UI positioning) so that the \"Continue\" button aligns properly with other controls. Ensure consistent margins and padding across common screen sizes and that the tap target remains fully visible.",
+     "pass_criteria": [
+      "The \"Continue\" button is horizontally aligned with adjacent buttons and text on at least three common mobile screen widths.",
+      "No visual overlap with other UI elements.",
+      "Tap area of the button matches design specifications.",
+      "The button appears correctly in both portrait and landscape orientations."
+     ],
+     "fail_criteria": [
+      "Button remains offset or shifted relative to other elements.",
+      "Button overlaps or is cut off on any tested screen size.",
+      "Tap target is reduced or mispositioned."
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1131,
+   "tokens_out": 644,
+   "cost_micro": 557,
+   "stop": "stop"
+  },
+  {
+   "id": "fr21",
+   "seconds": 1.46,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1114,
+   "tokens_out": 280,
+   "cost_micro": 336,
+   "stop": "stop"
+  },
+  {
+   "id": "fr23",
+   "seconds": 3.7,
+   "answer": {
+    "category": "balance",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Adjust Queen point value to 5 in Ladies' Night mode",
+     "problem": "In the Ladies' Night variant the Queen is currently listed and scored as 20 points, but it should be worth 5 points.",
+     "change": "Update the scoring rule for the Ladies' Night game so that the Queen awards 5 points instead of 20. Change all UI elements that display the Queen's value in this variant to show 5 points. Adjust any internal calculations that use the Queen's value for Ladies' Night. Ensure the change is reflected in all language packs.",
+     "pass_criteria": [
+      "The UI shows \"Queen = 5 points\" for Ladies' Night in every language.",
+      "Scoring logic awards 5 points for a Queen in Ladies' Night.",
+      "No other card values are altered.",
+      "New matches in Ladies' Night calculate scores correctly with the new value."
+     ],
+     "fail_criteria": [
+      "The UI still displays 20 points for the Queen.",
+      "Scoring gives 20 points for the Queen in Ladies' Night.",
+      "Other card values are changed unintentionally."
+     ],
+     "areas": [
+      "client_ui",
+      "translations",
+      "engine"
+     ]
+    }
+   },
+   "tokens_in": 1122,
+   "tokens_out": 766,
+   "cost_micro": 628,
+   "stop": "stop"
+  },
+  {
+   "id": "ar01",
+   "seconds": 3.49,
+   "answer": {
+    "category": "feature",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Increase font size for game names on mobile",
+     "problem": "On phone devices the text displaying the names of the games is very small, making it difficult for players to read them.",
+     "change": "Enlarge the font size used for game name labels in the mobile layout. Adjust the CSS or style definitions so that the text is comfortably readable on typical phone screen resolutions while preserving overall layout and avoiding overlap with other UI elements. The change should apply automatically on all devices detected as phones; no user setting is required.",
+     "pass_criteria": [
+      "Game names are displayed with a larger font on phone screens.",
+      "Text is fully visible without truncation or overlap.",
+      "Layout remains functional and other UI elements are not displaced."
+     ],
+     "fail_criteria": [
+      "Game names remain too small to read on phones.",
+      "Text is cut off or overlaps other UI components.",
+      "Desktop layout is unintentionally altered."
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1112,
+   "tokens_out": 585,
+   "cost_micro": 518,
+   "stop": "stop"
+  },
+  {
+   "id": "ar03",
+   "seconds": 5.86,
+   "answer": {
+    "category": "bug",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Match disappears after closing and reopening the browser",
+     "problem": "A player reported that an ongoing match (in round 25) vanished after they closed the browser and opened it again, even though matches are supposed to be saved locally.",
+     "change": "Fix the local storage handling so that an in‑progress match is persisted when the page is unloaded and correctly reloaded on the next visit. Ensure that the match data is not cleared unintentionally and that the game restores the exact round and state when the player returns.",
+     "pass_criteria": [
+      "Start a new match, play to at least round 25, close the browser, reopen the page, and the match resumes at the same round.",
+      "The match state (cards, scores, round number) is identical to before closing.",
+      "No error messages appear during reload."
+     ],
+     "fail_criteria": [
+      "The match is missing after reopening the browser.",
+      "The game starts a new match instead of restoring the previous one.",
+      "Corrupted or incomplete match data is shown."
+     ],
+     "areas": [
+      "client_ui",
+      "engine",
+      "saves"
+     ]
+    }
+   },
+   "tokens_in": 1120,
+   "tokens_out": 841,
+   "cost_micro": 673,
+   "stop": "stop"
+  },
+  {
+   "id": "ar05",
+   "seconds": 3.77,
+   "answer": {
+    "category": "feature",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": true,
+    "spec": {
+     "title": "Add more face illustrations such as hijab and tarbush",
+     "problem": "Players have asked for additional face images that represent cultural attire, specifically characters wearing a hijab or a tarbush.",
+     "change": "Create new face artwork showing a character with a hijab and another with a tarbush. Add these images to the pool of faces used in the game so they can appear randomly during play. Include an optional toggle in the settings to enable or disable the new cultural face images.",
+     "pass_criteria": [
+      "New hijab and tarbush face images are displayed correctly in game sessions",
+      "Images are selectable and appear without visual glitches",
+      "Toggle in settings turns the new images on and off",
+      "No crashes or performance issues caused by the new assets"
+     ],
+     "fail_criteria": [
+      "New images do not appear or cause missing‑image placeholders",
+      "Layout breaks or cards overlap when the new faces are shown",
+      "Toggle does not work or causes errors",
+      "Game crashes or slows down after adding the assets"
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1111,
+   "tokens_out": 719,
+   "cost_micro": 599,
+   "stop": "stop"
+  },
+  {
+   "id": "ar07",
+   "seconds": 1.78,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 1111,
+   "tokens_out": 402,
+   "cost_micro": 408,
+   "stop": "stop"
+  },
+  {
+   "id": "ar09",
+   "seconds": 5.33,
+   "answer": {
+    "category": "balance",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Reduce hard‑mode AI advantage",
+     "problem": "Players report that on the hard difficulty the AI behaves as if it can see their hidden cards, making the game feel impossible.",
+     "change": "Modify the hard‑mode AI so it only has access to information that is publicly visible (cards on the table and its own hand). Remove any use of hidden‑card data in its decision logic and lower its evaluation depth or add randomness to make its play less deterministic. The AI should still be challenging but should not be able to make moves that require knowledge of the opponent's hand.",
+     "pass_criteria": [
+      "AI never plays a card that would be impossible without knowing the opponent's hidden cards.",
+      "Hard‑mode games remain winnable after several rounds of play.",
+      "AI decision time and resource usage stay within existing limits."
+     ],
+     "fail_criteria": [
+      "AI still makes moves that clearly depend on hidden opponent cards.",
+      "Hard‑mode becomes trivially easy or crashes during play."
+     ],
+     "areas": [
+      "ai"
+     ]
+    }
+   },
+   "tokens_in": 1114,
+   "tokens_out": 785,
+   "cost_micro": 639,
+   "stop": "stop"
+  },
+  {
+   "id": "ar11",
+   "seconds": 2.8,
+   "answer": {
+    "category": "praise",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1111,
+   "tokens_out": 464,
+   "cost_micro": 446,
+   "stop": "stop"
+  },
+  {
+   "id": "ar13",
+   "seconds": 2.0,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1098,
+   "tokens_out": 234,
+   "cost_micro": 306,
+   "stop": "stop"
+  },
+  {
+   "id": "ar15",
+   "seconds": 1.21,
+   "answer": {
+    "category": "feature",
+    "language": "ar",
+    "duplicate_of": "req-sound",
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 1112,
+   "tokens_out": 203,
+   "cost_micro": 289,
+   "stop": "stop"
+  },
+  {
+   "id": "ar17",
+   "seconds": 2.1,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1122,
+   "tokens_out": 270,
+   "cost_micro": 331,
+   "stop": "stop"
+  },
+  {
+   "id": "ar19",
+   "seconds": 4.95,
+   "answer": {
+    "category": "bug",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Click sound does not play in Safari",
+     "problem": "When playing the game in Safari, the sound that should play on card clicks is silent. The issue is limited to Safari browsers and does not affect other browsers.",
+     "change": "Update the audio handling for the click sound to use a format and playback method that Safari supports. Ensure the sound file is encoded in a Safari‑compatible codec (e.g., MP3) and that the JavaScript audio API call works without requiring user interaction restrictions. Deploy the fix globally without adding a feature toggle.",
+     "pass_criteria": [
+      "In Safari, a click on a card triggers an audible click sound.",
+      "The click sound still works in Chrome, Firefox, Edge, and other supported browsers.",
+      "No console errors related to audio playback appear in Safari."
+     ],
+     "fail_criteria": [
+      "Clicking a card in Safari produces no sound.",
+      "Audio errors are logged in the browser console.",
+      "The fix breaks click sound playback in any other browser."
+     ],
+     "areas": [
+      "sounds"
+     ]
+    }
+   },
+   "tokens_in": 1133,
+   "tokens_out": 812,
+   "cost_micro": 658,
+   "stop": "stop"
+  },
+  {
+   "id": "ar21",
+   "seconds": 1.97,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1127,
+   "tokens_out": 393,
+   "cost_micro": 405,
+   "stop": "stop"
+  },
+  {
+   "id": "ar23",
+   "seconds": 3.77,
+   "answer": {
+    "category": "feature",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Add email capture and display player list with addresses",
+     "problem": "Players want the game to store each player's email address and show a list of player names together with their email addresses.",
+     "change": "Add an input field in the UI where a player can enter their email address. Store the email locally with the player's name in the browser's saved data. Provide a new screen or overlay that lists all stored player names and their corresponding email addresses. Ensure the list updates when new emails are added and persists across sessions.",
+     "pass_criteria": [
+      "Email address can be entered and saved without errors.",
+      "Saved email persists after closing and reopening the browser.",
+      "The player list screen shows each stored name with the correct email.",
+      "Adding a new email updates the list immediately."
+     ],
+     "fail_criteria": [
+      "Email input is rejected or causes a crash.",
+      "Saved email is lost after a page reload.",
+      "The list does not display emails or shows incorrect data.",
+      "UI elements for email entry or list are missing."
+     ],
+     "areas": [
+      "client_ui",
+      "saves",
+      "player_data"
+     ]
+    }
+   },
+   "tokens_in": 1121,
+   "tokens_out": 766,
+   "cost_micro": 628,
+   "stop": "stop"
+  }
+ ]
+}

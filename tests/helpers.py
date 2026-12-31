@@ -1,3 +1,4 @@
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -7,6 +8,9 @@ from harness.adapters.local.simulated import (ScriptedTriage, SimBuilder, SimClo
 from harness.adapters.local.store import SqliteStore
 from harness.core.models import Feedback, Press
 from harness.orchestrator import DAY, GATES, Orchestrator, Settings
+
+#: Set by tests/__main__.py to run the same tests on the DynamoDB store.
+CLOUD = os.environ.get("HARNESS_STORE") == "dynamodb"
 
 GOOD = answer("Bigger hint button", "It is hard to hit.", "Make it 44 pixels tall.", ["It is 44 pixels tall"], ["It covers a card"], ["client_ui"])
 FILES = ["client/src/ui/styles.css"]
@@ -24,11 +28,22 @@ class Case(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         self.addCleanup(temp.cleanup)
-        self.store = SqliteStore(Path(temp.name) / "t.db")
+        self.folder = Path(temp.name)
+        if CLOUD:
+            from harness.adapters.aws.dynamo import DynamoStore
+            from tests.fake_dynamo import table
+            self.store = DynamoStore(*table())
+        else:
+            self.store = SqliteStore(self.folder / "t.db")
         self.clock, self.messenger, self.builder = SimClock(), SimMessenger(), SimBuilder()
         self.flags, self.health, self.publisher = SimFlags(), SimHealth(), SimPublisher()
         self.triage = ScriptedTriage(self.script)
         self.h = self.harness()
+
+    def everything_stored(self) -> str:
+        if CLOUD:
+            return str(self.store.db.scan(TableName=self.store.table))
+        return (self.folder / "t.db").read_bytes().decode("latin-1")
 
     def harness(self, **settings) -> Orchestrator:
         return Orchestrator(Settings("owner", "chat", **settings), self.store, self.triage, self.messenger, self.builder,

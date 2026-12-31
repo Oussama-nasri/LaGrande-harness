@@ -1,0 +1,890 @@
+{
+ "date": "2026-12-29 17:47",
+ "split": "practice",
+ "model": "qwen.qwen3-235b-a22b-2507",
+ "effort": "medium",
+ "asked": 36,
+ "prompt": "2 (6167e85d)",
+ "answers": [
+  {
+   "id": "en01",
+   "seconds": 3.59,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "medium",
+    "flaggable": true,
+    "spec": {
+     "title": "Cards too small to tap accurately on phones",
+     "problem": "On mobile devices, the cards are reported to be too small, leading to mis-taps during play. This affects gameplay accuracy and user experience, especially in touch-based interactions.",
+     "change": "Increase the default size of cards on mobile screens to improve tap accuracy. Ensure cards scale appropriately based on screen size, with a minimum touch target size that meets mobile usability standards. The layout must remain functional across different phone models and orientations.",
+     "pass_criteria": [
+      "Cards are larger on phones than before",
+      "Players can tap cards without frequent mis-taps",
+      "Card layout fits within screen in portrait and landscape",
+      "Change does not break layout on any tested phone"
+     ],
+     "fail_criteria": [
+      "Cards remain the same size on phones",
+      "Layout overflows or hides content on common phone screens",
+      "Change causes misalignment or overlap in card display"
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1016,
+   "tokens_out": 318,
+   "cost_micro": 504,
+   "stop": "stop"
+  },
+  {
+   "id": "en03",
+   "seconds": 1.64,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": "req-leave",
+    "risk": "high",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1027,
+   "tokens_out": 47,
+   "cost_micro": 268,
+   "stop": "stop"
+  },
+  {
+   "id": "en05",
+   "seconds": 3.57,
+   "answer": {
+    "category": "feature",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Separate music and sound effects mute",
+     "problem": "Players cannot mute background music independently from card sounds. They hear both or nothing, making it hard to enjoy sound effects without music.",
+     "change": "Add a new option in the settings menu: a toggle labeled 'Music' that controls only the background music. The existing sound toggle controls card sounds. Both settings are saved in the browser and work independently. On phones, the toggles are large enough to tap easily.",
+     "pass_criteria": [
+      "Settings menu has two toggles: one for music, one for sound effects",
+      "Toggling music off stops background music but keeps card sounds",
+      "Toggling sound effects off stops card sounds but keeps music",
+      "Settings are remembered after closing and reopening the game"
+     ],
+     "fail_criteria": [
+      "Music and sound effects share one toggle",
+      "Disabling music also mutes card sounds",
+      "Settings reset after page refresh"
+     ],
+     "areas": [
+      "client_ui",
+      "translations",
+      "sounds"
+     ]
+    }
+   },
+   "tokens_in": 1014,
+   "tokens_out": 323,
+   "cost_micro": 508,
+   "stop": "stop"
+  },
+  {
+   "id": "en07",
+   "seconds": 8.88,
+   "answer": {
+    "category": "feature",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Add account system to sync stats across devices",
+     "problem": "Players cannot access their saved statistics on different devices because the game does not support user accounts or data synchronization. Stats are stored locally in the browser.",
+     "change": "Introduce a lightweight account system that lets players sign in with an email or third-party provider. Once signed in, their match history and statistics will sync across all devices. The system must preserve existing local saves and allow players to continue using the game without an account.",
+     "pass_criteria": [
+      "Player can create an account and sign in on one device",
+      "Player's stats are visible and identical after signing in on a second device",
+      "Existing local games and stats are preserved when signing in",
+      "Player can still use the game without signing in"
+     ],
+     "fail_criteria": [
+      "Stats do not appear after signing in on a new device",
+      "Local match history is lost after account creation",
+      "Game fails to load for users without internet access"
+     ],
+     "areas": [
+      "client_ui",
+      "saves",
+      "server",
+      "player_data",
+      "infra"
+     ]
+    }
+   },
+   "tokens_in": 1015,
+   "tokens_out": 330,
+   "cost_micro": 514,
+   "stop": "stop"
+  },
+  {
+   "id": "en09",
+   "seconds": 6.14,
+   "answer": {
+    "category": "balance",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Increase strength of hardest bot difficulty",
+     "problem": "Players report that the hardest bot difficulty is not challenging enough, with one player winning nine out of ten matches.",
+     "change": "Adjust the behavior of the hardest bot difficulty so that it plays more competitively and reduces the win rate of strong human players. The bot should make fewer mistakes, use better strategy, and adapt more effectively to opponents' moves. The change must not alter the game rules or scoring. The bot must still follow turn order and valid play rules.",
+     "pass_criteria": [
+      "Strong human players win less than 70% of matches against the hardest bots",
+      "Bot plays valid moves within turn rules",
+      "No changes to game rules, scoring, or card mechanics",
+      "No new crashes or performance issues in matches with hardest bots"
+     ],
+     "fail_criteria": [
+      "Human win rate against hardest bots remains above 80%",
+      "Bot makes illegal moves or breaks turn order",
+      "Changes affect saved statistics or match history",
+      "Game engine or rule logic is modified"
+     ],
+     "areas": [
+      "ai"
+     ]
+    }
+   },
+   "tokens_in": 1015,
+   "tokens_out": 345,
+   "cost_micro": 527,
+   "stop": "stop"
+  },
+  {
+   "id": "en11",
+   "seconds": 1.07,
+   "answer": {
+    "category": "praise",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1016,
+   "tokens_out": 45,
+   "cost_micro": 264,
+   "stop": "stop"
+  },
+  {
+   "id": "en13",
+   "seconds": 1.41,
+   "answer": {
+    "category": "other",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1009,
+   "tokens_out": 44,
+   "cost_micro": 261,
+   "stop": "stop"
+  },
+  {
+   "id": "en15",
+   "seconds": 1.31,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": "req-hint",
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 1012,
+   "tokens_out": 47,
+   "cost_micro": 264,
+   "stop": "stop"
+  },
+  {
+   "id": "en17",
+   "seconds": 0.94,
+   "answer": {
+    "category": "other",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1025,
+   "tokens_out": 44,
+   "cost_micro": 265,
+   "stop": "stop"
+  },
+  {
+   "id": "en19",
+   "seconds": 4.21,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Fix blurry menu text on tablets",
+     "problem": "The menu text appears blurry on some tablets, affecting readability. This may be due to scaling, resolution handling, or font rendering on larger screens.",
+     "change": "Adjust the text rendering in the main menu to ensure sharp, clear display on tablet devices. Use high-DPI font rendering and proper viewport scaling. Do not change the layout or font style, only fix the blurriness. Ensure this applies to all tablet screen sizes and orientations.",
+     "pass_criteria": [
+      "Menu text is sharp and clear on tablet devices in both portrait and landscape",
+      "No change to font size, layout, or design elements",
+      "Issue resolved on common tablet resolutions (e.g. 1024x768, 1200x800, 1366x768)",
+      "No performance impact or visual side effects on phones or desktops"
+     ],
+     "fail_criteria": [
+      "Text remains blurry on any tested tablet",
+      "Layout breaks or fonts appear too large/small on any device",
+      "Changes affect non-tablet devices negatively",
+      "New visual glitches appear in the menu"
+     ],
+     "areas": [
+      "client_ui",
+      "infra"
+     ]
+    }
+   },
+   "tokens_in": 1035,
+   "tokens_out": 370,
+   "cost_micro": 554,
+   "stop": "stop"
+  },
+  {
+   "id": "en21",
+   "seconds": 0.9,
+   "answer": {
+    "category": "other",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1031,
+   "tokens_out": 36,
+   "cost_micro": 259,
+   "stop": "stop"
+  },
+  {
+   "id": "en23",
+   "seconds": 0.99,
+   "answer": {
+    "category": "other",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1032,
+   "tokens_out": 44,
+   "cost_micro": 266,
+   "stop": "stop"
+  },
+  {
+   "id": "fr01",
+   "seconds": 5.66,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "medium",
+    "flaggable": true,
+    "spec": {
+     "title": "Hand partly hidden by browser bar on iPhone",
+     "problem": "On iPhones, the bottom of the player's hand is obscured by the browser's navigation bar, making cards hard to see or tap. This may happen during play when the bar is visible, especially in certain orientations or browser types.",
+     "change": "Adjust the layout so the hand area is fully visible on iPhone screens. Reposition the hand zone above the browser's default bar height, or use safe area insets to ensure no content is clipped or overlapped. The fix should work in both portrait and landscape modes and not cause scrolling or zooming issues.",
+     "pass_criteria": [
+      "On an iPhone, the entire hand is visible without being cut off by the browser bar",
+      "The hand remains fully visible when switching between portrait and landscape",
+      "No new overlap occurs with other interface elements",
+      "The layout does not force unwanted zooming or scrolling"
+     ],
+     "fail_criteria": [
+      "Part of the hand is still hidden by the browser bar on iPhone",
+      "The fix causes layout issues on non-iPhone devices",
+      "The hand position overlaps with buttons or score display"
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1019,
+   "tokens_out": 361,
+   "cost_micro": 542,
+   "stop": "stop"
+  },
+  {
+   "id": "fr03",
+   "seconds": 6.54,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Player data lost after update",
+     "problem": "After a game update, one player lost all their saved statistics and achievements. This should not happen, as data is meant to persist in the browser. Cause unknown.",
+     "change": "Ensure that player statistics and achievements are preserved across updates. Data saved in the browser must not be erased or reset unless the player clears their data. Investigate whether the update triggered a data wipe due to a change in storage format, key, or location.",
+     "pass_criteria": [
+      "Player statistics are still present after a game update",
+      "Achievements are not reset after updating",
+      "Data saved in browser storage persists across versions",
+      "No automatic deletion occurs on update"
+     ],
+     "fail_criteria": [
+      "Statistics are missing after an update",
+      "Achievements are reset without player action",
+      "Data is lost when switching between versions"
+     ],
+     "areas": [
+      "saves",
+      "player_data"
+     ]
+    }
+   },
+   "tokens_in": 1021,
+   "tokens_out": 307,
+   "cost_micro": 495,
+   "stop": "stop"
+  },
+  {
+   "id": "fr05",
+   "seconds": 5.16,
+   "answer": {
+    "category": "feature",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Option to speed up trick animations",
+     "problem": "The animation that shows cards being played in a trick feels too slow for some players, especially during quick games. There is no way to reduce the duration.",
+     "change": "Add a new setting in the options menu: 'Animation speed' with three choices: Slow, Normal, Fast. The Fast setting cuts the trick animation time in half. The change applies only to the movement and placement of cards during a trick, not to other effects like scoring or dealing. The setting is saved in the browser and applies to all future matches.",
+     "pass_criteria": [
+      "A new 'Animation speed' option appears in the settings menu with three choices.",
+      "Selecting 'Fast' reduces the trick animation duration noticeably.",
+      "The choice is saved after leaving and reopening the game."
+     ],
+     "fail_criteria": [
+      "The animation speed does not change when the setting is adjusted.",
+      "The setting resets after a page refresh.",
+      "Other animations, like dealing or scoring, are affected."
+     ],
+     "areas": [
+      "client_ui",
+      "translations"
+     ]
+    }
+   },
+   "tokens_in": 1019,
+   "tokens_out": 338,
+   "cost_micro": 522,
+   "stop": "stop"
+  },
+  {
+   "id": "fr07",
+   "seconds": 0.95,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1017,
+   "tokens_out": 44,
+   "cost_micro": 263,
+   "stop": "stop"
+  },
+  {
+   "id": "fr09",
+   "seconds": 5.5,
+   "answer": {
+    "category": "balance",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": true,
+    "spec": {
+     "title": "Weaken easy bots for true beginner level",
+     "problem": "Players report that the easy bots still play too well, making the game frustrating for real beginners. The current 'easy' setting may not match what new players expect from a learning experience.",
+     "change": "Adjust the AI behavior of the easy difficulty bots to make more common mistakes, such as playing low-value cards too early, failing to follow suit when beneficial, or missing obvious scoring opportunities. The change should create a clear skill gap between easy bots and medium/hard levels, giving new players a better chance to learn and win occasionally.",
+     "pass_criteria": [
+      "Easy bots frequently make suboptimal moves that a beginner would recognize after basic lessons",
+      "New players report feeling able to compete and learn from matches against easy bots",
+      "Medium and hard bots still perform significantly better than easy bots in controlled tests",
+      "No changes to card rules, scoring, or turn order"
+     ],
+     "fail_criteria": [
+      "Easy bots still avoid basic mistakes like discarding high cards early or misreading suits",
+      "Player win rate against easy bots does not increase noticeably",
+      "Changes affect saved statistics or match history",
+      "Adjustments require server-side AI model updates or new downloads"
+     ],
+     "areas": [
+      "ai"
+     ]
+    }
+   },
+   "tokens_in": 1013,
+   "tokens_out": 381,
+   "cost_micro": 559,
+   "stop": "stop"
+  },
+  {
+   "id": "fr11",
+   "seconds": 0.94,
+   "answer": {
+    "category": "praise",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1023,
+   "tokens_out": 45,
+   "cost_micro": 265,
+   "stop": "stop"
+  },
+  {
+   "id": "fr13",
+   "seconds": 0.87,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1004,
+   "tokens_out": 44,
+   "cost_micro": 260,
+   "stop": "stop"
+  },
+  {
+   "id": "fr15",
+   "seconds": 1.34,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": "req-hint",
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 1019,
+   "tokens_out": 47,
+   "cost_micro": 266,
+   "stop": "stop"
+  },
+  {
+   "id": "fr17",
+   "seconds": 1.2,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1032,
+   "tokens_out": 44,
+   "cost_micro": 266,
+   "stop": "stop"
+  },
+  {
+   "id": "fr19",
+   "seconds": 3.94,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Fix misaligned Continue button on mobile",
+     "problem": "The Continue button appears misaligned on mobile devices, which may affect usability and visual clarity during gameplay.",
+     "change": "Adjust the position of the Continue button in the interface so it aligns properly with other elements on mobile screens. The fix should apply to all mobile screen sizes and orientations. No change to functionality, only visual alignment.",
+     "pass_criteria": [
+      "Continue button is horizontally and vertically aligned with surrounding UI elements on mobile",
+      "Button alignment remains correct in both portrait and landscape modes",
+      "No layout shift occurs when the button appears"
+     ],
+     "fail_criteria": [
+      "Button is still visibly misaligned on common mobile screen sizes",
+      "Fix causes misalignment on other devices or screen orientations",
+      "Button tap area becomes harder to hit"
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1042,
+   "tokens_out": 294,
+   "cost_micro": 488,
+   "stop": "stop"
+  },
+  {
+   "id": "fr21",
+   "seconds": 2.92,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1020,
+   "tokens_out": 44,
+   "cost_micro": 264,
+   "stop": "stop"
+  },
+  {
+   "id": "fr23",
+   "seconds": 4.96,
+   "answer": {
+    "category": "balance",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Fix score for Queen in Ladies' Night game",
+     "problem": "The Queen card is currently worth 20 points in the Ladies' Night mini-game, but according to the rules, it should be worth 5 points. This affects scoring accuracy and may mislead players.",
+     "change": "Update the point value of the Queen card in the Ladies' Night mini-game from 20 to 5 points. Ensure that the score calculation during gameplay and at the end of the round reflects this change. The rule description in the help screen should also show the correct value.",
+     "pass_criteria": [
+      "In Ladies' Night, capturing a Queen gives 5 points",
+      "Score display updates correctly when a Queen is taken",
+      "Help screen shows Queen worth 5 points"
+     ],
+     "fail_criteria": [
+      "Queen still gives 20 points in scoring",
+      "Old value appears in any UI or hint",
+      "Change affects other mini-games"
+     ],
+     "areas": [
+      "client_ui",
+      "docs",
+      "engine"
+     ]
+    }
+   },
+   "tokens_in": 1030,
+   "tokens_out": 324,
+   "cost_micro": 512,
+   "stop": "stop"
+  },
+  {
+   "id": "ar01",
+   "seconds": 4.8,
+   "answer": {
+    "category": "bug",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Text too small on phones in Arabic",
+     "problem": "The game names and other text appear too small to read on some phone screens when the interface is in Arabic.",
+     "change": "Increase the base text size for the entire interface when the language is set to Arabic, especially on smaller screens. Ensure game names, card labels, and menu text are clearly legible without zooming. Adjust layout if needed to prevent overlap or cutoff.",
+     "pass_criteria": [
+      "Game names are easy to read on a small phone screen in Arabic",
+      "No text is cut off or overlaps after the change",
+      "Other languages are not affected when Arabic is not selected",
+      "The change applies on both portrait and landscape orientations"
+     ],
+     "fail_criteria": [
+      "Text size remains the same in Arabic",
+      "Some labels are still too small to read",
+      "Layout breaks on common phone screen sizes"
+     ],
+     "areas": [
+      "client_ui",
+      "translations"
+     ]
+    }
+   },
+   "tokens_in": 1022,
+   "tokens_out": 311,
+   "cost_micro": 499,
+   "stop": "stop"
+  },
+  {
+   "id": "ar03",
+   "seconds": 0.96,
+   "answer": {
+    "category": "bug",
+    "language": "ar",
+    "duplicate_of": "req-leave",
+    "risk": "high",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1027,
+   "tokens_out": 47,
+   "cost_micro": 268,
+   "stop": "stop"
+  },
+  {
+   "id": "ar05",
+   "seconds": 7.43,
+   "answer": {
+    "category": "feature",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": true,
+    "spec": {
+     "title": "Add more face accessories like hijab or tarboosh",
+     "problem": "A player requested more variety in the drawn faces, specifically items such as a hijab or tarboosh. The current faces may not reflect enough cultural or personal representation. The cause is unknown.",
+     "change": "Add new accessories to the existing drawn faces, including at least a hijab and a tarboosh, rotating them randomly across players. These should appear in the same area as the current faces, during matches, and be visible on both phones and computers. The style must match the current art tone: simple, friendly, and neutral. No real people or religious symbols. The accessories should not cover game elements.",
+     "pass_criteria": [
+      "New face accessories appear during matches",
+      "Hijab and tarboosh are among the visible options",
+      "Art style matches the current faces",
+      "No game text or buttons are obscured",
+      "Works on phone and computer screens"
+     ],
+     "fail_criteria": [
+      "New images look like real people or religious figures",
+      "Accessories block player names or cards",
+      "Only one new item appears, not both",
+      "Change causes lag or broken images"
+     ],
+     "areas": [
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 1022,
+   "tokens_out": 373,
+   "cost_micro": 554,
+   "stop": "stop"
+  },
+  {
+   "id": "ar07",
+   "seconds": 0.92,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1019,
+   "tokens_out": 44,
+   "cost_micro": 263,
+   "stop": "stop"
+  },
+  {
+   "id": "ar09",
+   "seconds": 4.61,
+   "answer": {
+    "category": "balance",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": true,
+    "spec": {
+     "title": "Adjust difficulty of hard bot level",
+     "problem": "Players find the hard bot level too strong, suspecting it may be unfair or broken. Some believe the bots can see their cards, which harms trust in the game.",
+     "change": "Review and adjust the behavior of the hard-level bots to ensure they do not appear omniscient or unbeatable. The bots must play within the rules and not make moves that suggest access to hidden information. Their difficulty should challenge but not frustrate players. Update the AI logic if needed so that their play style feels tough but fair, with clear room for human skill to succeed.",
+     "pass_criteria": [
+      "Hard bots no longer make plays that suggest knowledge of hidden cards",
+      "Players report feeling that wins against hard bots are possible with skill",
+      "No evidence of rule-breaking behavior in bot actions during testing"
+     ],
+     "fail_criteria": [
+      "Bots still make moves that strongly imply card visibility",
+      "Win rate against hard bots remains below 5% in test sessions",
+      "Players continue to report frustration or suspicion after update"
+     ],
+     "areas": [
+      "ai"
+     ]
+    }
+   },
+   "tokens_in": 1020,
+   "tokens_out": 348,
+   "cost_micro": 531,
+   "stop": "stop"
+  },
+  {
+   "id": "ar11",
+   "seconds": 2.56,
+   "answer": {
+    "category": "praise",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1021,
+   "tokens_out": 45,
+   "cost_micro": 265,
+   "stop": "stop"
+  },
+  {
+   "id": "ar13",
+   "seconds": 1.37,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1007,
+   "tokens_out": 44,
+   "cost_micro": 261,
+   "stop": "stop"
+  },
+  {
+   "id": "ar15",
+   "seconds": 3.32,
+   "answer": {
+    "category": "translation",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Reduce volume of card sound in Arabic interface",
+     "problem": "Player reports that the card sound is too loud, using Arabic text to describe the sound as excessive. This matches an existing request to lower the card sound, but highlights possible language-specific audio settings or perception.",
+     "change": "Ensure the card placement sound plays at a lower volume across all languages, particularly noticeable in Arabic interface sessions. No text changes; adjust audio level only.",
+     "pass_criteria": [
+      "Card sound plays clearly but softly during gameplay",
+      "Same reduced volume observed in all languages, including Arabic",
+      "No change in timing or trigger of sound effect",
+      "Other game sounds remain at current levels"
+     ],
+     "fail_criteria": [
+      "Card sound is unchanged or louder than before",
+      "Sound is missing or fails to play",
+      "Volume differs between languages",
+      "Other sounds are affected"
+     ],
+     "areas": [
+      "client_ui",
+      "sounds"
+     ]
+    }
+   },
+   "tokens_in": 1018,
+   "tokens_out": 307,
+   "cost_micro": 495,
+   "stop": "stop"
+  },
+  {
+   "id": "ar17",
+   "seconds": 1.15,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1039,
+   "tokens_out": 44,
+   "cost_micro": 268,
+   "stop": "stop"
+  },
+  {
+   "id": "ar19",
+   "seconds": 5.93,
+   "answer": {
+    "category": "bug",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Click sound not working in Safari",
+     "problem": "The click sound does not play when interacting with cards or buttons in the Safari browser. This issue affects gameplay feedback and may confuse players. The cause is unknown.",
+     "change": "Ensure the click sound plays correctly in Safari when players tap cards or buttons during a game. Use browser-compatible audio formats and playback methods. Do not change the sound file itself, only the delivery mechanism. The sound must work the same as in other browsers.",
+     "pass_criteria": [
+      "Click sound plays in Safari when selecting a card",
+      "Click sound plays in Safari when tapping the hint button",
+      "Click sound works without requiring user interaction beyond normal play",
+      "No error appears in the browser console when sound should play"
+     ],
+     "fail_criteria": [
+      "Click sound does not play in Safari",
+      "Sound only works after enabling it manually in settings",
+      "Other browsers lose sound functionality after the fix"
+     ],
+     "areas": [
+      "client_ui",
+      "sounds"
+     ]
+    }
+   },
+   "tokens_in": 1043,
+   "tokens_out": 321,
+   "cost_micro": 512,
+   "stop": "stop"
+  },
+  {
+   "id": "ar21",
+   "seconds": 0.78,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1038,
+   "tokens_out": 44,
+   "cost_micro": 268,
+   "stop": "stop"
+  },
+  {
+   "id": "ar23",
+   "seconds": 1.21,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 1036,
+   "tokens_out": 44,
+   "cost_micro": 267,
+   "stop": "stop"
+  }
+ ]
+}

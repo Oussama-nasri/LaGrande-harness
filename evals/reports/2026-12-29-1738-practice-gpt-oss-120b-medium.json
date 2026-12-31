@@ -1,0 +1,875 @@
+{
+ "date": "2026-12-29 17:38",
+ "split": "practice",
+ "model": "openai.gpt-oss-120b",
+ "effort": "medium",
+ "asked": 36,
+ "prompt": "1 (ff7c34a1)",
+ "answers": [
+  {
+   "id": "en01",
+   "seconds": 3.69,
+   "answer": {
+    "category": "feature",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Increase card size on mobile devices",
+     "problem": "On phones the playing cards appear too small, causing frequent mis‑taps and a frustrating experience.",
+     "change": "Add a new toggle in the Settings screen called \"Larger cards on mobile\". When enabled, the card images are rendered at a larger scale (approximately 1.5× the current size) on devices with a viewport width of 600 px or less. The layout should automatically adjust so that the cards remain fully visible and the hand fits within the screen without overlapping other UI elements. The default setting is off to preserve the current layout for existing players.",
+     "pass_criteria": [
+      "The toggle appears in Settings on both iOS and Android browsers.",
+      "When the toggle is on, cards are visibly larger on phones and still fit within the screen.",
+      "Tapping a card selects the intended card with at least 90 % accuracy in a quick manual test.",
+      "The change does not affect the card size on desktop browsers."
+     ],
+     "fail_criteria": [
+      "Cards become clipped or overflow off‑screen on small phones.",
+      "The toggle is missing or does not persist after a page reload.",
+      "Desktop layout shows enlarged cards when the toggle is off."
+     ],
+     "areas": [
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 965,
+   "tokens_out": 500,
+   "cost_micro": 445,
+   "stop": "stop"
+  },
+  {
+   "id": "en03",
+   "seconds": 17.05,
+   "answer": null,
+   "tokens_in": 975,
+   "tokens_out": 4000,
+   "cost_micro": 2547,
+   "stop": "length"
+  },
+  {
+   "id": "en05",
+   "seconds": 15.18,
+   "answer": null,
+   "tokens_in": 963,
+   "tokens_out": 4000,
+   "cost_micro": 2545,
+   "stop": "length"
+  },
+  {
+   "id": "en07",
+   "seconds": 14.91,
+   "answer": null,
+   "tokens_in": 964,
+   "tokens_out": 4000,
+   "cost_micro": 2545,
+   "stop": "length"
+  },
+  {
+   "id": "en09",
+   "seconds": 4.37,
+   "answer": {
+    "category": "balance",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Make hardest bots more challenging",
+     "problem": "Players report that even the hardest AI opponents are too easy, winning the majority of matches and reducing the game's challenge.",
+     "change": "Adjust the AI parameters for the highest difficulty level so that the bot makes stronger strategic choices. This may include increasing look‑ahead depth, improving card selection heuristics, reducing random move selection, and weighting winning moves more heavily. The goal is to bring the win rate of the hardest bots closer to a balanced level (e.g., around 40‑50% against an average player) while keeping response times within existing limits. No UI changes are required unless difficulty descriptions need updating.",
+     "pass_criteria": [
+      "Hardest bots win at least 30% of games against a test player of average skill.",
+      "Bot move decision time remains under the current maximum response time.",
+      "No new crashes or errors appear in match logs after the change.",
+      "Difficulty levels remain ordered: easy < medium < hard < hardest."
+     ],
+     "fail_criteria": [
+      "Hardest bots still win less than 20% of games against the test player.",
+      "Bot response time exceeds the current limit, causing lag.",
+      "New runtime errors or crashes occur during matches.",
+      "Lower difficulty levels become harder than the hardest level."
+     ],
+     "areas": [
+      "ai",
+      "engine",
+      "docs"
+     ]
+    }
+   },
+   "tokens_in": 964,
+   "tokens_out": 683,
+   "cost_micro": 555,
+   "stop": "stop"
+  },
+  {
+   "id": "en11",
+   "seconds": 1.0,
+   "answer": {
+    "category": "praise",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 965,
+   "tokens_out": 150,
+   "cost_micro": 235,
+   "stop": "stop"
+  },
+  {
+   "id": "en13",
+   "seconds": 1.22,
+   "answer": {
+    "category": "other",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 956,
+   "tokens_out": 199,
+   "cost_micro": 263,
+   "stop": "stop"
+  },
+  {
+   "id": "en15",
+   "seconds": 1.46,
+   "answer": null,
+   "tokens_in": 961,
+   "tokens_out": 241,
+   "cost_micro": 289,
+   "stop": "stop"
+  },
+  {
+   "id": "en17",
+   "seconds": 1.12,
+   "answer": {
+    "category": "other",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 974,
+   "tokens_out": 186,
+   "cost_micro": 258,
+   "stop": "stop"
+  },
+  {
+   "id": "en19",
+   "seconds": 3.52,
+   "answer": {
+    "category": "bug",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": {
+     "title": "Menu text appears blurry on tablet devices",
+     "problem": "Players report that the main menu text looks blurry on tablets, making it difficult to read. The issue is likely due to font rendering or scaling on high‑DPI screens.",
+     "change": "Update the menu CSS to use a crisp, web‑safe font and enable font‑smoothing. Ensure the text scales correctly on high‑resolution displays by using relative units (rem/em) and setting appropriate device‑pixel‑ratio media queries. Test on common tablet browsers to confirm the text is sharp and legible.",
+     "pass_criteria": [
+      "Menu text is sharp and readable on at least three different tablet models.",
+      "No visual regression on desktop or phone displays.",
+      "Text size remains consistent with design specifications."
+     ],
+     "fail_criteria": [
+      "Text remains blurry on any tablet tested.",
+      "Menu layout shifts or breaks on other devices.",
+      "Font size changes unexpectedly."
+     ],
+     "areas": [
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 985,
+   "tokens_out": 600,
+   "cost_micro": 508,
+   "stop": "stop"
+  },
+  {
+   "id": "en21",
+   "seconds": 1.2,
+   "answer": {
+    "category": "praise",
+    "language": "en",
+    "duplicate_of": "req-hint",
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 980,
+   "tokens_out": 178,
+   "cost_micro": 254,
+   "stop": "stop"
+  },
+  {
+   "id": "en23",
+   "seconds": 3.92,
+   "answer": {
+    "category": "feature",
+    "language": "en",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Export match data and player name to external stats endpoint after match ends",
+     "problem": "Players want the game to automatically send their display name and the saved match data to a remote statistics service when a match finishes, so that richer charts can be generated.",
+     "change": "Add a post‑match hook that, after the final scores are shown, creates a JSON payload containing the player's current display name and the full match record (cards played, scores per round, winner, timestamps). The client then sends this payload via an HTTP POST request to a configurable stats URL (e.g., https://stats.lagrande.example/collect). The request should include appropriate Content‑Type headers and handle network errors silently (no crash). No UI changes are required beyond the background transmission, but the code should be structured so the feature can be disabled in future builds if needed.",
+     "pass_criteria": [
+      "A POST request is issued immediately after a match ends.",
+      "The request body contains fields: playerName, matchId, matchData (cards, scores, timestamps).",
+      "The request is sent to the correct stats endpoint URL.",
+      "No uncaught errors appear in the console during or after the request.",
+      "The game continues to the next screen without delay."
+     ],
+     "fail_criteria": [
+      "No network request is made after match end.",
+      "Payload is missing required fields or is malformed.",
+      "Request is sent to an incorrect URL.",
+      "Console shows uncaught exceptions related to the export.",
+      "The game hangs or crashes after the match ends."
+     ],
+     "areas": [
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 980,
+   "tokens_out": 812,
+   "cost_micro": 635,
+   "stop": "stop"
+  },
+  {
+   "id": "fr01",
+   "seconds": 3.68,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Adjust bottom UI to avoid iPhone browser bar overlap",
+     "problem": "On iPhone devices the lower part of the game screen (e.g., hand area and controls) is hidden behind the browser's bottom navigation bar, making it impossible to see or interact with those elements.",
+     "change": "Add a safe‑area bottom padding to the main game container so that all interactive elements stay above the iPhone Safari UI bar. Use CSS environment variables (env(safe-area-inset-bottom)) or a fixed minimum bottom margin. Ensure the layout adapts in both portrait and landscape modes without requiring extra scrolling. Verify that other platforms keep their existing layout.",
+     "pass_criteria": [
+      "On iPhone Safari the entire hand area and all buttons are fully visible.",
+      "No UI element is overlapped by the browser's bottom bar in portrait mode.",
+      "Layout remains unchanged on non‑iPhone devices.",
+      "No horizontal or vertical scrolling is introduced unintentionally."
+     ],
+     "fail_criteria": [
+      "Any part of the hand area or controls is still hidden by the iPhone UI bar.",
+      "The added padding pushes content off‑screen on other devices.",
+      "Scrolling appears where it did not before."
+     ],
+     "areas": [
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 967,
+   "tokens_out": 612,
+   "cost_micro": 513,
+   "stop": "stop"
+  },
+  {
+   "id": "fr03",
+   "seconds": 11.47,
+   "answer": null,
+   "tokens_in": 968,
+   "tokens_out": 4000,
+   "cost_micro": 2546,
+   "stop": "length"
+  },
+  {
+   "id": "fr05",
+   "seconds": 4.69,
+   "answer": {
+    "category": "feature",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Add option to speed up trick animations",
+     "problem": "Players find the animations that play when a trick is completed to be too slow and would like a way to make them faster.",
+     "change": "Introduce a new control in the Settings screen called \"Trick animation speed\" with two options: Normal (default) and Fast. Selecting Fast reduces the duration of all trick‑related animations by roughly 50% while keeping the visual sequence intact. The control should be accessible on both desktop and mobile interfaces and persist between sessions using the existing local storage mechanism.",
+     "pass_criteria": [
+      "The Settings screen shows a \"Trick animation speed\" option with Normal and Fast choices.",
+      "Default selection is Normal.",
+      "When Fast is selected, trick animations complete in about half the original time.",
+      "The setting is saved and restored on page reload.",
+      "No visual glitches or crashes occur when Fast is active."
+     ],
+     "fail_criteria": [
+      "No option to adjust trick animation speed is present.",
+      "Changing the setting does not affect animation duration.",
+      "The default setting is Fast, altering the intended baseline speed.",
+      "Animations become corrupted, skip frames, or cause errors when Fast is selected."
+     ],
+     "areas": [
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 965,
+   "tokens_out": 1051,
+   "cost_micro": 776,
+   "stop": "stop"
+  },
+  {
+   "id": "fr07",
+   "seconds": 3.2,
+   "answer": {
+    "category": "balance",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Add three‑player mode",
+     "problem": "The game only supports four players, but some households have only three people who want to play together.",
+     "change": "Introduce an option in the lobby to start a match with three participants instead of four. Adjust the game engine to deal cards, manage turn order, and calculate scores for three players. Update bot logic so that when a human slot is missing, a bot fills the spot, keeping the total player count at three. Modify the UI to show three player seats and hide the fourth. Ensure that statistics, achievements, and saved match data correctly record three‑player games.",
+     "pass_criteria": [
+      "A new selector for \"3 players\" appears in the match‑setup screen.",
+      "A match can be started with exactly three participants (human or bot).",
+      "Cards are dealt correctly and the game proceeds without crashes.",
+      "Scores are calculated and displayed for three players at the end of the round.",
+      "Match results are saved in the browser statistics and can be viewed later."
+     ],
+     "fail_criteria": [
+      "The game crashes or freezes when a three‑player match is started.",
+      "The fourth player seat is still shown or selectable.",
+      "Scoring shows incorrect totals or omits a player.",
+      "Statistics do not record the match or show wrong player counts."
+     ],
+     "areas": [
+      "engine",
+      "player_data",
+      "ai",
+      "client_ui",
+      "saves",
+      "translations"
+     ]
+    }
+   },
+   "tokens_in": 964,
+   "tokens_out": 625,
+   "cost_micro": 520,
+   "stop": "stop"
+  },
+  {
+   "id": "fr09",
+   "seconds": 2.09,
+   "answer": {
+    "category": "balance",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Make easy bots less challenging for beginners",
+     "problem": "Players report that the AI on the easy difficulty is too strong, making the game feel unfair for new players.",
+     "change": "Adjust the easy‑level bot parameters so that its decision‑making is noticeably weaker. Reduce search depth, lower evaluation scores for aggressive moves, and increase randomness in move selection. The change should only affect the easy difficulty; medium and hard bots must keep their current strength. No UI changes are required beyond the existing difficulty selector.",
+     "pass_criteria": [
+      "Easy bots make sub‑optimal moves in at least 30% of their turns.",
+      "Beginner players win at least 40% of games against easy bots.",
+      "Medium and hard bot behavior is unchanged.",
+      "No crashes or performance regressions are introduced."
+     ],
+     "fail_criteria": [
+      "Easy bots still win more than 80% of games against beginners.",
+      "Changes affect medium or hard difficulty levels.",
+      "Game performance degrades noticeably."
+     ],
+     "areas": [
+      "ai",
+      "docs",
+      "docs"
+     ]
+    }
+   },
+   "tokens_in": 961,
+   "tokens_out": 708,
+   "cost_micro": 569,
+   "stop": "stop"
+  },
+  {
+   "id": "fr11",
+   "seconds": 1.11,
+   "answer": {
+    "category": "praise",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 968,
+   "tokens_out": 182,
+   "cost_micro": 255,
+   "stop": "stop"
+  },
+  {
+   "id": "fr13",
+   "seconds": 2.73,
+   "answer": {
+    "category": "other",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 953,
+   "tokens_out": 356,
+   "cost_micro": 357,
+   "stop": "stop"
+  },
+  {
+   "id": "fr15",
+   "seconds": 1.29,
+   "answer": {
+    "category": "feature",
+    "language": "fr",
+    "duplicate_of": "req-hint",
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 966,
+   "tokens_out": 234,
+   "cost_micro": 286,
+   "stop": "stop"
+  },
+  {
+   "id": "fr17",
+   "seconds": 2.03,
+   "answer": null,
+   "tokens_in": 980,
+   "tokens_out": 280,
+   "cost_micro": 315,
+   "stop": "stop"
+  },
+  {
+   "id": "fr19",
+   "seconds": 4.73,
+   "answer": {
+    "category": "bug",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": {
+     "title": "Align Continue button correctly on mobile view",
+     "problem": "On mobile devices the \"Continue\" button is displayed out of alignment, making the interface look broken and harder to use.",
+     "change": "Update the mobile layout CSS (or equivalent styling) so that the Continue button is positioned consistently with other action buttons, respecting the design margins and centering. The button should appear properly aligned on typical phone screen widths.",
+     "pass_criteria": [
+      "On a phone-sized viewport the Continue button is horizontally aligned with other buttons.",
+      "The button respects the standard margin and padding defined for mobile UI.",
+      "The button does not overlap or truncate any text.",
+      "The visual appearance matches the design mock‑up for mobile."
+     ],
+     "fail_criteria": [
+      "The Continue button is offset from the expected position.",
+      "The button is clipped, overlapped, or has incorrect spacing.",
+      "The alignment differs between portrait and landscape orientations.",
+      "The button appears misaligned on multiple common mobile browsers."
+     ],
+     "areas": [
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 985,
+   "tokens_out": 605,
+   "cost_micro": 511,
+   "stop": "stop"
+  },
+  {
+   "id": "fr21",
+   "seconds": 2.48,
+   "answer": null,
+   "tokens_in": 968,
+   "tokens_out": 274,
+   "cost_micro": 310,
+   "stop": "stop"
+  },
+  {
+   "id": "fr23",
+   "seconds": 4.98,
+   "answer": {
+    "category": "balance",
+    "language": "fr",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Adjust Queen point value in Ladies' Night variant",
+     "problem": "In the Ladies' Night variant the Queen currently awards 20 points, but it should award 5 points according to the intended rules.",
+     "change": "Update the scoring rules for the Ladies' Night variant so that playing a Queen adds 5 points to the player's total instead of 20. Ensure the UI shows the correct +5 point indicator when a Queen is played, and that the scoring engine records the new value for all future matches. No other game variants or existing saved matches should be affected.",
+     "pass_criteria": [
+      "Playing a Queen in Ladies' Night adds exactly 5 points to the player's score.",
+      "The on‑screen hint or animation shows +5 when a Queen is played in this variant.",
+      "All other variants keep their original Queen point values.",
+      "New matches in Ladies' Night reflect the updated scoring in the final scores."
+     ],
+     "fail_criteria": [
+      "Queen still awards 20 points in Ladies' Night.",
+      "Queen point value changes in any variant other than Ladies' Night.",
+      "Score display shows an incorrect point value for the Queen."
+     ],
+     "areas": [
+      "saves",
+      "engine",
+      "client_ui",
+      "translations"
+     ]
+    }
+   },
+   "tokens_in": 976,
+   "tokens_out": 727,
+   "cost_micro": 583,
+   "stop": "stop"
+  },
+  {
+   "id": "ar01",
+   "seconds": 2.55,
+   "answer": {
+    "category": "feature",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": {
+     "title": "Increase font size for game names on mobile devices",
+     "problem": "Players reported that the text displaying the names of the games is too small on phones, making it difficult to read.",
+     "change": "Raise the font size of the game name labels in the mobile layout. The new size should be large enough to be comfortably readable on typical phone screens while preserving the overall layout. Adjust any related spacing or line‑height as needed so that the text does not get truncated or overlap other UI elements. Optionally add a simple on/off toggle in the settings to switch between default and larger text.",
+     "pass_criteria": [
+      "Game names are displayed with a larger font (e.g., at least 14 px) on phone screens.",
+      "All game names are fully visible without truncation or overlap.",
+      "The layout remains intact and no other UI elements are displaced.",
+      "Players can read the names without needing to zoom."
+     ],
+     "fail_criteria": [
+      "Game names remain too small to read on a phone.",
+      "Text is cut off, overlaps other elements, or causes layout breakage.",
+      "Changing the setting causes errors or crashes."
+     ],
+     "areas": [
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 966,
+   "tokens_out": 571,
+   "cost_micro": 488,
+   "stop": "stop"
+  },
+  {
+   "id": "ar03",
+   "seconds": 4.33,
+   "answer": {
+    "category": "bug",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Match disappears after closing and reopening the browser",
+     "problem": "A player reported that an ongoing match (in round 25) vanished after they closed the browser and reopened it, even though matches are supposed to be saved locally.",
+     "change": "Implement reliable saving of the current match state to the browser's local storage after each turn and before the page unloads. On game start, check for a saved match and automatically restore it, showing the correct round and card layout. If local storage is unavailable or corrupted, display a clear message and start a new match. Ensure that the saved data includes all necessary information to resume the match exactly where it left off.",
+     "pass_criteria": [
+      "After playing to any round, closing the browser, and reopening, the match resumes at the same round with the same cards.",
+      "The match state is correctly restored after a page refresh without user interaction.",
+      "If local storage is cleared, the game starts a new match and informs the player.",
+      "No errors appear in the console during save or load operations."
+     ],
+     "fail_criteria": [
+      "The match is missing or resets to round 1 after reopening the browser.",
+      "Saved match data is not written to local storage.",
+      "Restored match shows incorrect round or card positions.",
+      "Console shows errors related to local storage access."
+     ],
+     "areas": [
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui",
+      "client_ui"
+     ]
+    }
+   },
+   "tokens_in": 974,
+   "tokens_out": 720,
+   "cost_micro": 579,
+   "stop": "stop"
+  },
+  {
+   "id": "ar05",
+   "seconds": 11.47,
+   "answer": null,
+   "tokens_in": 965,
+   "tokens_out": 4000,
+   "cost_micro": 2545,
+   "stop": "length"
+  },
+  {
+   "id": "ar07",
+   "seconds": 14.62,
+   "answer": null,
+   "tokens_in": 965,
+   "tokens_out": 4000,
+   "cost_micro": 2545,
+   "stop": "length"
+  },
+  {
+   "id": "ar09",
+   "seconds": 4.32,
+   "answer": {
+    "category": "balance",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "high",
+    "flaggable": false,
+    "spec": {
+     "title": "Reduce bot advantage on Hard difficulty",
+     "problem": "Players report that the Hard difficulty feels impossible because the AI appears to know the player's cards, giving an unfair advantage.",
+     "change": "Adjust the Hard AI so it no longer has perfect information about the player's hand. Modify its decision‑making to use only publicly visible information (cards on the table, known scores, etc.) and apply a less aggressive heuristic for card selection. Ensure the AI still plays optimally within those limits but is no longer able to anticipate hidden cards. Optionally add a short description in the difficulty selection screen explaining that Hard bots play with limited knowledge.",
+     "pass_criteria": [
+      "Hard AI cannot access the player's hidden hand data.",
+      "Average players can win a Hard match at least 30% of the time in test runs.",
+      "No runtime errors or crashes after the AI change."
+     ],
+     "fail_criteria": [
+      "AI still makes moves that require knowledge of hidden cards.",
+      "Hard matches become trivially easy (win rate > 80%).",
+      "Game crashes or freezes when a Hard match starts."
+     ],
+     "areas": [
+      "ai",
+      "engine",
+      "docs",
+      "infra"
+     ]
+    }
+   },
+   "tokens_in": 968,
+   "tokens_out": 621,
+   "cost_micro": 518,
+   "stop": "stop"
+  },
+  {
+   "id": "ar11",
+   "seconds": 1.59,
+   "answer": {
+    "category": "praise",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 965,
+   "tokens_out": 210,
+   "cost_micro": 271,
+   "stop": "stop"
+  },
+  {
+   "id": "ar13",
+   "seconds": 1.2,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 952,
+   "tokens_out": 163,
+   "cost_micro": 241,
+   "stop": "stop"
+  },
+  {
+   "id": "ar15",
+   "seconds": 1.04,
+   "answer": {
+    "category": "feature",
+    "language": "ar",
+    "duplicate_of": "req-sound",
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 966,
+   "tokens_out": 167,
+   "cost_micro": 246,
+   "stop": "stop"
+  },
+  {
+   "id": "ar17",
+   "seconds": 2.38,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": true,
+    "spec": null
+   },
+   "tokens_in": 976,
+   "tokens_out": 262,
+   "cost_micro": 304,
+   "stop": "stop"
+  },
+  {
+   "id": "ar19",
+   "seconds": 4.65,
+   "answer": {
+    "category": "bug",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": {
+     "title": "Fix click sound not playing in Safari browsers",
+     "problem": "Players reported that the click sound that plays when selecting a card does not work when using the Safari browser on iOS or macOS. The issue appears only in Safari, while other browsers play the sound correctly.",
+     "change": "Update the client‑side audio handling so that the click sound file is loaded and played reliably in Safari. This may involve using a Safari‑compatible audio format, adjusting the way the Audio object is created, or employing the Web Audio API with proper user‑interaction unlocking. The fix should be applied to all users and not require a separate toggle.",
+     "pass_criteria": [
+      "Click sound plays on every card tap in Safari on iOS 13+ and macOS Safari 13+.",
+      "Sound plays without delay or error messages in the console.",
+      "Other browsers (Chrome, Firefox, Edge) continue to play the click sound unchanged."
+     ],
+     "fail_criteria": [
+      "Click sound is still silent or produces errors in Safari.",
+      "Audio playback causes crashes or freezes in Safari.",
+      "Sound behavior is altered negatively in non‑Safari browsers."
+     ],
+     "areas": [
+      "client_ui",
+      "sounds",
+      "saves"
+     ]
+    }
+   },
+   "tokens_in": 987,
+   "tokens_out": 586,
+   "cost_micro": 500,
+   "stop": "stop"
+  },
+  {
+   "id": "ar21",
+   "seconds": 1.83,
+   "answer": {
+    "category": "other",
+    "language": "ar",
+    "duplicate_of": null,
+    "risk": "low",
+    "flaggable": false,
+    "spec": null
+   },
+   "tokens_in": 981,
+   "tokens_out": 300,
+   "cost_micro": 328,
+   "stop": "stop"
+  },
+  {
+   "id": "ar23",
+   "seconds": 16.86,
+   "answer": null,
+   "tokens_in": 975,
+   "tokens_out": 4000,
+   "cost_micro": 2547,
+   "stop": "length"
+  }
+ ]
+}

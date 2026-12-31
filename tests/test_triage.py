@@ -12,8 +12,9 @@ from unittest import mock
 from evals import __main__ as cli
 from evals.score import judge, summary
 from harness.adapters.aws.bedrock import MAX_TOKENS, BedrockTriage
+from harness.adapters.aws.mantle import MODELS, MantleTriage
 from harness.core.models import BuildOrder
-from harness.core.spec import _SPEC_KEYS, _TRIAGE_KEYS, check_triage, quotes
+from harness.core.spec import _SPEC_KEYS, _TRIAGE_KEYS, AREAS, check_triage, quotes
 from harness.triage import INSTRUCTIONS, SCHEMA, user_turn
 from tests.helpers import GOOD, Case, spec
 
@@ -77,6 +78,40 @@ class Request(unittest.TestCase):
         real = BedrockTriage(FakeClaude(tokens=(len((INSTRUCTIONS + user_turn(text, {})).encode()), MAX_TOKENS))).run(text, {})
         self.assertGreaterEqual(most, real["cost_micro"])
         self.assertLess(most, 20_000)  # two cents
+
+
+class OpenModels(unittest.TestCase):
+    def ask(self, name="gpt-oss-120b", content=json.dumps(GOOD), finish="stop"):
+        asked = []
+
+        def send(body):
+            asked.append(body)
+            return {"choices": [{"finish_reason": finish, "message": {"content": content}}],
+                    "usage": {"prompt_tokens": 1000, "completion_tokens": 301}}
+        return MantleTriage(send, name).run("zebra", {}), asked[0]
+
+    def test_no_tools_and_feedback_only_as_user_data(self):
+        for name in MODELS:
+            out, request = self.ask(name)
+            self.assertEqual(out["answer"], GOOD)
+            self.assertNotIn("tools", request)
+            self.assertEqual([m["role"] for m in request["messages"]], ["system", "user"])
+            self.assertEqual(request["messages"][0]["content"], INSTRUCTIONS)
+
+    def test_a_stray_brace_is_forgiven(self):
+        for before in ("{\n", '{\n  "'):
+            self.assertEqual(self.ask(content=before + json.dumps(GOOD))[0]["answer"], GOOD)
+
+    def test_areas_become_a_list(self):
+        areas = dict.fromkeys(AREAS, False) | {"sounds": True}
+        answer = {**GOOD, "spec": {**GOOD["spec"], "areas": areas}}
+        self.assertEqual(self.ask(content=json.dumps(answer))[0]["answer"]["spec"]["areas"], ["sounds"])
+
+    def test_an_unusable_reply_is_turned_down_but_paid_for(self):
+        for reply in ({"content": "{"}, {"content": None}, {"finish": "length"}, {"finish": "content_filter"}):
+            out, _ = self.ask(**reply)
+            self.assertIsNone(out["answer"])
+            self.assertEqual(out["cost_micro"], 331)  # 150 + 180.6, rounded up
 
 
 class InTheHarness(Case):
@@ -164,9 +199,16 @@ class Running(unittest.TestCase):
         patch.start()
         self.addCleanup(patch.stop)
 
+    def build(self, client):
+        def make(model, effort, profile):
+            if profile and not client:
+                self.fail("it connected")
+            return BedrockTriage(client, effort=effort) if client else cli.build(model, effort, None)
+        return make
+
     def run_cli(self, *args, client=None):
         with contextlib.redirect_stdout(io.StringIO()) as out:
-            code = cli.main(list(args), connect=(lambda profile: client) if client else lambda profile: self.fail("it connected"))
+            code = cli.main(list(args), build=self.build(client))
         return code, out.getvalue()
 
     def test_nothing_is_spent_without_a_limit(self):
